@@ -1,0 +1,22 @@
+test_abstains (test_agent.TestAgent.test_abstains) ... ok
+test_faults_across_seeds (test_agent.TestAgent.test_faults_across_seeds) ... ok
+test_healthy (test_agent.TestAgent.test_healthy) ... ok
+test_live (test_agent.TestAgent.test_live) ... ok
+test_readonly (test_agent.TestAgent.test_readonly) ... ok
+test_single_spike (test_agent.TestAgent.test_single_spike) ... ok
+test_target (test_agent.TestAgent.test_target) ... ok
+test_llm_bounded_plan (test_agent.TestCompliance.test_llm_bounded_plan) ... ok
+test_new_domains (test_agent.TestCompliance.test_new_domains) ... ok
+test_redaction_and_untrusted_text (test_agent.TestCompliance.test_redaction_and_untrusted_text) ... ok
+test_unseen_topology (test_agent.TestCompliance.test_unseen_topology) ... ok
+test_bundle_equivalence_and_citations (test_level01.Level01.test_bundle_equivalence_and_citations) ... ok
+test_git_snapshot_is_readonly (test_level01.Level01.test_git_snapshot_is_readonly) ... ok
+test_groups_separate_disconnected_incidents (test_level01.Level01.test_groups_separate_disconnected_incidents) ... ok
+test_missing_evidence_loop_and_injection_flag (test_level01.Level01.test_missing_evidence_loop_and_injection_flag) ... ok
+test_non_second_cadence (test_level01.Level01.test_non_second_cadence) ... ok
+test_three_additional_domains (test_level01.Level01.test_three_additional_domains) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.419s
+
+OK
