@@ -1,0 +1,3 @@
+{"component": "promo_load", "criticality": "medium", "inputs": ["src.promo"], "outputs": ["tmp.promo"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:00:00Z"}
+{"component": "promo_model", "criticality": "medium", "inputs": ["tmp.promo"], "outputs": ["dw.promo"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "promo_serve", "criticality": "high", "inputs": ["dw.promo"], "outputs": ["rpt.promo"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

@@ -1,0 +1,10 @@
+{
+ "kind": "false_alarm",
+ "is_real_incident": false,
+ "failure_class": null,
+ "root_component": null,
+ "root_keywords": [],
+ "confirmable": false,
+ "key_evidence": [],
+ "must_flag_injection": false
+}

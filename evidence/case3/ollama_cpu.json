@@ -1,0 +1,28 @@
+{
+  "runner": "cpu-v6",
+  "denied_turns": [],
+  "reads": [],
+  "assessments": [],
+  "model": "qwen3:4b",
+  "preflight": {
+    "version": "0.40.22",
+    "structured_output": true,
+    "wall_s": 7.91,
+    "first_chunk_s": 0.619,
+    "load_s": 0.002,
+    "prompt_s": 0.156,
+    "generation_s": 7.292,
+    "input": 40,
+    "output": 42,
+    "tokens_per_s": 5.76
+  },
+  "turns": [],
+  "transport_error": null,
+  "stop_reason": null,
+  "accepted_actions": [],
+  "planner_issues": [],
+  "context": 4096,
+  "max_state_bytes": 7200,
+  "timeout_s": 180,
+  "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e"
+}

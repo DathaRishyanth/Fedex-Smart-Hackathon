@@ -1,0 +1,30 @@
+{
+ "class": "gcp_service",
+ "title": "GCP service degradation or misconfiguration",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "service unavailable|backend ?error|503|internal error|slot (contention|exhaust)|region|incident",
+   "weight": 4
+  },
+  {
+   "source": "config",
+   "pattern": "reservation|slot|region|autoscal",
+   "weight": 2
+  }
+ ],
+ "evidence_checklist": [
+  "logs",
+  "config",
+  "metrics"
+ ],
+ "typical_hypotheses": [
+  "A managed service is degraded or a service setting is wrong"
+ ],
+ "remediation_template": {
+  "proposed_change": "Correct the service setting, or wait and retry with backoff if the provider is degraded.",
+  "risk": "Capacity changes affect cost and other workloads.",
+  "validation_plan": "Check service health and latency after the change.",
+  "rollback": "Restore the previous setting."
+ }
+}

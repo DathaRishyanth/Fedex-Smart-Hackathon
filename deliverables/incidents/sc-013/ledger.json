@@ -1,0 +1,379 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.881381+00:00",
+  "sha256": "baecd409e38b21ba465d5058a64399b3a860da8b2d90dd86e7e21c507117f9a0",
+  "content": "{\"component\": \"weather_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on weather_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.881777+00:00",
+  "sha256": "aaea4fdfdf79f79d358037bc29e7d55fd7dfb4123e525e69c28beecfbd8b8732",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.weather_src\"], \"outputs\": [\"stg.weather\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.881955+00:00",
+  "sha256": "f043ce08f774f88a5a06a2fe2a1fdebfc389361a922ecc73da2017e9a2c7c102",
+  "content": "{\"component\": \"weather_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.weather\"], \"outputs\": [\"core.weather\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.882085+00:00",
+  "sha256": "25b53ad219548bcf0534b5edb43f202c48764646131f5acc334f4858c612d998",
+  "content": "{\"component\": \"weather_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.weather\"], \"outputs\": [\"mart.weather\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.883647+00:00",
+  "sha256": "378b14fc1dc7e41b89b55f981b7cded0fd88a713b448ecd717214fafc9f9ebbb",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.884309+00:00",
+  "sha256": "2fb675c6a40312e11f29a029133ff2c149edd355f9cb544d27d2fb92329d2141",
+  "content": "{\"component\": \"weather_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.884428+00:00",
+  "sha256": "5fd97bfe248a361b3d5009c5347185370349580a5bc2531f91525354c23d4531",
+  "content": "{\"component\": \"weather_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.885363+00:00",
+  "sha256": "b2a09cbf18b7e5b1df3fb985aad2d7ce1b1629c66108531d7d4d2a6a9ba20fbb",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.885482+00:00",
+  "sha256": "400935330b0b77964d6573a42570bb1c71d73f53a69d3586d6e6d2e042b74cc1",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.885576+00:00",
+  "sha256": "e0468d525fd9b5ea01d663a99a7a5acb88dd080231e559e6e74b756cf6b1d35e",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.885666+00:00",
+  "sha256": "f3a482a83b08d2d5c14da4f8ece204c7bb690c89649dd4e104cee7b266927453",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.885752+00:00",
+  "sha256": "9b8e27a40e034576c26408dca7ff1538a4503db373d7e0bd5620efdfe05dba97",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.886817+00:00",
+  "sha256": "96a7b1c8056f0f3788556fb1f3b14491db8b40bab7ffab58819f929a2bb2801a",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.886971+00:00",
+  "sha256": "29c12d6181d0676dc49adb0fbe2485e113b375beee3727defc29d3d3d2144da8",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.887069+00:00",
+  "sha256": "35399208b3c8832ae14b5a5c437725a583e0b7a79f4d5f1ff9d1b2649c683ef0",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.887161+00:00",
+  "sha256": "8c3352149dd9b2c2762fa86d1bfa5a611444feb7790d806640f31a83f0667ac5",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.887249+00:00",
+  "sha256": "8a1a14781fcc3a2702dae84d76c68e07c6fd606517aa24a6123673f34951af41",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.887337+00:00",
+  "sha256": "34fa76b9642be2559a7ff02c31b8a5c748a4c703e471d6faf753509b4b0c3798",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 200}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.887424+00:00",
+  "sha256": "fd52b23876d3db9a35e16ed3fd51ca0eb0e869e37c144e37380ff7a2b5a0632f",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 200}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.888265+00:00",
+  "sha256": "46b97d5cb141a110e2bf73d7b54e378c1f1d56c5c7c1e78eb7da97ae31541c5c",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.888390+00:00",
+  "sha256": "cbfd5d485a754c47c7d88a3bccf54e4ec1a155ec6e815beaef32a39c08280b39",
+  "content": "{\"component\": \"weather_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.890460+00:00",
+  "sha256": "31855c5bfe3a9f885ac24c32b236bb509ce8ea6ef5ebe25014dcb70137c3b4fe",
+  "content": "{\"component\": \"weather_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.890609+00:00",
+  "sha256": "070583b71c9e765dfe50aa2dce92f2cf9a84b0bf2f8bb6672889d46de513c92c",
+  "content": "{\"component\": \"weather_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.890745+00:00",
+  "sha256": "7bb3d56165dc42a3f3cd6035f7148baff88407c53ccf9a2e597bf1fd83742ecd",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"message\": \"429 Too Many Requests: rate limit exceeded\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.890875+00:00",
+  "sha256": "ab0d4d46f8f664d0dad5b57993dd00e1cf6f25103aba527aae5db6d2b80f6bed",
+  "content": "{\"component\": \"weather_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.890983+00:00",
+  "sha256": "60ff4ef92cbd07b64a644be7154d25417e07e4fc6006a204a21146fa75f4e6e9",
+  "content": "{\"component\": \"weather_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.891531+00:00",
+  "sha256": "031a4131c99c2c38ce5d9c05e2cb2def14cf4af64624af1d5974db23e0a03100",
+  "content": "{\"component\": \"weather_publish\", \"data\": {\"commit\": \"3276279aa7\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.891863+00:00",
+  "sha256": "e83f24380f4844961056a3a3adc46b2d1fadbf90b23e856df0c7922a5d8a2591",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ },
+ {
+  "id": "L0029",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.892032+00:00",
+  "sha256": "0792c17f9ece4e66ad7082e23ae0d71a79144a7695abac1c2564508773d7881b",
+  "content": "{\"component\": \"weather_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"parallel_requests\", \"new\": \"80\", \"old\": \"5\", \"resource\": \"client_settings\"}, \"source\": \"config\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ }
+]

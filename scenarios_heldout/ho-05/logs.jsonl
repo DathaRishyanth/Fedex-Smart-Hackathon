@@ -1,0 +1,4 @@
+{"component": "vault_load", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:00:00Z"}
+{"component": "vault_model", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:01:00Z"}
+{"component": "vault_serve", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:02:00Z"}
+{"component": "vault_load", "message": "handshake rejected: certificate no longer valid", "severity": "ERROR", "ts": "2026-11-11T06:05:00Z"}

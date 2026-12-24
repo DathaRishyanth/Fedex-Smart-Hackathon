@@ -1,0 +1,2 @@
+{"actor": "dev@example.com", "component": "search_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}
+{"actor": "dev@example.com", "component": "search_transform", "key": "memory", "new": "1Gi", "old": "8Gi", "resource": "job_spec", "ts": "2026-11-11T04:00:00Z"}

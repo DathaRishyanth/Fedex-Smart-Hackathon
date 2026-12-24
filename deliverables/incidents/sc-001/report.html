@@ -1,0 +1,413 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+    <title>SignalTrace | INC-1c168adb</title><style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f6fa;color:#18253b;margin:0}
+main{max-width:1080px;margin:auto;padding:24px;overflow-wrap:anywhere}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid #202d46;padding-bottom:14px;margin-bottom:22px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px}.brand b{color:#6135a3}
+small,.muted{color:#53627a}small{font-size:13px}h1,h2,p{margin:0 0 10px}h1{font-size:26px;line-height:1.25}
+h2{font-size:19px;margin-top:2px}p:last-child{margin:0}
+.tag{font-size:12px;border:1px solid #c9d4e4;border-radius:6px;padding:4px 9px;font-weight:600;background:#fff}
+.overline{font-size:11px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase;color:#53627a}
+section{padding:20px 23px;margin-bottom:15px;border-radius:10px;background:white;border:1px solid #d9e1ed}
+.top{border-top:4px solid #6436a5}.grid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;gap:13px;margin:17px 0}
+.metric{border-left:2px solid #d7deeb;padding-left:13px;min-width:0}.metric strong{display:block;font-size:18px}
+.callout{background:#f3effa;border-radius:6px;padding:15px 17px;margin-bottom:13px}.callout .overline{color:#56318c}
+a{display:inline-block;padding:1px 6px;background:#ece8f8;color:#4a2d82;text-decoration:none;font:13px/1.65 monospace;border-radius:4px}
+a:hover,a:focus{outline:2px solid #7753b4}summary{cursor:pointer;font-weight:600}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:14px;border-radius:6px}
+article,details+details{border-top:1px solid #e2e7ef;padding-top:12px;margin-top:12px}
+article p{margin:6px 0}.status{color:#3b4f69;background:#eff3fa}.rejected{color:#973922;background:#fff2eb}
+.supported{color:#006650;background:#e5f6ef}li{padding:5px 0}.row{display:grid;grid-template-columns:42px 110px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #e2e7ef}
+:target{background:#fff6da;outline:2px solid #e7bd68;scroll-margin:20px}.row strong{color:#56318c}
+footer{padding:4px 0 20px}strong{font-weight:650}details[open]>summary{margin-bottom:10px}
+@media(max-width:680px){main{padding:12px}section{padding:15px}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:32px 1fr}.row span:last-child{grid-column:2}h1{font-size:21px}}
+@media print{body{background:white}main{padding:0}article,.row{break-inside:avoid}}
+</style></head><body><main>
+    <header><div class="brand">Signal<b>Trace</b> <small> &nbsp; Level 01</small></div>
+    <span class="tag">Deterministic baseline</span><span class="tag">Read only · Pending human approval</span></header>
+    <section class="top"><div class="line"><small>INC-1c168adb · 2026-11-11T06:40:00Z</small>
+    <strong>Proximate only</strong></div>
+    <h1>duration_s alert on orders_publish</h1><div class="grid"><div class="metric"><div class="overline">First affected</div><strong>orders_ingest</strong></div><div class="metric"><div class="overline">Suspected origin</div><strong>orders_ingest</strong></div><div class="metric"><div class="overline">Confidence score</div><strong>0.60 / 1</strong></div><div class="metric"><div class="overline">Severity</div><strong>SEV1</strong></div></div>
+    <p><strong>Observed evidence</strong> &nbsp; Proximate cause only: orders_ingest failed with: Task failed: worker killed after out of memory (the underlying trigger is not established)</p>
+    <p><small>the error states a cause; no linked change found. The score is a heuristic.</small></p>
+    <strong>Missing evidence</strong><ul><li>what triggered the error: no linked change was found</li></ul>
+    </section>
+    <section><h2>Scope and impact</h2><p>pipeline failure · a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it</p>
+    <p>Observed downstream &nbsp; <strong>orders_publish, orders_transform</strong>
+    &nbsp; · &nbsp; Potential downstream &nbsp; <strong>orders_publish, orders_transform</strong></p></section>
+    <section><h2>Hypotheses and counterevidence</h2><article><div class="line"><strong>H1 · Hypothesis</strong>
+        <span class="tag status inconclusive">inconclusive</span></div>
+        <p>Likely trigger: config labels.owner team-a -&gt; team-b on orders_ingest preceded and is linked to: anomalous duration_s, error log, failed run, failed task on orders_ingest</p><p><small>Test against</small> errors on the component already existed before this change, or the change came after onset</p>
+        <small>Evidence</small> <a href="#L0028">L0028</a> <a href="#L0024">L0024</a>
+        </article><article><div class="line"><strong>H2 · Hypothesis</strong>
+        <span class="tag status supported">supported</span></div>
+        <p>Proximate cause only: orders_ingest failed with: Task failed: worker killed after out of memory (the underlying trigger is not established)</p><p><small>Test against</small> a change with a direct link to this error exists</p>
+        <small>Evidence</small> <a href="#L0024">L0024</a>
+        </article></section>
+    
+    <section><h2>Evidence by claim</h2><ol><li>Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it <a href="#L0002">L0002</a> <a href="#L0003">L0003</a> <a href="#L0004">L0004</a></li><li>orders_ingest first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include anomalous duration_s, error log, failed run, failed task <a href="#L0002">L0002</a> <a href="#L0005">L0005</a> <a href="#L0024">L0024</a> <a href="#L0018">L0018</a> <a href="#L0019">L0019</a></li><li>downstream orders_publish showed symptoms afterwards <a href="#L0004">L0004</a> <a href="#L0007">L0007</a> <a href="#L0025">L0025</a></li><li>downstream orders_transform showed symptoms afterwards <a href="#L0003">L0003</a> <a href="#L0006">L0006</a> <a href="#L0026">L0026</a></li><li>alert received: duration_s alert on orders_publish <a href="#L0001">L0001</a></li><li>Proximate cause only: orders_ingest failed with: Task failed: worker killed after out of memory (the underlying trigger is not established) <a href="#L0024">L0024</a></li></ol><details><summary>Chronological timeline</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:00:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;orders_ingest&quot;,
+    &quot;ledger_id&quot;: &quot;L0002&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:01:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;orders_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0003&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:01:00Z&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;component&quot;: &quot;orders_ingest&quot;,
+    &quot;ledger_id&quot;: &quot;L0005&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:02:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;orders_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0004&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:02:00Z&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;component&quot;: &quot;orders_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0006&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:03:00Z&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;component&quot;: &quot;orders_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0007&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:05:00Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;component&quot;: &quot;orders_ingest&quot;,
+    &quot;ledger_id&quot;: &quot;L0024&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:10:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;component&quot;: &quot;orders_ingest&quot;,
+    &quot;ledger_id&quot;: &quot;L0018&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:20:00Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;component&quot;: &quot;orders_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0025&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:20:00Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;component&quot;: &quot;orders_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0026&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:30:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;component&quot;: &quot;orders_ingest&quot;,
+    &quot;ledger_id&quot;: &quot;L0019&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:40:00Z&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;component&quot;: &quot;orders_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0001&quot;
+  }
+]</pre></details></section>
+    <section><h2>Evidence records</h2><details id="L0001"><summary>L0001 · alerts · orders_publish · 2026-11-11T06:40:00Z</summary>
+                <pre>{
+  &quot;name&quot;: &quot;duration_s_alert&quot;,
+  &quot;summary&quot;: &quot;duration_s alert on orders_publish&quot;
+}</pre><small>SHA-256 f40326311b83fc40a324cb5a1ffd8b1ba3ca184bfe5ee35fe35576f5c18ad2d5</small></details><details id="L0002"><summary>L0002 · runs · orders_ingest · 2026-11-11T06:00:00Z</summary>
+                <pre>{
+  &quot;criticality&quot;: &quot;medium&quot;,
+  &quot;inputs&quot;: [
+    &quot;raw.orders_src&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;stg.orders&quot;
+  ],
+  &quot;sla_deadline&quot;: &quot;2026-11-11T08:00:00Z&quot;,
+  &quot;status&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 d9e557e96f5bf8e2b3792ff9c6f8041115c91c118a4f5fcf6779037941fce6ff</small></details><details id="L0003"><summary>L0003 · runs · orders_transform · 2026-11-11T06:01:00Z</summary>
+                <pre>{
+  &quot;criticality&quot;: &quot;medium&quot;,
+  &quot;inputs&quot;: [
+    &quot;stg.orders&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;core.orders&quot;
+  ],
+  &quot;sla_deadline&quot;: &quot;2026-11-11T08:00:00Z&quot;,
+  &quot;status&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 f325fdbad51324e18846e45bfbd6c97803923dda6c21ac8637c43429abfede55</small></details><details id="L0004"><summary>L0004 · runs · orders_publish · 2026-11-11T06:02:00Z</summary>
+                <pre>{
+  &quot;criticality&quot;: &quot;high&quot;,
+  &quot;inputs&quot;: [
+    &quot;core.orders&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;mart.orders&quot;
+  ],
+  &quot;sla_deadline&quot;: &quot;2026-11-11T08:00:00Z&quot;,
+  &quot;status&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 75fe3bcb2e8d6e136ae278532d0c04dd1b7a4fae337568cc7d7fcea82e67497b</small></details><details id="L0005"><summary>L0005 · orchestrator · orders_ingest · 2026-11-11T06:01:00Z</summary>
+                <pre>{
+  &quot;detail&quot;: &quot;run finished&quot;,
+  &quot;state&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 ed22dfbd2c4c08ece2e3f75f418c9c73c7700ca25c884d20468934fba00f0b5f</small></details><details id="L0006"><summary>L0006 · orchestrator · orders_transform · 2026-11-11T06:02:00Z</summary>
+                <pre>{
+  &quot;detail&quot;: &quot;run finished&quot;,
+  &quot;state&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 c1560390574f7e797a1186fc00750dbdf922011f7bb58f589e97739cee878151</small></details><details id="L0007"><summary>L0007 · orchestrator · orders_publish · 2026-11-11T06:03:00Z</summary>
+                <pre>{
+  &quot;detail&quot;: &quot;run finished&quot;,
+  &quot;state&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 eb815a11f2e53c2932eeec1c9f2904b623336e370f3b0d617011075e8b40ff86</small></details><details id="L0018"><summary>L0018 · metrics · orders_ingest · 2026-11-11T06:10:00Z</summary>
+                <pre>{
+  &quot;name&quot;: &quot;duration_s&quot;,
+  &quot;value&quot;: 900
+}</pre><small>SHA-256 c2e497f9c3316eeb0acc79349c8360ad5e08cfc4adcb1f5844f57a6087202239</small></details><details id="L0019"><summary>L0019 · metrics · orders_ingest · 2026-11-11T06:30:00Z</summary>
+                <pre>{
+  &quot;name&quot;: &quot;duration_s&quot;,
+  &quot;value&quot;: 900
+}</pre><small>SHA-256 d63d497071a09ac3b2921398d7027d89dc80d16f56cab09fa55ff5ca08e4d4e3</small></details><details id="L0024"><summary>L0024 · logs · orders_ingest · 2026-11-11T06:05:00Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;Task failed: worker killed after out of memory&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 dadef10ab4f38c32b36558dc2ae6f57a6460c6f8ba1332c53d939843d3653ff2</small></details><details id="L0025"><summary>L0025 · logs · orders_publish · 2026-11-11T06:20:00Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;upstream_failed: dependency did not complete&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 3defedaba1d21bcf1a770f6fa7a199b00a3148a077090520f5f91810652929b1</small></details><details id="L0026"><summary>L0026 · logs · orders_transform · 2026-11-11T06:20:00Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;upstream_failed: dependency did not complete&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 90cd784f73179c270274bd6e81e628b6e2c7e6fe331804c5e28a4691fe9aa2a3</small></details><details id="L0028"><summary>L0028 · config · orders_ingest · 2026-11-10T04:00:00Z</summary>
+                <pre>{
+  &quot;actor&quot;: &quot;[REDACTED]&quot;,
+  &quot;key&quot;: &quot;owner&quot;,
+  &quot;new&quot;: &quot;team-b&quot;,
+  &quot;old&quot;: &quot;team-a&quot;,
+  &quot;resource&quot;: &quot;labels&quot;
+}</pre><small>SHA-256 5925de40fc1fb371713c0b179e3114a5bd656ad03be7feb4a6a99f11125680a1</small></details></section>
+    <section><h2>Human review</h2><p>Approve the diagnosis, reject it or request more evidence outside this report. No change has been applied.</p>
+    <details><summary>Advisory information · NOT APPLIED</summary><pre>{
+  &quot;status&quot;: &quot;NOT APPLIED&quot;,
+  &quot;proposed_change&quot;: &quot;For the proximate cause only: Address the failing task&#x27;s resource or time limit, then have a human re-run it.&quot;,
+  &quot;files_or_config&quot;: [],
+  &quot;risk&quot;: &quot;A re-run may duplicate writes if the task is not idempotent.&quot;,
+  &quot;impact&quot;: &quot;orders_ingest and 2 downstream job(s): orders_transform, orders_publish&quot;,
+  &quot;validation_plan&quot;: &quot;Run in staging and compare row counts.&quot;,
+  &quot;rollback&quot;: &quot;Restore the previous task settings.&quot;
+}</pre></details>
+    <details><summary>Run settings, usage and full trace</summary><pre>{
+  &quot;models&quot;: [],
+  &quot;tokens&quot;: {
+    &quot;input&quot;: 0,
+    &quot;output&quot;: 0
+  },
+  &quot;tool_calls&quot;: 8,
+  &quot;wall_clock_s&quot;: 0.024,
+  &quot;model_calls&quot;: 0,
+  &quot;mode&quot;: &quot;deterministic&quot;,
+  &quot;token_accounting&quot;: &quot;no_provider_meter&quot;
+}</pre><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0001&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0002&quot;,
+      &quot;L0003&quot;,
+      &quot;L0004&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0005&quot;,
+      &quot;L0006&quot;,
+      &quot;L0007&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0008&quot;,
+      &quot;L0009&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;,
+      &quot;L0013&quot;,
+      &quot;L0014&quot;,
+      &quot;L0015&quot;,
+      &quot;L0016&quot;,
+      &quot;L0017&quot;,
+      &quot;L0018&quot;,
+      &quot;L0019&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0020&quot;,
+      &quot;L0021&quot;,
+      &quot;L0022&quot;,
+      &quot;L0023&quot;,
+      &quot;L0024&quot;,
+      &quot;L0025&quot;,
+      &quot;L0026&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;git&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0027&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;config&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0028&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;action&quot;: &quot;group_alerts&quot;,
+    &quot;groups&quot;: [
+      [
+        &quot;L0001&quot;
+      ]
+    ],
+    &quot;selected&quot;: [
+      &quot;L0001&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 9,
+    &quot;action&quot;: &quot;classify&quot;,
+    &quot;component&quot;: &quot;orders_ingest&quot;,
+    &quot;scores&quot;: {
+      &quot;api_dependency&quot;: 0,
+      &quot;app_code&quot;: 0,
+      &quot;auth_connectivity&quot;: 0,
+      &quot;data_quality&quot;: 0,
+      &quot;gcp_service&quot;: 0,
+      &quot;generic&quot;: 0,
+      &quot;infra_config&quot;: 0,
+      &quot;pipeline_failure&quot;: 4,
+      &quot;schema_contract&quot;: 0,
+      &quot;sql_transform&quot;: 0
+    },
+    &quot;chosen&quot;: &quot;pipeline_failure&quot;
+  },
+  {
+    &quot;step&quot;: 10,
+    &quot;action&quot;: &quot;playbook_context&quot;,
+    &quot;domain&quot;: &quot;pipeline_failure&quot;,
+    &quot;ledger_ids&quot;: [
+      &quot;L0002&quot;,
+      &quot;L0005&quot;,
+      &quot;L0020&quot;,
+      &quot;L0024&quot;
+    ],
+    &quot;expected_sources&quot;: [
+      &quot;runs&quot;,
+      &quot;orchestrator&quot;,
+      &quot;logs&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 11,
+    &quot;action&quot;: &quot;round&quot;,
+    &quot;number&quot;: 1,
+    &quot;window_hours&quot;: 24,
+    &quot;candidates&quot;: []
+  },
+  {
+    &quot;step&quot;: 12,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;checking competing and older changes; widening to 72h&quot;
+  },
+  {
+    &quot;step&quot;: 13,
+    &quot;action&quot;: &quot;round&quot;,
+    &quot;number&quot;: 2,
+    &quot;window_hours&quot;: 72,
+    &quot;candidates&quot;: [
+      &quot;L0028&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 14,
+    &quot;action&quot;: &quot;hypothesis&quot;,
+    &quot;id&quot;: &quot;H1&quot;,
+    &quot;status&quot;: &quot;inconclusive&quot;,
+    &quot;confidence&quot;: 0.25,
+    &quot;reasons&quot;: [
+      &quot;precedes first symptom&quot;,
+      &quot;only change in scope&quot;,
+      &quot;more than 24h old&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 15,
+    &quot;action&quot;: &quot;hypothesis&quot;,
+    &quot;id&quot;: &quot;H2&quot;,
+    &quot;status&quot;: &quot;supported&quot;,
+    &quot;confidence&quot;: 0.6,
+    &quot;reasons&quot;: [
+      &quot;the error states a cause; no linked change found&quot;
+    ]
+  }
+]</pre></details></section>
+    <footer><small>SignalTrace · Level 01</small><small>0 planner turns · 0 model calls · 8 evidence reads · 0.024 s</small></footer>
+    </main></body></html>

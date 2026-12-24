@@ -1,0 +1,2 @@
+{"actor": "dev@example.com", "component": "fleet_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}
+{"actor": "dev@example.com", "component": "fleet_transform", "key": "slot_capacity", "new": "50", "old": "500", "resource": "bq_reservation", "ts": "2026-11-11T04:00:00Z"}

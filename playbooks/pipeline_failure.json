@@ -1,0 +1,30 @@
+{
+ "class": "pipeline_failure",
+ "title": "Data pipeline failure",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "task (failed|timed out)|out ?of ?memory|upstream_failed|worker (lost|killed)|heartbeat",
+   "weight": 3
+  },
+  {
+   "source": "orchestrator",
+   "pattern": "failed|zombie|timeout",
+   "weight": 1
+  }
+ ],
+ "evidence_checklist": [
+  "runs",
+  "orchestrator",
+  "logs"
+ ],
+ "typical_hypotheses": [
+  "A task crashed or exceeded a resource or time limit"
+ ],
+ "remediation_template": {
+  "proposed_change": "Address the failing task's resource or time limit, then have a human re-run it.",
+  "risk": "A re-run may duplicate writes if the task is not idempotent.",
+  "validation_plan": "Run in staging and compare row counts.",
+  "rollback": "Restore the previous task settings."
+ }
+}

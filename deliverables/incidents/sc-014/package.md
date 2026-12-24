@@ -1,0 +1,106 @@
+# INC-6956e1df: SEV1
+**What broke:** error_count alert on fx_publish (first affected: fx_ingest)
+**Why:** Proximate cause only: fx_ingest failed with: Upstream API returned 502 for every request (the underlying trigger is not established)
+**What to change (NOT APPLIED):**
+~~~text
+For the proximate cause only: Add backoff or reduce request rate; contact the dependency owner.
+~~~
+**Confidence:** 0.60 (heuristic, not calibrated). the error states a cause; no linked change found
+**Diagnosis status:** proximate_only
+**Decision:** pending human approval
+Mode deterministic
+
+## Chain of evidence
+- Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it (L0002, L0003, L0004)
+- fx_ingest first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include anomalous error_count, error log, failed run, failed task (L0002, L0005, L0024, L0018, L0019)
+- downstream fx_publish showed symptoms afterwards (L0004, L0007, L0025)
+- downstream fx_transform showed symptoms afterwards (L0003, L0006, L0026)
+- alert received: error_count alert on fx_publish (L0001)
+- Proximate cause only: fx_ingest failed with: Upstream API returned 502 for every request (the underlying trigger is not established) (L0024)
+
+## Missing evidence
+- what triggered the error: no linked change was found
+
+## Impact and plan
+- Failure domain: api_dependency
+- Severity: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it
+- Potential downstream: fx_publish, fx_transform
+- Observed downstream: fx_publish, fx_transform
+- Targets: none
+- Risk: Slower throughput may miss SLAs.
+- Validate: Replay traffic in staging below the limit.
+- Rollback: Restore previous client settings.
+
+## Evidence
+<details><summary>L0001 (alerts)</summary>
+
+```json
+{"component": "fx_publish", "data": {"name": "error_count_alert", "summary": "error_count alert on fx_publish"}, "source": "alerts", "ts": "2026-11-11T06:40:00Z"}
+```
+</details>
+<details><summary>L0002 (runs)</summary>
+
+```json
+{"component": "fx_ingest", "data": {"criticality": "medium", "inputs": ["raw.fx_src"], "outputs": ["stg.fx"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed"}, "source": "runs", "ts": "2026-11-11T06:00:00Z"}
+```
+</details>
+<details><summary>L0003 (runs)</summary>
+
+```json
+{"component": "fx_transform", "data": {"criticality": "medium", "inputs": ["stg.fx"], "outputs": ["core.fx"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed"}, "source": "runs", "ts": "2026-11-11T06:01:00Z"}
+```
+</details>
+<details><summary>L0004 (runs)</summary>
+
+```json
+{"component": "fx_publish", "data": {"criticality": "high", "inputs": ["core.fx"], "outputs": ["mart.fx"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed"}, "source": "runs", "ts": "2026-11-11T06:02:00Z"}
+```
+</details>
+<details><summary>L0005 (orchestrator)</summary>
+
+```json
+{"component": "fx_ingest", "data": {"detail": "run finished", "state": "failed"}, "source": "orchestrator", "ts": "2026-11-11T06:01:00Z"}
+```
+</details>
+<details><summary>L0006 (orchestrator)</summary>
+
+```json
+{"component": "fx_transform", "data": {"detail": "run finished", "state": "failed"}, "source": "orchestrator", "ts": "2026-11-11T06:02:00Z"}
+```
+</details>
+<details><summary>L0007 (orchestrator)</summary>
+
+```json
+{"component": "fx_publish", "data": {"detail": "run finished", "state": "failed"}, "source": "orchestrator", "ts": "2026-11-11T06:03:00Z"}
+```
+</details>
+<details><summary>L0018 (metrics)</summary>
+
+```json
+{"component": "fx_ingest", "data": {"name": "error_count", "value": 75}, "source": "metrics", "ts": "2026-11-11T06:10:00Z"}
+```
+</details>
+<details><summary>L0019 (metrics)</summary>
+
+```json
+{"component": "fx_ingest", "data": {"name": "error_count", "value": 75}, "source": "metrics", "ts": "2026-11-11T06:30:00Z"}
+```
+</details>
+<details><summary>L0024 (logs)</summary>
+
+```json
+{"component": "fx_ingest", "data": {"message": "Upstream API returned 502 for every request", "severity": "ERROR"}, "source": "logs", "ts": "2026-11-11T06:05:00Z"}
+```
+</details>
+<details><summary>L0025 (logs)</summary>
+
+```json
+{"component": "fx_publish", "data": {"message": "upstream_failed: dependency did not complete", "severity": "ERROR"}, "source": "logs", "ts": "2026-11-11T06:20:00Z"}
+```
+</details>
+<details><summary>L0026 (logs)</summary>
+
+```json
+{"component": "fx_transform", "data": {"message": "upstream_failed: dependency did not complete", "severity": "ERROR"}, "source": "logs", "ts": "2026-11-11T06:20:00Z"}
+```
+</details>

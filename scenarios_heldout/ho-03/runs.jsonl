@@ -1,0 +1,3 @@
+{"component": "quote_load", "criticality": "medium", "inputs": ["src.quote"], "outputs": ["tmp.quote"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "quote_model", "criticality": "medium", "inputs": ["tmp.quote"], "outputs": ["dw.quote"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "quote_serve", "criticality": "high", "inputs": ["dw.quote"], "outputs": ["rpt.quote"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

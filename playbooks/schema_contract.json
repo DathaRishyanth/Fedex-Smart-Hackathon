@@ -1,0 +1,30 @@
+{
+ "class": "schema_contract",
+ "title": "Schema or data-contract change",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "schema (mismatch|change)|no such field|missing (column|field)|unrecognized name|contract violat",
+   "weight": 5
+  },
+  {
+   "source": "git",
+   "pattern": "(rename|drop|remove)\\w* (column|field)",
+   "weight": 2
+  }
+ ],
+ "evidence_checklist": [
+  "logs",
+  "git",
+  "runs"
+ ],
+ "typical_hypotheses": [
+  "A producer changed a column or type that a consumer depends on"
+ ],
+ "remediation_template": {
+  "proposed_change": "Restore the contract at the producer, or update the consumer to the new schema.",
+  "risk": "Other consumers may depend on either version.",
+  "validation_plan": "Validate the schema against every consumer in lineage.",
+  "rollback": "Revert the schema change."
+ }
+}

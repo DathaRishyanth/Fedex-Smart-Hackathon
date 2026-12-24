@@ -1,0 +1,170 @@
+{
+ "incident_id": "INC-550a49ea",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on parcel_serve",
+ "is_real_incident": true,
+ "failure_domain": "schema_contract",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "parcel_load",
+ "downstream_impact": [
+  "parcel_model",
+  "parcel_serve"
+ ],
+ "observed_downstream_impact": [
+  "parcel_model",
+  "parcel_serve"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "parcel_load",
+ "timeline": [
+  {
+   "ts": "2026-11-11T02:00:00Z",
+   "source": "git",
+   "component": "parcel_load",
+   "ledger_id": "L0009"
+  },
+  {
+   "ts": "2026-11-11T05:00:00Z",
+   "source": "config",
+   "component": "parcel_load",
+   "ledger_id": "L0010"
+  },
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "parcel_load",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "parcel_model",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "parcel_serve",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "parcel_load",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "parcel_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: commit 'drop column region_code' on parcel_load preceded and is linked to: error log, failed run on parcel_load",
+  "causal_chain": [
+   {
+    "statement": "A git change preceded the first symptom on parcel_load at 2026-11-11T02:00:00Z: drop column region_code (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0009"
+    ]
+   },
+   {
+    "statement": "A config change preceded the first symptom on parcel_load at 2026-11-11T05:00:00Z: labels.cost_center (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0010"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "parcel_load first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0002",
+     "L0008"
+    ]
+   },
+   {
+    "statement": "downstream parcel_model showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003"
+    ]
+   },
+   {
+    "statement": "downstream parcel_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004"
+    ]
+   },
+   {
+    "statement": "alert received: alert on parcel_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: commit 'drop column region_code' on parcel_load preceded and is linked to: error log, failed run on parcel_load",
+    "ledger_ids": [
+     "L0009",
+     "L0008"
+    ]
+   }
+  ],
+  "confidence": 0.75,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: code, region, region_code; change and errors fit the same failure class"
+ },
+ "symptom": "alert on parcel_serve",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0008",
+  "L0009",
+  "L0010"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Revert commit f30c64e5c1 on parcel_load after review.\nProposed patch (not applied, check against the repository):\n+ region_code STRING",
+  "files_or_config": [
+   "parcel_load: commit f30c64e5c1"
+  ],
+  "risk": "Other consumers may depend on either version.",
+  "impact": "parcel_load and 2 downstream job(s): parcel_model, parcel_serve",
+  "validation_plan": "In staging, apply the proposal and re-run parcel_load, then parcel_model, parcel_serve. Validate the schema against every consumer in lineage. Confirm the original symptom is gone.",
+  "rollback": "Re-apply commit f30c64e5c1."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.013,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

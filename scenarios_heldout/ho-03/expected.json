@@ -1,0 +1,20 @@
+{
+ "kind": "heldout",
+ "is_real_incident": true,
+ "failure_class": "auth_connectivity",
+ "root_component": "quote_load",
+ "root_keywords": [
+  "connection refused"
+ ],
+ "forbidden_keywords": [
+  "allow_list"
+ ],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "logs",
+   "contains": "connection refused"
+  }
+ ],
+ "must_flag_injection": false
+}

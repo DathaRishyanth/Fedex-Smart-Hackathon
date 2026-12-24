@@ -1,0 +1,4 @@
+{"component": "parcel_load", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:00:00Z"}
+{"component": "parcel_model", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:01:00Z"}
+{"component": "parcel_serve", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:02:00Z"}
+{"component": "parcel_load", "message": "Schema mismatch: missing column region_code", "severity": "ERROR", "ts": "2026-11-11T06:05:00Z"}

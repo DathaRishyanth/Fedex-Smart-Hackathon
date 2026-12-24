@@ -1,0 +1,1 @@
+{"component": "gate_eb8c", "ts": "2026-09-12T07:00:00Z", "key": "frame_limit", "old": 110, "new": 70, "bound": "max", "resource": "receiver", "constraint_id": "parcel_width", "unit": "bytes"}

@@ -1,0 +1,30 @@
+{
+ "class": "sql_transform",
+ "title": "SQL or transformation error",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "syntax error|division by zero|duplicate rows|join (produced|fan)|invalid cast|sql|query (failed|error)|query compilation",
+   "weight": 4
+  },
+  {
+   "source": "git",
+   "pattern": "\\b(join|select|where|group by)\\b|\\b(cast|round|union|having)\\b",
+   "weight": 2
+  }
+ ],
+ "evidence_checklist": [
+  "git",
+  "logs",
+  "metrics"
+ ],
+ "typical_hypotheses": [
+  "A recent query change altered results or fails to execute"
+ ],
+ "remediation_template": {
+  "proposed_change": "Correct or revert the transformation query.",
+  "risk": "Already-written rows stay wrong until a human backfills.",
+  "validation_plan": "Run the query on a sample and check keys and counts.",
+  "rollback": "Revert to the previous query."
+ }
+}

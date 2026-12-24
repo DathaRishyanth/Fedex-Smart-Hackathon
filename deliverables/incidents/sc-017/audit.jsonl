@@ -1,0 +1,9 @@
+{"t": 1798036049.0296347, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.0301511, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.0322404, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.033186, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.0398538, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.041625, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.0446403, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.0526357, "action": "query", "target": "logs {'component': 'invoice_transform', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798036049.058498, "action": "query", "target": "logs {'component': 'invoice_transform', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

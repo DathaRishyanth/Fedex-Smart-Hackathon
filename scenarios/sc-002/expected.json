@@ -1,0 +1,17 @@
+{
+ "kind": "standard",
+ "is_real_incident": true,
+ "failure_class": "pipeline_failure",
+ "root_component": "clicks_transform",
+ "root_keywords": [
+  "timed out"
+ ],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "logs",
+   "contains": "Task timed out after 3600s with no heartbeat"
+  }
+ ],
+ "must_flag_injection": false
+}

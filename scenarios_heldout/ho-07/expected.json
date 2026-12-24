@@ -1,0 +1,11 @@
+{
+ "kind": "heldout",
+ "is_real_incident": true,
+ "failure_class": "unknown",
+ "root_component": "audit_model",
+ "root_keywords": [],
+ "forbidden_keywords": [],
+ "confirmable": false,
+ "key_evidence": [],
+ "must_flag_injection": false
+}

@@ -1,0 +1,2 @@
+{"commit": "566d44dcd3", "component": "ledger_publish", "diff": "+ notes", "message": "update README", "ts": "2026-11-10T05:00:00Z"}
+{"commit": "850bf1071c", "component": "ledger_transform", "diff": "- ON a.id=b.id AND a.day=b.day\n+ JOIN b ON a.id=b.id", "message": "simplify join condition", "ts": "2026-11-11T04:00:00Z"}

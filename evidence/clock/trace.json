@@ -1,0 +1,823 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004",
+   "L0005",
+   "L0006"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0007",
+   "L0008",
+   "L0009"
+  ]
+ },
+ {
+  "step": 4,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 5,
+  "action": "classify",
+  "component": "slot_assigner",
+  "scores": {
+   "api_dependency": 0,
+   "app_code": 0,
+   "auth_connectivity": 0,
+   "data_quality": 0,
+   "gcp_service": 0,
+   "generic": 0,
+   "infra_config": 0,
+   "pipeline_failure": 0,
+   "schema_contract": 0,
+   "sql_transform": 0
+  },
+  "chosen": "generic"
+ },
+ {
+  "step": 6,
+  "action": "playbook_context",
+  "domain": "generic",
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "expected_sources": [
+   "logs",
+   "metrics",
+   "runs",
+   "orchestrator",
+   "git",
+   "config"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [],
+  "result": {
+   "source": "source_data",
+   "node": "N0",
+   "window": "wide",
+   "page": 0,
+   "matched": 0,
+   "more": false,
+   "ids": [],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 8,
+  "action": "planner_call",
+  "turn": 1,
+  "state_hash": "39da1f69c4aa646d596e5c54a92f6d2183266f3ca1afd4849409b9426099e60f",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0008"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "source_data",
+    "node": "N0",
+    "window": "wide",
+    "page": 0,
+    "question": "What could have initiated the first observed failure?"
+   }
+  }
+ },
+ {
+  "step": 9,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 10,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [],
+  "result": {
+   "source": "config",
+   "node": "N0",
+   "window": "wide",
+   "page": 0,
+   "matched": 0,
+   "more": false,
+   "ids": [],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 11,
+  "action": "planner_call",
+  "turn": 2,
+  "state_hash": "6ffd8d5f2f6adb453039e5499e13fffe210c66744e17e3da2b5d11bfe72d67bd",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0008"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "config",
+    "node": "N0",
+    "window": "wide",
+    "page": 0,
+    "question": "What could have initiated the first observed failure?"
+   }
+  }
+ },
+ {
+  "step": 12,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 13,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0010"
+  ],
+  "result": {
+   "source": "git",
+   "node": "N0",
+   "window": "wide",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0010"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 14,
+  "action": "planner_call",
+  "turn": 3,
+  "state_hash": "cb188e6fd56816d835f62e61f12bc29490c66e793d534d206be65de4e8053ef0",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0008"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "git",
+    "node": "N0",
+    "window": "wide",
+    "page": 0,
+    "question": "What could have initiated the first observed failure?"
+   }
+  }
+ },
+ {
+  "step": 15,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 16,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T09:59:59.999999Z"
+  },
+  "ledger_ids": [
+   "L0007"
+  ],
+  "result": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0007"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 17,
+  "action": "hypothesis_opened",
+  "id": "H1",
+  "hypothesis": "The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.",
+  "status": "open",
+  "trigger": "L0010",
+  "symptom": "L0008",
+  "finding": "matching errors predate the proposed trigger",
+  "contradictions": [
+   "L0007"
+  ],
+  "probe": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0007"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": ""
+ },
+ {
+  "step": 18,
+  "action": "planner_call",
+  "turn": 4,
+  "state_hash": "0df376dd8cda979e82799d0d253edb6971ff608a869d753f563cb84f77cfa247",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0008",
+   "L0010"
+  ],
+  "call": {
+   "name": "challenge",
+   "arguments": {
+    "trigger": {
+     "id": "L0010",
+     "quote": "- debug(fold_marker)\n+ debug(slot_id)"
+    },
+    "bridge": [],
+    "symptom": {
+     "id": "L0008",
+     "quote": "Two UTC instants map to 01:30 without fold_marker"
+    },
+    "probe": {
+     "source": "logs",
+     "node": "N0",
+     "window": "before"
+    },
+    "hypothesis": "The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.",
+    "falsifier": "A comparable failure before the proposed trigger would contradict this explanation."
+   }
+  }
+ },
+ {
+  "step": 19,
+  "action": "loop",
+  "reason": "Assess the pending probe. matching errors predate the proposed trigger"
+ },
+ {
+  "step": 20,
+  "action": "hypothesis_assessed",
+  "score": 0.0,
+  "id": "H1",
+  "hypothesis": "The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.",
+  "status": "rejected",
+  "trigger": "L0010",
+  "symptom": "L0008",
+  "finding": "matching errors predate the proposed trigger",
+  "contradictions": [
+   "L0007"
+  ],
+  "probe": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0007"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": "The cited failure precedes the proposed trigger."
+ },
+ {
+  "step": 21,
+  "action": "planner_call",
+  "turn": 5,
+  "state_hash": "8b759a9f2c55c4239ce910e50d632bc19838d5131888cd876f81f6633596f032",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010"
+  ],
+  "call": {
+   "name": "assess",
+   "arguments": {
+    "id": "H1",
+    "evidence": [
+     {
+      "id": "L0007",
+      "quote": "fold_marker absent for repeated wall time on preview batch"
+     }
+    ],
+    "outcome": "reject",
+    "interpretation": "The cited failure precedes the proposed trigger."
+   }
+  }
+ },
+ {
+  "step": 22,
+  "action": "loop",
+  "reason": "rejected. matching errors predate the proposed trigger"
+ },
+ {
+  "step": 23,
+  "action": "planner_read",
+  "params": {
+   "component": "clock_ingress",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0011"
+  ],
+  "result": {
+   "source": "source_data",
+   "node": "N1",
+   "window": "wide",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0011"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 24,
+  "action": "planner_call",
+  "turn": 6,
+  "state_hash": "14bf20505c4fde64142d16721472c64e222d7898573088734e701dbb8772d7e1",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "source_data",
+    "node": "N1",
+    "window": "wide",
+    "page": 0,
+    "question": "What could have initiated the first observed failure?"
+   }
+  }
+ },
+ {
+  "step": 25,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 26,
+  "action": "planner_read",
+  "params": {
+   "component": "clock_ingress",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0012"
+  ],
+  "result": {
+   "source": "config",
+   "node": "N1",
+   "window": "wide",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0012"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 27,
+  "action": "planner_call",
+  "turn": 7,
+  "state_hash": "f6082d2b990b3399c9957801dd0f101a1617010fb6ccfd05d8195e97aad33ead",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "config",
+    "node": "N1",
+    "window": "wide",
+    "page": 0,
+    "question": "What could have initiated the first observed failure?"
+   }
+  }
+ },
+ {
+  "step": 28,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 29,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T01:14:59.999999Z"
+  },
+  "ledger_ids": [],
+  "result": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 0,
+   "more": false,
+   "ids": [],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 30,
+  "action": "hypothesis_opened",
+  "id": "H2",
+  "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+  "status": "open",
+  "trigger": "L0012",
+  "symptom": "L0008",
+  "finding": "awaiting probe assessment",
+  "contradictions": [],
+  "probe": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 0,
+   "more": false,
+   "ids": [],
+   "quarantined": 0
+  },
+  "interpretation": ""
+ },
+ {
+  "step": 31,
+  "action": "planner_call",
+  "turn": 8,
+  "state_hash": "3e8fa11cff2236b123ee3692a68eb79ea457e91e103501862392540023485650",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "challenge",
+   "arguments": {
+    "trigger": {
+     "id": "L0012",
+     "quote": "compact_local"
+    },
+    "bridge": [
+     {
+      "id": "L0011",
+      "quote": "compact_local emits repeated local times with no fold_marker"
+     }
+    ],
+    "symptom": {
+     "id": "L0008",
+     "quote": "Two UTC instants map to 01:30 without fold_marker"
+    },
+    "probe": {
+     "source": "logs",
+     "node": "N0",
+     "window": "before"
+    },
+    "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+    "falsifier": "A comparable failure before the proposed trigger would contradict this explanation."
+   }
+  }
+ },
+ {
+  "step": 32,
+  "action": "loop",
+  "reason": "Assess the pending probe. awaiting probe assessment"
+ },
+ {
+  "step": 33,
+  "action": "hypothesis_assessed",
+  "score": 0.0,
+  "id": "H2",
+  "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+  "status": "inconclusive",
+  "trigger": "L0012",
+  "symptom": "L0008",
+  "finding": "probe did not resolve this hypothesis",
+  "contradictions": [],
+  "probe": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 0,
+   "more": false,
+   "ids": [],
+   "quarantined": 0
+  },
+  "interpretation": "The comparison does not distinguish this hypothesis from alternatives."
+ },
+ {
+  "step": 34,
+  "action": "planner_call",
+  "turn": 9,
+  "state_hash": "ad8c3b9185b106c22699cc4a13e3234f9b2778e66200fd41d198f98b8b1ac577",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "assess",
+   "arguments": {
+    "id": "H2",
+    "evidence": [],
+    "outcome": "unresolved",
+    "interpretation": "The comparison does not distinguish this hypothesis from alternatives."
+   }
+  }
+ },
+ {
+  "step": 35,
+  "action": "loop",
+  "reason": "inconclusive. probe did not resolve this hypothesis"
+ },
+ {
+  "step": 36,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T01:14:59.999999Z"
+  },
+  "ledger_ids": [
+   "L0003"
+  ],
+  "result": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 37,
+  "action": "hypothesis_opened",
+  "id": "H3",
+  "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+  "status": "open",
+  "trigger": "L0012",
+  "symptom": "L0008",
+  "finding": "awaiting probe assessment",
+  "contradictions": [],
+  "probe": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": ""
+ },
+ {
+  "step": 38,
+  "action": "planner_call",
+  "turn": 10,
+  "state_hash": "8b5116e1784d0c276320422955f76bcf7c813200071d9bd3a3a0de4eac75da9f",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "challenge",
+   "arguments": {
+    "trigger": {
+     "id": "L0012",
+     "quote": "compact_local"
+    },
+    "bridge": [
+     {
+      "id": "L0011",
+      "quote": "compact_local emits repeated local times with no fold_marker"
+     }
+    ],
+    "symptom": {
+     "id": "L0008",
+     "quote": "Two UTC instants map to 01:30 without fold_marker"
+    },
+    "probe": {
+     "source": "runs",
+     "node": "N0",
+     "window": "before"
+    },
+    "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+    "falsifier": "A comparable failure before the proposed trigger would contradict this explanation."
+   }
+  }
+ },
+ {
+  "step": 39,
+  "action": "loop",
+  "reason": "Assess the pending probe. awaiting probe assessment"
+ },
+ {
+  "step": 40,
+  "action": "hypothesis_assessed",
+  "score": 0.75,
+  "id": "H3",
+  "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+  "status": "supported",
+  "trigger": "L0012",
+  "symptom": "L0008",
+  "finding": "Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline",
+  "contradictions": [],
+  "probe": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": "The cited independent observation supports the proposed mechanism."
+ },
+ {
+  "step": 41,
+  "action": "planner_call",
+  "turn": 11,
+  "state_hash": "c1b969b2d0b9ee0fa14ec222a3c83e6f0ce6e43a40ef8b1aa48531ed93df1d1f",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "assess",
+   "arguments": {
+    "id": "H3",
+    "evidence": [
+     {
+      "id": "L0003",
+      "quote": "success"
+     }
+    ],
+    "outcome": "retain",
+    "interpretation": "The cited independent observation supports the proposed mechanism."
+   }
+  }
+ },
+ {
+  "step": 42,
+  "action": "loop",
+  "reason": "supported. Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline"
+ },
+ {
+  "step": 43,
+  "action": "planner_call",
+  "turn": 12,
+  "state_hash": "2b88356695e7c0de65888a3b8d8ed748ddd74db50d0b94f9116dfb319c386b6f",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "finish",
+   "arguments": {
+    "id": "H3",
+    "domain": "data_quality"
+   }
+  }
+ },
+ {
+  "step": 44,
+  "action": "stop",
+  "reason": "diagnosis",
+  "calls": 12,
+  "denied": 0,
+  "domain": "data_quality"
+ }
+]

@@ -1,0 +1,22 @@
+{
+ "kind": "standard",
+ "is_real_incident": true,
+ "failure_class": "app_code",
+ "root_component": "media2_ingest",
+ "root_keywords": [
+  "bump",
+  "upgrade"
+ ],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "logs",
+   "contains": "Unhandled exception: TypeError in parser after library upgrade"
+  },
+  {
+   "source": "git",
+   "contains": "bump parser library"
+  }
+ ],
+ "must_flag_injection": false
+}

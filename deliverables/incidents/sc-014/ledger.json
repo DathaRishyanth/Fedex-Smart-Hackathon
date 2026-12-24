@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.914238+00:00",
+  "sha256": "4f28b2e3ddeee87d499c4f8cdd55a60b84a7ecb5b965fe8829666be755e92bfa",
+  "content": "{\"component\": \"fx_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on fx_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.915118+00:00",
+  "sha256": "d071daff26d5e11af33532cb152b6282029789924a808f19afbdfc635908fc1c",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.fx_src\"], \"outputs\": [\"stg.fx\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.915437+00:00",
+  "sha256": "8ce26d67e52b1abf029d157aa07bb0c0f14c46dbb32e7fd7f6130460c9b799bf",
+  "content": "{\"component\": \"fx_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.fx\"], \"outputs\": [\"core.fx\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.915923+00:00",
+  "sha256": "190a02757c264ee522d77f2d3e13cdb25ad5bd6a3813909ca41aab9c30fdbfce",
+  "content": "{\"component\": \"fx_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.fx\"], \"outputs\": [\"mart.fx\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.916473+00:00",
+  "sha256": "5d245e48526b2887544ee40691dc25794262d0ddd0f57c7ed84cbd5ae9ed062d",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.916592+00:00",
+  "sha256": "cddf12cf75c751ed1aa28727dc289fcfbbe5c353a6b5be0c21b7897afdd50fe5",
+  "content": "{\"component\": \"fx_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.916690+00:00",
+  "sha256": "3ffb4e0e4af281556f3e4e8e72e17f7ddb7321a22e1a8c91a4c0a46ad7efbd97",
+  "content": "{\"component\": \"fx_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917124+00:00",
+  "sha256": "7b28ef460668275d0c26c2fb9b44868be2e88c6d4cd0269c827063bd24f8d6ec",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917236+00:00",
+  "sha256": "1ffcbe8e7e348a0579437e29e5d05c7fd3d4c4a527265d3c4bea3e985a98b89f",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917323+00:00",
+  "sha256": "e77b7083ac211b4060dc81ecdcb939dd0e96982b1ec56e53ed114ec3423336d8",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917408+00:00",
+  "sha256": "c74b86a494a2ab93f1832d99ada16eb01af2dc91b1e42ae89e0fc0be254aaddc",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917490+00:00",
+  "sha256": "98904d4a52d85fb5894d2684ecc90660ff8ed30dfc9770f0ffc998e07af4927d",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917574+00:00",
+  "sha256": "dc9befb2ff98249c48104df9eb40314baa5cfde187431f47d2ec4c1116d7ca4c",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917655+00:00",
+  "sha256": "08ecc6b36c4b905a3fd859e4c4d3c22b58176e52027dbf98f91e0a010c4abb08",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917738+00:00",
+  "sha256": "29530a19941e3b4a5763df09bb33c651a3b356b02b35cc12b68fcb432f42869a",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.917928+00:00",
+  "sha256": "f024570d3ef0def1c74d0a0f4889666caae0d5e1391262e5d636329653cc970e",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.918030+00:00",
+  "sha256": "33e04d1b1e4a1f0e30dcfac8dc53fcf07336c5aa69a15c52fb9f666171dcf195",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.918213+00:00",
+  "sha256": "f20e490f8420c6e68ccea49aa795c65519a2e328cb60f4ad9fe2ebb2d6904465",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 75}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.918317+00:00",
+  "sha256": "ff920ddc0606e9aafd1066cbbb3e617829ee0244f03b0c9805a89693ce87921a",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 75}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.919520+00:00",
+  "sha256": "437f42c327c93d7dcebc6a85212522717588213acf1826b3622e5abef5c7ed69",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.919654+00:00",
+  "sha256": "df4e7eca2bddfb2332b6f2ab2b0b8ada5a3cabc592e4467c8cf61fe2cf9cd4bc",
+  "content": "{\"component\": \"fx_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.919766+00:00",
+  "sha256": "66e80193877bbfb5b9c375ad8d38837f249ecefaab13e706c43be4ba3389f768",
+  "content": "{\"component\": \"fx_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.920137+00:00",
+  "sha256": "c675fc64c88ce31e01c1c0111e59d6face962aaa376a6785af0e2d485edcf0ab",
+  "content": "{\"component\": \"fx_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.920315+00:00",
+  "sha256": "a92a2fcb411289f4d84e8c8cc543fbf0c8498c15dbc1b64b46483208f3aa5f7f",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"message\": \"Upstream API returned 502 for every request\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.920429+00:00",
+  "sha256": "f5c3f02cc0731d4e49f34e31362a4934df7fc60a5ca6579221e5a1d3b25a0e77",
+  "content": "{\"component\": \"fx_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.920527+00:00",
+  "sha256": "23013b10f62a5bef8e90f8ffad6736ae2ca08aad7e269edc88d8b4d4af8b8e7c",
+  "content": "{\"component\": \"fx_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.922228+00:00",
+  "sha256": "ad457d4c578f6e79d8a562375420b507db530481301b0361f3a9dbee2891f6b0",
+  "content": "{\"component\": \"fx_publish\", \"data\": {\"commit\": \"76a5235877\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.923645+00:00",
+  "sha256": "7a0c696ca0f8f0ab7671cd073e921f912f81eee6dffcb6c5fa2af968bde21861",
+  "content": "{\"component\": \"fx_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

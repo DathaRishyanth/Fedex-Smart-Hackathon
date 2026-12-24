@@ -1,0 +1,42 @@
+[
+ {
+  "id": "H1",
+  "claim": "The local edit referencing fold_marker may have introduced the first ambiguous time.",
+  "supporting_ledger_ids": [
+   "L0010",
+   "L0008"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "node": "N0",
+    "window": "before"
+   },
+   "expected_if_false": "An earlier error about the same field rules out this edit as the origin."
+  },
+  "status": "rejected",
+  "contradicting_ledger_ids": [
+   "L0007"
+  ]
+ },
+ {
+  "id": "H2",
+  "claim": "Switching the upstream encoder to compact_local removed the marker that distinguishes two occurrences of 01:30. The assignment stage could no longer tell them apart.",
+  "supporting_ledger_ids": [
+   "L0011",
+   "L0012",
+   "L0008",
+   "L0003"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "runs",
+    "node": "N0",
+    "window": "before"
+   },
+   "expected_if_false": "If the same consumer was already failing before the switch, the proposed change is a weak explanation."
+  },
+  "status": "supported",
+  "contradicting_ledger_ids": []
+ }
+]

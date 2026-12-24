@@ -1,0 +1,3 @@
+{"component": "sensor_ingest", "criticality": "medium", "inputs": ["raw.sensor_src"], "outputs": ["stg.sensor"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "sensor_transform", "criticality": "medium", "inputs": ["stg.sensor"], "outputs": ["core.sensor"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "sensor_publish", "criticality": "high", "inputs": ["core.sensor"], "outputs": ["mart.sensor"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

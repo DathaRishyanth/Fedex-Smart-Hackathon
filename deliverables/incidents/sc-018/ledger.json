@@ -1,0 +1,379 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.075554+00:00",
+  "sha256": "99c503446eca688340a266abdfb6edb51daade0efdf2cd50ff45221a93ddc2fb",
+  "content": "{\"component\": \"media2_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on media2_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.078386+00:00",
+  "sha256": "314883a3f1da1bdf906dd726a94de68552310c6e1472f9b294560a70746ddd8d",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.media2_src\"], \"outputs\": [\"stg.media2\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.078613+00:00",
+  "sha256": "fdd179d62eadbca3b94ab271c1e025cd153ce45381251d0125eca91655612d5d",
+  "content": "{\"component\": \"media2_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.media2\"], \"outputs\": [\"core.media2\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.078918+00:00",
+  "sha256": "44064d547985d56298801363a9bfa66e54ea2aed73cab1e3c1a9a827dcae510b",
+  "content": "{\"component\": \"media2_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.media2\"], \"outputs\": [\"mart.media2\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.079505+00:00",
+  "sha256": "6bcf5a4abfccf65d414b9428a8ed4ace2028171e8d219ccf59fbc56f2cd35def",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.079628+00:00",
+  "sha256": "72e92d1d3a66ca73adb1270c41199679c0ff88909ba37c8a192f903e7b36845a",
+  "content": "{\"component\": \"media2_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.079732+00:00",
+  "sha256": "cd1e34abf56e0d129aa12be3a5c632bc981fdf0de2737f0e2f2f95ad09fcf7d3",
+  "content": "{\"component\": \"media2_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.080178+00:00",
+  "sha256": "33786c6cecf6748ff933fb5d22f7b5be47c74bc2b7fe30abb6bd7ee03b36cd7a",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.080287+00:00",
+  "sha256": "a47bd909975b7a482dc64ecf7382351affa0eeb64e3ae92a2c4b56277dbde06b",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.080379+00:00",
+  "sha256": "5decbe55017f23e50d8c5f8bfd352fd33c65ed4b17cf6f9235921537337e2c99",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.080471+00:00",
+  "sha256": "ff287580d5d16f7c804db2134dc835b96acdd30e16785492afe9dacfa64652b7",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.080563+00:00",
+  "sha256": "507778031607afee0399a9ae9141e2b442fcd10b31d15e043c29970633171bb3",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.080652+00:00",
+  "sha256": "c800f0b109e7e9e131f0a603e76f5a53c00b6971ae31047ace70e43de142c5f3",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.080739+00:00",
+  "sha256": "79f174a0690b7d11d6bd7967775eae924a47c2149cbd558a594daea3f2d3ff9f",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.081441+00:00",
+  "sha256": "f55cafa40f92e9968c156759b638fbfdb1529f7ef8d8ae95cc07e3d76e9fe48a",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.081580+00:00",
+  "sha256": "637f930afeb93089823ba30b57d398a6c814632cfae6d5da4d572e19830671a0",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.081685+00:00",
+  "sha256": "5cb5132c0935e5a55f140c5c85ce551981eaf894776efc1f2447e92b1425729d",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.081781+00:00",
+  "sha256": "1e561c87d592eb1c315e6c215b25faceae606371dd793816891d5e07cc3536a3",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 44}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.081902+00:00",
+  "sha256": "0462ed5dbd49d111c0f99ef4d513f2931e66e03d3a5d1c2419c52ed13a13d1bb",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 44}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.083213+00:00",
+  "sha256": "165eec5c567aaae7ea8ed65bbc1ef1eccb01883c1c3a6fe2fcdb820876d3591c",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.083430+00:00",
+  "sha256": "b0559dce6f0906b63a41bf04842b8184a90626297ebf41b7a6fb0d9cff3735ce",
+  "content": "{\"component\": \"media2_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.084421+00:00",
+  "sha256": "d33192a5cbc28841cd26568d5579b4621b29151124a5eebc6d27e5baf4305f9c",
+  "content": "{\"component\": \"media2_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.084630+00:00",
+  "sha256": "e3b2990e88de2211d23c23cd7e6d58cb33876924a0edcb22df307369a3ed8925",
+  "content": "{\"component\": \"media2_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.085103+00:00",
+  "sha256": "762734e2ab42ef3bc393e6a7035fa4276f78809e21e9410f0ba276e73b57ac4a",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"message\": \"Unhandled exception: TypeError in parser after library upgrade\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.085223+00:00",
+  "sha256": "e89cf46032ea082e6625fb6a2a6b3e4c8dd463c2fb2c36a18d8cb802cf0c7771",
+  "content": "{\"component\": \"media2_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.085460+00:00",
+  "sha256": "8d969ffb6bbf2ad83c9a5ab7fc7fcb490020c5c3204b3726615209a6669ba80c",
+  "content": "{\"component\": \"media2_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.086451+00:00",
+  "sha256": "4eeade632d34eb7efd88e088566c482fb909baac4a19d2596c0f4a964101203f",
+  "content": "{\"component\": \"media2_publish\", \"data\": {\"commit\": \"028ffe5fe5\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.086593+00:00",
+  "sha256": "1899a945881967fbd46ee8ca339486f8cb588f1335da8895c95e226672976261",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"commit\": \"4e46f2863e\", \"diff\": \"- parser==2.1\\n+ parser==3.0\", \"message\": \"bump parser library\"}, \"source\": \"git\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0029",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.087391+00:00",
+  "sha256": "39886ba024470539b4fc2072d446b129c37cb06d269d10982c2c20e9d9587521",
+  "content": "{\"component\": \"media2_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

@@ -1,0 +1,213 @@
+{
+ "incident_id": "INC-a23bec3f",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "error_count alert on media2_publish",
+ "is_real_incident": true,
+ "failure_domain": "app_code",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "media2_ingest",
+ "downstream_impact": [
+  "media2_publish",
+  "media2_transform"
+ ],
+ "observed_downstream_impact": [
+  "media2_publish",
+  "media2_transform"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "media2_ingest",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "git",
+   "component": "media2_ingest",
+   "ledger_id": "L0028"
+  },
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "media2_ingest",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "media2_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "orchestrator",
+   "component": "media2_ingest",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "media2_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "media2_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "media2_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "media2_ingest",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "media2_ingest",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "media2_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "media2_transform",
+   "ledger_id": "L0026"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "media2_ingest",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "media2_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: commit 'bump parser library' on media2_ingest preceded and is linked to: anomalous error_count, error log, failed run, failed task on media2_ingest",
+  "causal_chain": [
+   {
+    "statement": "A git change preceded the first symptom on media2_ingest at 2026-11-11T04:00:00Z: bump parser library (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0028"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "media2_ingest first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include anomalous error_count, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0002",
+     "L0005",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream media2_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "downstream media2_transform showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0026"
+    ]
+   },
+   {
+    "statement": "alert received: error_count alert on media2_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: commit 'bump parser library' on media2_ingest preceded and is linked to: anomalous error_count, error log, failed run, failed task on media2_ingest",
+    "ledger_ids": [
+     "L0028",
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: library, parser; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "error_count alert on media2_publish",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0005",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0026",
+  "L0028"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Revert commit 4e46f2863e on media2_ingest after review.\nProposed patch (not applied, check against the repository):\n+ parser==2.1\n- parser==3.0",
+  "files_or_config": [
+   "media2_ingest: commit 4e46f2863e"
+  ],
+  "risk": "A revert may drop other fixes.",
+  "impact": "media2_ingest and 2 downstream job(s): media2_transform, media2_publish",
+  "validation_plan": "In staging, apply the proposal and re-run media2_ingest, then media2_transform, media2_publish. Add a regression test and run CI. Confirm the original symptom is gone.",
+  "rollback": "Re-apply commit 4e46f2863e."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.025,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

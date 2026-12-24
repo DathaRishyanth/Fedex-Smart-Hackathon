@@ -1,0 +1,4 @@
+{"component": "stock_load", "criticality": "medium", "inputs": ["src.stock"], "outputs": ["tmp.stock"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:00:00Z"}
+{"component": "stock_model", "criticality": "medium", "inputs": ["tmp.stock"], "outputs": ["dw.stock"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "stock_serve", "criticality": "high", "inputs": ["dw.stock"], "outputs": ["rpt.stock"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}
+{"component": "stock_sidecar", "criticality": "low", "inputs": ["x.stock"], "outputs": ["y.stock"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-10T20:00:00Z"}

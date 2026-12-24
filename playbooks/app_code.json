@@ -1,0 +1,29 @@
+{
+ "class": "app_code",
+ "title": "Framework or application-code defect",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "traceback|nullpointer|typeerror|keyerror|attributeerror|indexerror|unhandled exception|segfault",
+   "weight": 5
+  },
+  {
+   "source": "git",
+   "pattern": "def |refactor|upgrade|bump",
+   "weight": 2
+  }
+ ],
+ "evidence_checklist": [
+  "logs",
+  "git"
+ ],
+ "typical_hypotheses": [
+  "A code or library change introduced a defect"
+ ],
+ "remediation_template": {
+  "proposed_change": "Fix or revert the offending code change.",
+  "risk": "A revert may drop other fixes.",
+  "validation_plan": "Add a regression test and run CI.",
+  "rollback": "Re-deploy the previous build."
+ }
+}

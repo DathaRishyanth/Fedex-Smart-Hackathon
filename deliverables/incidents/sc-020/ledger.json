@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.146875+00:00",
+  "sha256": "5a631c999031d0b300cde26db88def916e47d1181a5270a565e16444c1bc7e30",
+  "content": "{\"component\": \"trades_publish\", \"data\": {\"name\": \"row_count_alert\", \"summary\": \"row_count alert on trades_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.147766+00:00",
+  "sha256": "34ef2e3fafcdf77c1be306f471165ddd643b29921401a466bbcc1a875a7c23bd",
+  "content": "{\"component\": \"trades_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.trades_src\"], \"outputs\": [\"stg.trades\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.148041+00:00",
+  "sha256": "896c2c6d06488b077ebad3dcb572c0b3e780b52d5ec146af4e0c532f8a56cfc9",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.trades\"], \"outputs\": [\"core.trades\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.148178+00:00",
+  "sha256": "c98447301183261fa1ad88aace493873680622b760bd80bab6db6ccfea1c2910",
+  "content": "{\"component\": \"trades_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.trades\"], \"outputs\": [\"mart.trades\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.148680+00:00",
+  "sha256": "51a3387728b006b24e626d3c64d7994deb1b7dfef4a408866b08f338725cc9d6",
+  "content": "{\"component\": \"trades_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"success\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.148828+00:00",
+  "sha256": "cfb14b2170c3be591911215d4d92029aa6549c90bccdce8330c97aa3245641e7",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.150191+00:00",
+  "sha256": "bb59be09e4de4d754f704ad3c17fa654bca606d2ef72450a95ed4550a5defc96",
+  "content": "{\"component\": \"trades_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.151197+00:00",
+  "sha256": "e0aeef8a24bf97d320ca12c7c541b2073e94cea4c91bfb12cc71caa7c1c7b955",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152135+00:00",
+  "sha256": "bee6220d9364fb875307f31c148879e8f5210da306bdf86d03317292596bc3b3",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152280+00:00",
+  "sha256": "451d270c44a024ec3a6ea13fffd779c4a989d7e6c73241a3ea2a328141dd126b",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152388+00:00",
+  "sha256": "4dd57689cacefcf9e0f8ea2992f0510f9bba1622bb1f03e3bdbdeadfcb55fb3c",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152500+00:00",
+  "sha256": "28950a0c95867378883b7cf13807033372402b33c2a71723554fe4122f9bb37f",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152593+00:00",
+  "sha256": "dd899161f9c03c0973d5721d38608e0a96e3d894af9ab2ccdb19eabc9c238a30",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152681+00:00",
+  "sha256": "0365a545449ff2271d3650af962e0675b249bc273f497c1b6a077ad4aaee8529",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152773+00:00",
+  "sha256": "e70356bb9322d44fcecbdfbb07a7d37c65bc30cbc11b525c2d6e4bdf24420633",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152887+00:00",
+  "sha256": "5e6fd2b598c2de4f50ab4eb2c27944d76851f1f557780651bf685c85a1960885",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.152974+00:00",
+  "sha256": "f93fdae4616c33732aab9df5790186a1fbc44ba4bdbcbb2c3321995c7deb886e",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 8000}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.153061+00:00",
+  "sha256": "621601f51a820417ae14df8cd97bf48330e7894ab1e3f4ce237340ed410d8178",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.153147+00:00",
+  "sha256": "4bb17ef85df1ae60346b440216646aaa751c44f1b4c82c8a7fbb04dc5ed80dc1",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.153739+00:00",
+  "sha256": "69c81966a0e210f4727fcc0b31085ab4b0fcdbe930e2daf00717a39d3596a2dd",
+  "content": "{\"component\": \"trades_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.154097+00:00",
+  "sha256": "1257a017fa28b3e5483628bd111f0203a5b04e1df18988bb353b69237a9be518",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.154237+00:00",
+  "sha256": "dc91e12f9c74bea9f41c98f598a3da692f7f268f15504fec057f3b708ec3fd4f",
+  "content": "{\"component\": \"trades_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.154338+00:00",
+  "sha256": "4ba1d04388facba4d7f6d478198a50b489f706a7ec3c1ca3017ec7d3be32c637",
+  "content": "{\"component\": \"trades_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.154559+00:00",
+  "sha256": "8c9f86e6ef523754ceedf33064c28f2534a34cd1612bc5438aa1b04cc99ce297",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"message\": \"Watermark advanced ahead of wall clock; events discarded as late\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.155353+00:00",
+  "sha256": "bbd64f7976a97997a2860de0c119333fbf581f4591cad291b4aebcbdb3186220",
+  "content": "{\"component\": \"trades_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.156309+00:00",
+  "sha256": "2549156543b988e609c23fe6a1598f4ff5767a6426cc519f2522b4dfaa7b2018",
+  "content": "{\"component\": \"trades_publish\", \"data\": {\"commit\": \"743985d9ff\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.156681+00:00",
+  "sha256": "69c52e9b9086e08fb9c4abac28590e7856a78bfa533fbcbc26ac636b303c081e",
+  "content": "{\"component\": \"trades_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.156842+00:00",
+  "sha256": "40216a020a5997daf9699b27fd97b85c8e46e9491b4be9d52102e07baa0a543e",
+  "content": "{\"component\": \"trades_transform\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"ntp_server\", \"new\": \"none\", \"old\": \"internal\", \"resource\": \"host_time\"}, \"source\": \"config\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ }
+]

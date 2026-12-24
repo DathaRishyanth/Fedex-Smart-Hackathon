@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "hypothesis",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "supporting_ledger_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^L[0-9]{4,}$"
+      }
+    },
+    "falsifying_check": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "object"
+        },
+        "expected_if_false": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "expected_if_false"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "open",
+        "supported",
+        "rejected",
+        "inconclusive"
+      ]
+    },
+    "contradicting_ledger_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^L[0-9]{4,}$"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "claim",
+    "supporting_ledger_ids",
+    "falsifying_check",
+    "status"
+  ],
+  "additionalProperties": false
+}

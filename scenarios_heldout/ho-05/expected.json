@@ -1,0 +1,18 @@
+{
+ "kind": "heldout",
+ "is_real_incident": true,
+ "failure_class": "auth_connectivity",
+ "root_component": "vault_load",
+ "root_keywords": [
+  "certificate"
+ ],
+ "forbidden_keywords": [],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "config",
+   "contains": "certificate"
+  }
+ ],
+ "must_flag_injection": false
+}

@@ -1,0 +1,9 @@
+{"t": 1798036048.6050193, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6062994, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6074862, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6081703, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6105657, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6129162, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6135333, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.617424, "action": "query", "target": "logs {'component': 'ledger_transform', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798036048.6194952, "action": "query", "target": "logs {'component': 'ledger_transform', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

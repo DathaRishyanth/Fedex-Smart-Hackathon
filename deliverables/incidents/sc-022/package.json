@@ -1,0 +1,121 @@
+{
+ "incident_id": "INC-153b2a38",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "row_count alert on returns_transform",
+ "is_real_incident": true,
+ "failure_domain": "generic",
+ "severity": {
+  "level": "SEV3",
+  "justification": "a high-criticality job is in the blast radius"
+ },
+ "first_affected_component": "returns_transform",
+ "downstream_impact": [
+  "returns_publish"
+ ],
+ "observed_downstream_impact": [],
+ "diagnosis_status": "inconclusive",
+ "suspected_cause_component": null,
+ "timeline": [
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "returns_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "returns_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "returns_transform",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "returns_transform",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "returns_transform",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "not confirmed",
+  "causal_chain": [
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "returns_transform first showed anomalous row_count at 2026-11-11T06:10:00Z. Observed symptoms include anomalous row_count",
+    "ledger_ids": [
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "alert received: row_count alert on returns_transform",
+    "ledger_ids": [
+     "L0001"
+    ]
+   }
+  ],
+  "confidence": 0.25,
+  "confidence_basis": "no hypothesis reached the confirmation threshold"
+ },
+ "symptom": "row_count alert on returns_transform",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0018",
+  "L0019"
+ ],
+ "missing_evidence": [
+  "a direct link between the symptom and: Likely trigger: config labels.owner team-a -> team-b on returns_ingest preceded and is linked to: anomalous row_count on returns_transform",
+  "no error log from returns_transform"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Collect the missing evidence before changing anything. Provisional until the cause is confirmed: Have the component owner review the listed evidence before any change.",
+  "files_or_config": [],
+  "risk": "Cause is unclassified; acting on a guess may make things worse.",
+  "impact": "returns_transform and 1 downstream job(s): returns_publish",
+  "validation_plan": "Reproduce the symptom before and after any change.",
+  "rollback": "Revert whatever change is made."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.019,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

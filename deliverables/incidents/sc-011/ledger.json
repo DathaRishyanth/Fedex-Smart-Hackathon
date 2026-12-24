@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.812757+00:00",
+  "sha256": "fc866688e5e8192557573703e2593a340f277c5fda89738e4d041fc8f9ab759c",
+  "content": "{\"component\": \"search_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on search_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.814074+00:00",
+  "sha256": "6507d11d330b2ff2b3e7f601ef08b584fdb4153b613ca748f0a38c613e8bc118",
+  "content": "{\"component\": \"search_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.search_src\"], \"outputs\": [\"stg.search\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.814227+00:00",
+  "sha256": "61cb76f259751bc358e0efd37faab872f51f62bc465f6ae3efe7b46b4dab88fc",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.search\"], \"outputs\": [\"core.search\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.814347+00:00",
+  "sha256": "7207fd41b3f822a5688c3489719f5e8b27ea1fb9998d9deccd2d8c7c97e7441e",
+  "content": "{\"component\": \"search_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.search\"], \"outputs\": [\"mart.search\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.814878+00:00",
+  "sha256": "95345584b6d82bf567cfc479305988510bd0c7ad50228211104fa4960ba52a48",
+  "content": "{\"component\": \"search_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"success\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.814997+00:00",
+  "sha256": "04e435949df5365a471a66f3a6a64f8748c22ed544ad7d6396b1cce363cac17d",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.815095+00:00",
+  "sha256": "8e52e03288cf954e574a9bdf579a5209e6d4fca10efec83c6b4fc99aecb2f048",
+  "content": "{\"component\": \"search_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.815495+00:00",
+  "sha256": "71a8c67616daba9ebe3211ebdb85aea778ceae1b6f71b134386421e07558c0f5",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.815600+00:00",
+  "sha256": "78f75fb049fa9ed268b49b7beb7779aca6db41c99150b7cf221df133cdbff422",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.815687+00:00",
+  "sha256": "6e0a06a19d340ae8acbf400d42f34935a1446dca88ee839b55fef8a565f095f8",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.815774+00:00",
+  "sha256": "2709123b6afbde93ccdf19ee33419bfc8069572c5fbcb1f3058021b38148f05e",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.815884+00:00",
+  "sha256": "c0308188335f2d27d6920dcb639ba659228950af3dea0c0ad7968240633a4f62",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.815970+00:00",
+  "sha256": "e8c47c6c4a9aa7ffdb44dfd295e05dd200d1af5ea6e34573fb8ca426a23cf559",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.816056+00:00",
+  "sha256": "58aaa60a7be8a93ec38d902ac0545324e4298c332f4f4020dc507b592cab0ac5",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.818072+00:00",
+  "sha256": "d9058ff99a593cf859df11de4dff21280f1b11c0dd208a3117f112e6fd0e19ff",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.818206+00:00",
+  "sha256": "52a89b07dd7da476afe26ae499cdbeee8573413782245881e7f9567ddedf0e5e",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.818304+00:00",
+  "sha256": "096b73ba10b062eda8d6afd4a84ba3dfb5316a8c66392e24d05e6fd0a0523174",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.818395+00:00",
+  "sha256": "9575ea50e9b29c16d70e4970c51caed0fff1c05672a386de28d7720683cbbd8b",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 6}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.818482+00:00",
+  "sha256": "5c37a214e5a854e824e82eaf317bfd468783fbd882666d202fe9fea0f4629a6a",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"name\": \"error_count\", \"value\": 6}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.819245+00:00",
+  "sha256": "c196b09d5bf91733a36f0fc31beded2deba2dc249fb867513a73024e172bdb4f",
+  "content": "{\"component\": \"search_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.819382+00:00",
+  "sha256": "ca6a70db7d58f6c603f5d39279b51d0663b81de1372c36c8f5216d935ed4af68",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.820352+00:00",
+  "sha256": "f833a475997f4c15e7b27607d3c5b2b45a3b04e9d036eca71c118e3a49375051",
+  "content": "{\"component\": \"search_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.820512+00:00",
+  "sha256": "867b7babaeb5d5c7c02f4bfad2d7e92c3f5893a57fe5f22fc7386fe9cd69c359",
+  "content": "{\"component\": \"search_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.820626+00:00",
+  "sha256": "7978d09e388a1ad4eb947dac1ab90302d1427312f0f93a64ec42efe7289f66b2",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"message\": \"OOMKilled: container exceeded resource limit\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.820758+00:00",
+  "sha256": "f5b1c51973b979bdeaecda91a06e354a58badb1acdec5f161e434afccb8cfbbb",
+  "content": "{\"component\": \"search_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.823342+00:00",
+  "sha256": "7703bbbb8952869c30dfa30f50f7a9d3f3ab50fb3a1db6b8a6fcb25d005c6adf",
+  "content": "{\"component\": \"search_publish\", \"data\": {\"commit\": \"61e8dd67f8\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.824870+00:00",
+  "sha256": "4ab1a5a949ca6ef55e2fc27a204a677fe94fe658c67f6db6767501c80df71ab1",
+  "content": "{\"component\": \"search_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.825025+00:00",
+  "sha256": "ccd0e6471c90cfac7cc731e7b87cb5e2c4642e055ece100d46f45b2dc23b1728",
+  "content": "{\"component\": \"search_transform\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"memory\", \"new\": \"1Gi\", \"old\": \"8Gi\", \"resource\": \"job_spec\"}, \"source\": \"config\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ }
+]

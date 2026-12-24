@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.702344+00:00",
+  "sha256": "c34f45c0a9b3862c7014f900dc163f3cf9aba84dc721a989cadd43d0a0042356",
+  "content": "{\"component\": \"media_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on media_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.703104+00:00",
+  "sha256": "7efcc882a3de3c5ee2f5e482633d8a30791558aec7c27d9994a57a01d808744b",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.media_src\"], \"outputs\": [\"stg.media\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.703361+00:00",
+  "sha256": "84dddfd1e4b851c374bf083035f857265b3390354e9f2875b818e52702433163",
+  "content": "{\"component\": \"media_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.media\"], \"outputs\": [\"core.media\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.703664+00:00",
+  "sha256": "aabb46ec49a15878497f3d44965f017299f011bd5ff8b0b784780ac79b1f90bb",
+  "content": "{\"component\": \"media_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.media\"], \"outputs\": [\"mart.media\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.704346+00:00",
+  "sha256": "baaecf0b101f7cd76eaa45ff3b9ed3a68dae817ce281a52041c6d2a1fd8d0688",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.704474+00:00",
+  "sha256": "864be45222018a65baf5c999834d950af531bb4204d711666ec6669133923a69",
+  "content": "{\"component\": \"media_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.704574+00:00",
+  "sha256": "f234a52dc7f4003dd596515725213d476e398e6282554e0d2972c62d78796557",
+  "content": "{\"component\": \"media_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.705680+00:00",
+  "sha256": "9369b2070fa9532df7dbe8f0066e8fd6cc44174071bea476841a558702c1b8c5",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.706000+00:00",
+  "sha256": "b99ca04422f3b823b5665f5210a1e39732cb09880b4ac93b02a4ce89988d6ff5",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.706123+00:00",
+  "sha256": "6fbdcffae2e723a59f3933325430c67517ebd2d772994a9622e6acee8b19d033",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.706291+00:00",
+  "sha256": "b549b8a088202b7fde9642bcf7099f3f28cdfc55ab25eff006f63d3c702dab8f",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.706606+00:00",
+  "sha256": "9e367f623ce4ba5ae28c595ee4aba60982ea2459b6d55cedeacdbba4910c25d8",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.706878+00:00",
+  "sha256": "21071b84ab69024ad8722565c01a2221ebfa0f122c42fdc4ae08d0a5729d0c46",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.707284+00:00",
+  "sha256": "4f5d21716bf84602cc2254a4201ec01f68cea581fdf3b1419ba1951de9474bb3",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.707978+00:00",
+  "sha256": "8a94ad7c83e0f4d5ffa6199bf08c503f6881cd10b005fb313cc80c5d11b36dc2",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.708539+00:00",
+  "sha256": "abd00379b9fb9fe972301b59d0d5336ee3ff168479f4368deb06e4480abd9aed",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.709211+00:00",
+  "sha256": "f2f39e34bbb754191c6b2e6feb676f9f1c7da608e2c79d0d255fa6fef3a0fe13",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.709336+00:00",
+  "sha256": "1235e00240b48fa42768cc74e6218d20d1dd3b5d26b0d1cac2a2da9c10c3873e",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 30}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.709444+00:00",
+  "sha256": "0bc54edba094fd2101b91f71289f3acd40e5e33f87e776e306c9fc08d5cc4f74",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 30}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.711138+00:00",
+  "sha256": "5b4d90f5747a09dd7e67eacecb1ec3e0e9ea8944cc39ff98be4ed7c309d3339e",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.711343+00:00",
+  "sha256": "e8ea2f7c8217ae6e1141afb490529c5183edc659a090d06dc12e47a3a782ca5b",
+  "content": "{\"component\": \"media_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.711583+00:00",
+  "sha256": "3d38239baee5ca62e6a1a7e43dcff54c1cd21e3fb79a14b90206a9c85af70c62",
+  "content": "{\"component\": \"media_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.711755+00:00",
+  "sha256": "50951375c46c9982de53ee70bf4d2c970fb1e768281e960212b1b058be50c04e",
+  "content": "{\"component\": \"media_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.712291+00:00",
+  "sha256": "e7be3edf6da10c0e5e154a551d4b67dba5fcd7990171bdc2c28dce5c79dd050e",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"message\": \"503 service unavailable: backendError from storage region\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.712620+00:00",
+  "sha256": "e84396bd69b43aaa28a8a0ba1f1f6acda11bfc1860c6c7d7450a6e9903469390",
+  "content": "{\"component\": \"media_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.713125+00:00",
+  "sha256": "5b6c30c5e25b4f87b4ca498b159fd9a980bc40cc1e7cd05223a43ad725c4cce0",
+  "content": "{\"component\": \"media_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.715260+00:00",
+  "sha256": "5b62efb1feb8d2d220453c11d66b8fcb1b8aa222eb314bb9200dba835ef59714",
+  "content": "{\"component\": \"media_publish\", \"data\": {\"commit\": \"8c987ddebb\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.716002+00:00",
+  "sha256": "62cab61cfa7f462764c7d20d381a7e42610896da688426fa1004eb61eb35af25",
+  "content": "{\"component\": \"media_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

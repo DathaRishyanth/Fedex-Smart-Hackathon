@@ -1,0 +1,2 @@
+{"commit": "0263796cda", "component": "promo_model", "diff": "+ ROUND(price)", "message": "round price field", "ts": "2026-11-11T03:00:00Z"}
+{"commit": "1d5d29b1e0", "component": "promo_model", "diff": "+ CAST(price AS INT64)", "message": "cast price field", "ts": "2026-11-11T04:00:00Z"}

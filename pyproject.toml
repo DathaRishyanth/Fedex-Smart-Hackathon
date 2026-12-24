@@ -1,0 +1,17 @@
+[project]
+name = "incident-agent"
+version = "0.3.0"
+requires-python = ">=3.10"
+dependencies = ["jsonschema==4.26.0"]
+[project.optional-dependencies]
+dev = ["pytest==9.0.2"]
+[project.scripts]
+incident-agent = "agent.cli:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["agent*"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

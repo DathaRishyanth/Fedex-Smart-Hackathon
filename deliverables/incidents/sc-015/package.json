@@ -1,0 +1,199 @@
+{
+ "incident_id": "INC-811f2a14",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "null_ratio alert on survey_publish",
+ "is_real_incident": true,
+ "failure_domain": "data_quality",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "survey_ingest",
+ "downstream_impact": [
+  "survey_publish",
+  "survey_transform"
+ ],
+ "observed_downstream_impact": [
+  "survey_publish",
+  "survey_transform"
+ ],
+ "diagnosis_status": "proximate_only",
+ "suspected_cause_component": "survey_ingest",
+ "timeline": [
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "survey_ingest",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "survey_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "orchestrator",
+   "component": "survey_ingest",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "survey_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "survey_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "survey_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "survey_ingest",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "survey_ingest",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "survey_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "survey_transform",
+   "ledger_id": "L0026"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "survey_ingest",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "survey_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Proximate cause only: survey_ingest failed with: Assertion failed: null ratio above threshold in source file (the underlying trigger is not established)",
+  "causal_chain": [
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "survey_ingest first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include anomalous null_ratio, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0002",
+     "L0005",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream survey_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "downstream survey_transform showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0026"
+    ]
+   },
+   {
+    "statement": "alert received: null_ratio alert on survey_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Proximate cause only: survey_ingest failed with: Assertion failed: null ratio above threshold in source file (the underlying trigger is not established)",
+    "ledger_ids": [
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.6,
+  "confidence_basis": "the error states a cause; no linked change found"
+ },
+ "symptom": "null_ratio alert on survey_publish",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0005",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0026"
+ ],
+ "missing_evidence": [
+  "what triggered the error: no linked change was found"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "For the proximate cause only: Quarantine bad input and add a validation check at ingestion.",
+  "files_or_config": [],
+  "risk": "Quarantining delays data.",
+  "impact": "survey_ingest and 2 downstream job(s): survey_transform, survey_publish",
+  "validation_plan": "Run the check against past good and bad batches.",
+  "rollback": "Remove the check."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.022,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

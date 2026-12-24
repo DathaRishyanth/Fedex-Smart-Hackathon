@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ledger_row",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^L[0-9]{4,}$"
+    },
+    "source": {
+      "enum": [
+        "alerts",
+        "logs",
+        "metrics",
+        "runs",
+        "orchestrator",
+        "git",
+        "config",
+        "source_data",
+        "history"
+      ]
+    },
+    "query": {
+      "type": "object"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "content": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "query",
+    "timestamp",
+    "sha256",
+    "content"
+  ],
+  "additionalProperties": false
+}

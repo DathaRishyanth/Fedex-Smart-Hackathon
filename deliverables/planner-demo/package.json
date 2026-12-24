@@ -1,0 +1,194 @@
+{
+ "model_interpretation": {
+  "hypothesis": "Switching the upstream encoder to compact_local removed the marker that distinguishes two occurrences of 01:30. The assignment stage could no longer tell them apart.",
+  "assessment": "The consumer succeeded before the switch. The later producer sample shows two instants collapsing into one local time. The consumer error describes that same ambiguity.",
+  "ledger_ids": [
+   "L0011",
+   "L0012",
+   "L0008",
+   "L0003"
+  ]
+ },
+ "incident_id": "demo-fold",
+ "detected_at": "2026-11-01T12:10:00Z",
+ "signal": "Departure totals stopped advancing",
+ "is_real_incident": true,
+ "failure_domain": "infra_config",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has passed its recorded SLA deadline"
+ },
+ "first_affected_component": "slot_assigner",
+ "downstream_impact": [
+  "departures"
+ ],
+ "observed_downstream_impact": [
+  "departures"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "clock_ingress",
+ "timeline": [
+  {
+   "ts": "2026-10-31T23:00:00Z",
+   "source": "runs",
+   "component": "clock_ingress",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-10-31T23:01:00Z",
+   "source": "runs",
+   "component": "slot_assigner",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-01T01:15:00Z",
+   "source": "config",
+   "component": "clock_ingress",
+   "ledger_id": "L0011"
+  },
+  {
+   "ts": "2026-11-01T02:10:00Z",
+   "source": "source_data",
+   "component": "clock_ingress",
+   "ledger_id": "L0012"
+  },
+  {
+   "ts": "2026-11-01T11:58:00Z",
+   "source": "runs",
+   "component": "clock_ingress",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-01T12:00:00Z",
+   "source": "runs",
+   "component": "slot_assigner",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-11-01T12:00:02Z",
+   "source": "logs",
+   "component": "slot_assigner",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-01T12:05:00Z",
+   "source": "runs",
+   "component": "departures",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-01T12:05:02Z",
+   "source": "logs",
+   "component": "departures",
+   "ledger_id": "L0009"
+  },
+  {
+   "ts": "2026-11-01T12:10:00Z",
+   "source": "alerts",
+   "component": "departures",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: config on clock_ingress at 2026-11-01T01:15:00Z \u201ccompact_local\u201d preceded \u201cTwo UTC instants map to 01:30 without fold_marker\u201d on slot_assigner. Intermediate observation \u201ccompact_local emits repeated local times with no fold_marker\u201d.",
+  "causal_chain": [
+   {
+    "statement": "Run inputs and outputs connect clock_ingress upstream of slot_assigner.",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004",
+     "L0005"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has passed its recorded SLA deadline",
+    "ledger_ids": [
+     "L0003",
+     "L0005",
+     "L0006"
+    ]
+   },
+   {
+    "statement": "slot_assigner first showed failed run at 2026-11-01T12:00:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0005",
+     "L0008"
+    ]
+   },
+   {
+    "statement": "downstream departures showed symptoms afterwards",
+    "ledger_ids": [
+     "L0006",
+     "L0009"
+    ]
+   },
+   {
+    "statement": "alert received: Departure totals stopped advancing",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: config on clock_ingress at 2026-11-01T01:15:00Z \u201ccompact_local\u201d preceded \u201cTwo UTC instants map to 01:30 without fold_marker\u201d on slot_assigner. Intermediate observation \u201ccompact_local emits repeated local times with no fold_marker\u201d.",
+    "ledger_ids": [
+     "L0011",
+     "L0012",
+     "L0008",
+     "L0003"
+    ]
+   }
+  ],
+  "confidence": 0.75,
+  "confidence_basis": "Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline"
+ },
+ "symptom": "Departure totals stopped advancing",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0005",
+  "L0006",
+  "L0008",
+  "L0009",
+  "L0011",
+  "L0012"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Review the evidence and request further investigation if necessary. No change proposed at Level 01.",
+  "files_or_config": [],
+  "risk": "A plausible correlation can still be coincidental. Verify before changing any system.",
+  "impact": "slot_assigner and 1 downstream job(s): departures",
+  "validation_plan": "Reproduce the symptom before and after any change.",
+  "rollback": "Revert whatever change is made."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.024,
+  "model_calls": 0,
+  "mode": "replay",
+  "token_accounting": "no_provider_meter",
+  "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "temperature": null,
+  "planner_turns": 8
+ },
+ "trace_path": "trace.json"
+}

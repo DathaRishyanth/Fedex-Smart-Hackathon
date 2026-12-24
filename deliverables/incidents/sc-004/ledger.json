@@ -1,0 +1,379 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.571139+00:00",
+  "sha256": "684a20fddb874c26e872b27ea89f0c778d7d26030a13d05a47e1e0aba7829f24",
+  "content": "{\"component\": \"rides_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on rides_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.571605+00:00",
+  "sha256": "5bc9b56ed216b25a6a02c03de13a07babfa35cf0079a03ceed962a3ed11e9aeb",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.rides_src\"], \"outputs\": [\"stg.rides\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.572520+00:00",
+  "sha256": "ca21de9bd908ac66dac0e92965036e9d8a46597bf8945a36913a6c2c21ec65a3",
+  "content": "{\"component\": \"rides_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.rides\"], \"outputs\": [\"core.rides\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.572714+00:00",
+  "sha256": "d0ed826334f87838c1d5614d62df7431c62c7fbce8e3c66ca517520eb050d165",
+  "content": "{\"component\": \"rides_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.rides\"], \"outputs\": [\"mart.rides\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.573932+00:00",
+  "sha256": "98f3beb49a481fc61f4376ef7c4972e06afb2daa4383094564d4912c9c6ee273",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.574086+00:00",
+  "sha256": "9da7a64909835b560b47b2fce26846be7620460e9c837c8a1d3f943f35522bd1",
+  "content": "{\"component\": \"rides_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.574198+00:00",
+  "sha256": "d4edc55142ae26b8bbda444d1215812a5aec98bb825bffbb9bd86b06347df263",
+  "content": "{\"component\": \"rides_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.575262+00:00",
+  "sha256": "27389d0fef88757a94d03dffaa3dfdface072ddbeaaa7633369057b77cc23818",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.575528+00:00",
+  "sha256": "5000a7d546d14902807619e9f4ea0e7b5757864ef6312f7215172f8e911498a5",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.575675+00:00",
+  "sha256": "e65291ec7c2f858628c58c29e1c03b2b066847e3e1c73bbe68d2dc70d13ce4c5",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.575887+00:00",
+  "sha256": "af05d7d9e3cd56e10b668a64e1da3078f0526e60aed64ecd45cee45e1d7a99ea",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576084+00:00",
+  "sha256": "50e563a6d9921b583b461c1f8448b50358e1af9291ca9c42a2cd8d81fb9ea07c",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576229+00:00",
+  "sha256": "043ada3f37eddfe64fbbd2e5416df467efd68182d91b53c0c63f0f2caec9356c",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576474+00:00",
+  "sha256": "fcd6206418e4e3ffadc0f349f997789529147b8df863289d67c12b98b35d76a0",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576591+00:00",
+  "sha256": "67bf70d91eb0cb0f739d330b8069ea55bcbdc53f5dd3441ec5ed66266fb0fa92",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576685+00:00",
+  "sha256": "e60181f28a52296a3dac66a64a5e4e0c5ec44c793216324a97ca85a432e2dd37",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576776+00:00",
+  "sha256": "53152e20553142e3d30c7515f6804274f21cb0a9e452592e47727d477eccc81c",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576892+00:00",
+  "sha256": "2ce5117269120f442a9934e13625a7b6504cea17099d53bc1bf1e2ae91b8504e",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 12}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.576982+00:00",
+  "sha256": "605d8dd66470751e98d3646ffefaf3a4530ea60a8487241e579674e5e283cdfc",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 12}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.578075+00:00",
+  "sha256": "1fbb5006df0e65eea04d70bd011c1f0a09ed64d0558e8875a0e4af57ac649739",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.578212+00:00",
+  "sha256": "522885ac770e73474269225860bb36d4cd49e53b70c80b6aedd73172098d5a2c",
+  "content": "{\"component\": \"rides_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.578637+00:00",
+  "sha256": "f5af2620a88976fb35813f56ac4bd38f654232cd231fa0ef989fc8dbcda00496",
+  "content": "{\"component\": \"rides_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.578871+00:00",
+  "sha256": "e44247c81a1b2a4333f38a8ef3d91c54d705a5ca56b06f35b741132558489c08",
+  "content": "{\"component\": \"rides_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.579269+00:00",
+  "sha256": "f0f35cdc6eff7756b8e504e67c5e68fcd66c75363ae76ae34ebe74102425f031",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"message\": \"Contract violation: missing column driver_ref\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.579398+00:00",
+  "sha256": "459c84bccb3ba510bf5d30cbb190a779f94c9fd1a0820fae658d2bf892f75c27",
+  "content": "{\"component\": \"rides_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.579587+00:00",
+  "sha256": "161576681221e9675c1c0b8a50c8fb6c5b97c2d9c16fbe4512674ad76741d4f2",
+  "content": "{\"component\": \"rides_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.581260+00:00",
+  "sha256": "70fb6d460ef8503673b77cff83fd39e19d4a525cc8f06c6bea24e2ca398b418d",
+  "content": "{\"component\": \"rides_publish\", \"data\": {\"commit\": \"65ae3254c6\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.582129+00:00",
+  "sha256": "37469718739e13908f56f0e6a9a5cd82fbfb3394cb0226e68a0f5c4469c8a2aa",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"commit\": \"ffc652ccfb\", \"diff\": \"- driver_ref STRING\", \"message\": \"drop column driver_ref\"}, \"source\": \"git\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0029",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.584277+00:00",
+  "sha256": "8f3e83b20a99089550f9cedcfa8caf4ec1610647a2eae51fdd2ebc0991aaa423",
+  "content": "{\"component\": \"rides_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

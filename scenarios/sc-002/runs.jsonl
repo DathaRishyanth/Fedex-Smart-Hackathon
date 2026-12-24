@@ -1,0 +1,3 @@
+{"component": "clicks_ingest", "criticality": "medium", "inputs": ["raw.clicks_src"], "outputs": ["stg.clicks"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:00:00Z"}
+{"component": "clicks_transform", "criticality": "medium", "inputs": ["stg.clicks"], "outputs": ["core.clicks"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "clicks_publish", "criticality": "high", "inputs": ["core.clicks"], "outputs": ["mart.clicks"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

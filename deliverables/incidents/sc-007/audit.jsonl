@@ -1,0 +1,9 @@
+{"t": 1798036048.6610146, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6623802, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6653645, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6675863, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6721013, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6759021, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6770194, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.6835244, "action": "query", "target": "logs {'component': 'fleet_transform', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798036048.686156, "action": "query", "target": "logs {'component': 'fleet_transform', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

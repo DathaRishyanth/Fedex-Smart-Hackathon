@@ -1,0 +1,2 @@
+{"actor": "dev@example.com", "component": "crm_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}
+{"actor": "dev@example.com", "component": "crm_ingest", "key": "egress_port", "new": "none", "old": "5432", "resource": "firewall_rule", "ts": "2026-11-11T04:00:00Z"}

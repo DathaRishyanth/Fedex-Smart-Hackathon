@@ -1,0 +1,3 @@
+{"component": "vault_load", "criticality": "medium", "inputs": ["src.vault"], "outputs": ["tmp.vault"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "vault_model", "criticality": "medium", "inputs": ["tmp.vault"], "outputs": ["dw.vault"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "vault_serve", "criticality": "high", "inputs": ["dw.vault"], "outputs": ["rpt.vault"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

@@ -1,0 +1,30 @@
+{
+ "class": "infra_config",
+ "title": "Infrastructure or configuration change",
+ "signals": [
+  {
+   "source": "config",
+   "pattern": "memory|cpu|machine|replica|env|timeout|terraform|instances|batch[_ -]?(size|rows)|buffer",
+   "weight": 3
+  },
+  {
+   "source": "logs",
+   "pattern": "invalid configuration|missing environment|resource limit|oomkilled|quota for|memory limit|buffer overflow|disk full",
+   "weight": 4
+  }
+ ],
+ "evidence_checklist": [
+  "config",
+  "git",
+  "logs"
+ ],
+ "typical_hypotheses": [
+  "An infrastructure or configuration edit broke a runtime assumption"
+ ],
+ "remediation_template": {
+  "proposed_change": "Revert or correct the configuration value through IaC.",
+  "risk": "Drift if edited outside IaC.",
+  "validation_plan": "Plan the IaC change and deploy to staging.",
+  "rollback": "Re-apply the previous value."
+ }
+}

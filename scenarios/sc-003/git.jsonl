@@ -1,0 +1,2 @@
+{"commit": "741012359c", "component": "billing_publish", "diff": "+ notes", "message": "update README", "ts": "2026-11-10T05:00:00Z"}
+{"commit": "acd14c7a6c", "component": "billing_ingest", "diff": "- amount_minor INT64\n+ amount NUMERIC", "message": "rename column amount_minor to amount", "ts": "2026-11-11T04:00:00Z"}

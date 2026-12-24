@@ -1,0 +1,23 @@
+{"t": 1798120047.729024, "action": "query", "target": "alerts {'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120047.7305827, "action": "query", "target": "runs {'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120047.7325451, "action": "query", "target": "logs {'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120047.740459, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120067.221056, "action": "query", "target": "source_data {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120067.2339306, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120073.728493, "action": "query", "target": "config {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120073.7315478, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120079.6425622, "action": "query", "target": "git {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120079.6456182, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120093.4574804, "action": "query", "target": "logs {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T09:59:59.999999Z'}", "allowed": true}
+{"t": 1798120093.4601579, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120109.5078206, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120114.9429817, "action": "query", "target": "source_data {'component': 'clock_ingress', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120114.9477613, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120128.0775335, "action": "query", "target": "config {'component': 'clock_ingress', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798120128.080287, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120149.886432, "action": "query", "target": "logs {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T01:14:59.999999Z'}", "allowed": true}
+{"t": 1798120149.8918793, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120160.9605663, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120176.7938676, "action": "query", "target": "runs {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T01:14:59.999999Z'}", "allowed": true}
+{"t": 1798120176.7975943, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120209.5053964, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}

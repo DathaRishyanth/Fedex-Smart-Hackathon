@@ -1,0 +1,2 @@
+{"actor": "dev@example.com", "component": "claims_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}
+{"actor": "dev@example.com", "component": "claims_ingest", "key": "role", "new": "none", "old": "objectViewer", "resource": "iam_policy", "ts": "2026-11-11T04:00:00Z"}

@@ -1,0 +1,1 @@
+{"actor": "ops@example.com", "component": "quote_load", "key": "allow_list", "new": "b", "old": "a", "resource": "firewall_rule", "ts": "2026-11-11T06:00:00Z"}

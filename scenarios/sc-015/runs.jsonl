@@ -1,0 +1,3 @@
+{"component": "survey_ingest", "criticality": "medium", "inputs": ["raw.survey_src"], "outputs": ["stg.survey"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "survey_transform", "criticality": "medium", "inputs": ["stg.survey"], "outputs": ["core.survey"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "survey_publish", "criticality": "high", "inputs": ["core.survey"], "outputs": ["mart.survey"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

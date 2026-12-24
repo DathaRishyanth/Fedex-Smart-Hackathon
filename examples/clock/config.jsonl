@@ -1,0 +1,1 @@
+{"component":"clock_ingress","ts":"2026-11-01T01:15:00Z","resource":"encoder","key":"walltime_mode","old":"offset_aware","new":"compact_local","actor":"dev@example.org"}

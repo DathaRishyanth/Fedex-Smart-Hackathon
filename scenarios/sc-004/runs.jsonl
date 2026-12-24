@@ -1,0 +1,3 @@
+{"component": "rides_ingest", "criticality": "medium", "inputs": ["raw.rides_src"], "outputs": ["stg.rides"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "rides_transform", "criticality": "medium", "inputs": ["stg.rides"], "outputs": ["core.rides"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "rides_publish", "criticality": "high", "inputs": ["core.rides"], "outputs": ["mart.rides"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

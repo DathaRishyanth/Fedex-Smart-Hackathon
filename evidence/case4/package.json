@@ -1,0 +1,170 @@
+{
+ "model_interpretation": {
+  "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include condensed, routingprefix.",
+  "assessment": "The cited independent observation supports the proposed mechanism.",
+  "ledger_ids": [
+   "L0008",
+   "L0007",
+   "L0006",
+   "L0003"
+  ]
+ },
+ "incident_id": "case4",
+ "detected_at": "2026-09-12T12:05:00Z",
+ "signal": "Outbound manifest unavailable",
+ "is_real_incident": true,
+ "failure_domain": "api_dependency",
+ "severity": {
+  "level": "SEV4",
+  "justification": "no business-critical, SLA or downstream effect seen"
+ },
+ "first_affected_component": "gate_eb8c",
+ "downstream_impact": [],
+ "observed_downstream_impact": [],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "composer_eb8c",
+ "timeline": [
+  {
+   "ts": "2026-09-12T04:15:00Z",
+   "source": "runs",
+   "component": "composer_eb8c",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-09-12T04:30:00Z",
+   "source": "runs",
+   "component": "gate_eb8c",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-09-12T07:00:00Z",
+   "source": "config",
+   "component": "composer_eb8c",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-09-12T09:15:00Z",
+   "source": "source_data",
+   "component": "composer_eb8c",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-09-12T11:45:00Z",
+   "source": "runs",
+   "component": "composer_eb8c",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-09-12T12:00:00Z",
+   "source": "runs",
+   "component": "gate_eb8c",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-09-12T12:01:00Z",
+   "source": "logs",
+   "component": "gate_eb8c",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-09-12T12:02:00Z",
+   "source": "alerts",
+   "component": "gate_eb8c",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: config on composer_eb8c at 2026-09-12T07:00:00Z \u201ccondensed\u201d preceded \u201croutingprefix required to resolve hub\u201d on gate_eb8c. Intermediate observation \u201ccondensed removes the routingprefix\u201d.",
+  "causal_chain": [
+   {
+    "statement": "Run inputs and outputs connect composer_eb8c upstream of gate_eb8c.",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004",
+     "L0005"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: no business-critical, SLA or downstream effect seen",
+    "ledger_ids": [
+     "L0003",
+     "L0005"
+    ]
+   },
+   {
+    "statement": "gate_eb8c first showed failed run at 2026-09-12T12:00:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0005",
+     "L0006"
+    ]
+   },
+   {
+    "statement": "alert received: Outbound manifest unavailable",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: config on composer_eb8c at 2026-09-12T07:00:00Z \u201ccondensed\u201d preceded \u201croutingprefix required to resolve hub\u201d on gate_eb8c. Intermediate observation \u201ccondensed removes the routingprefix\u201d.",
+    "ledger_ids": [
+     "L0008",
+     "L0007",
+     "L0006",
+     "L0003"
+    ]
+   }
+  ],
+  "confidence": 0.75,
+  "confidence_basis": "Precedence and linked observations across 4 sources. Shared identifiers include condensed, routingprefix. Checks include healthy baseline"
+ },
+ "symptom": "Outbound manifest unavailable",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0005",
+  "L0006",
+  "L0007",
+  "L0008"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Review the evidence and request further investigation if necessary. No change proposed at Level 01.",
+  "files_or_config": [],
+  "risk": "A plausible correlation can still be coincidental. Verify before changing any system.",
+  "impact": "gate_eb8c and 0 downstream job(s)",
+  "validation_plan": "Reproduce the symptom before and after any change.",
+  "rollback": "Revert whatever change is made."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [
+   "qwen3:4b"
+  ],
+  "tokens": {
+   "input": 4382,
+   "output": 261
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 70.237,
+  "model_calls": 7,
+  "mode": "local",
+  "token_accounting": "reported",
+  "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "temperature": 0,
+  "planner_turns": 7
+ },
+ "trace_path": "trace.json"
+}

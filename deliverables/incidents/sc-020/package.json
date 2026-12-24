@@ -1,0 +1,175 @@
+{
+ "incident_id": "INC-4e5f021c",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "row_count alert on trades_publish",
+ "is_real_incident": true,
+ "failure_domain": "generic",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "trades_transform",
+ "downstream_impact": [
+  "trades_publish"
+ ],
+ "observed_downstream_impact": [
+  "trades_publish"
+ ],
+ "diagnosis_status": "inconclusive",
+ "suspected_cause_component": null,
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "config",
+   "component": "trades_transform",
+   "ledger_id": "L0028"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "trades_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "trades_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "trades_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "trades_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "trades_transform",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "trades_transform",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "trades_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "trades_transform",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "trades_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "not confirmed",
+  "causal_chain": [
+   {
+    "statement": "A config change preceded the first symptom on trades_transform at 2026-11-11T04:00:00Z: host_time.ntp_server (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0028"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "trades_transform first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include anomalous row_count, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream trades_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "alert received: row_count alert on trades_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   }
+  ],
+  "confidence": 0.45,
+  "confidence_basis": "no hypothesis reached the confirmation threshold"
+ },
+ "symptom": "row_count alert on trades_publish",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0028"
+ ],
+ "missing_evidence": [
+  "a direct link between the symptom and: Likely trigger: config host_time.ntp_server internal -> none on trades_transform preceded and is linked to: anomalous row_count, error log, failed run, failed task on trades_transform",
+  "a direct link between the symptom and: Likely trigger: config labels.owner team-a -> team-b on trades_ingest preceded and is linked to: anomalous row_count, error log, failed run, failed task on trades_transform"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Collect the missing evidence before changing anything. Provisional until the cause is confirmed: Have the component owner review the listed evidence before any change.",
+  "files_or_config": [],
+  "risk": "Cause is unclassified; acting on a guess may make things worse.",
+  "impact": "trades_transform and 1 downstream job(s): trades_publish",
+  "validation_plan": "Reproduce the symptom before and after any change.",
+  "rollback": "Revert whatever change is made."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.019,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

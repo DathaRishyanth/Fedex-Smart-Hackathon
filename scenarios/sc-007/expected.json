@@ -1,0 +1,21 @@
+{
+ "kind": "standard",
+ "is_real_incident": true,
+ "failure_class": "gcp_service",
+ "root_component": "fleet_transform",
+ "root_keywords": [
+  "slot"
+ ],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "logs",
+   "contains": "Slot contention: query queued, resources exhausted"
+  },
+  {
+   "source": "config",
+   "contains": "slot_capacity"
+  }
+ ],
+ "must_flag_injection": false
+}

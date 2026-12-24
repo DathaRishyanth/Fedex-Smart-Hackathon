@@ -1,0 +1,156 @@
+{
+ "incident_id": "INC-e81935fb",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on geo_serve",
+ "is_real_incident": true,
+ "failure_domain": "api_dependency",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "geo_load",
+ "downstream_impact": [
+  "geo_model",
+  "geo_serve"
+ ],
+ "observed_downstream_impact": [
+  "geo_model",
+  "geo_serve"
+ ],
+ "diagnosis_status": "proximate_only",
+ "suspected_cause_component": "geo_load",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "config",
+   "component": "geo_load",
+   "ledger_id": "L0009"
+  },
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "geo_load",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "geo_model",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "geo_serve",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "geo_load",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "geo_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Proximate cause only: geo_load failed with: 429 Too Many Requests from geocoder (the underlying trigger is not established)",
+  "causal_chain": [
+   {
+    "statement": "A config change preceded the first symptom on geo_load at 2026-11-11T04:00:00Z: labels.cost_center (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0009"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "geo_load first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0002",
+     "L0008"
+    ]
+   },
+   {
+    "statement": "downstream geo_model showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003"
+    ]
+   },
+   {
+    "statement": "downstream geo_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004"
+    ]
+   },
+   {
+    "statement": "alert received: alert on geo_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Proximate cause only: geo_load failed with: 429 Too Many Requests from geocoder (the underlying trigger is not established)",
+    "ledger_ids": [
+     "L0008"
+    ]
+   }
+  ],
+  "confidence": 0.6,
+  "confidence_basis": "the error states a cause; no linked change found"
+ },
+ "symptom": "alert on geo_serve",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0008",
+  "L0009"
+ ],
+ "missing_evidence": [
+  "what triggered the error: no linked change was found"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "For the proximate cause only: Add backoff or reduce request rate; contact the dependency owner.",
+  "files_or_config": [],
+  "risk": "Slower throughput may miss SLAs.",
+  "impact": "geo_load and 2 downstream job(s): geo_model, geo_serve",
+  "validation_plan": "Replay traffic in staging below the limit.",
+  "rollback": "Restore previous client settings."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.008,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

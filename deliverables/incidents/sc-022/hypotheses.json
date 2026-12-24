@@ -1,0 +1,21 @@
+[
+ {
+  "id": "H1",
+  "claim": "Likely trigger: config labels.owner team-a -> team-b on returns_ingest preceded and is linked to: anomalous row_count on returns_transform",
+  "supporting_ledger_ids": [
+   "L0025"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "returns_transform",
+     "until": "2026-11-10T04:00:00Z"
+    }
+   },
+   "expected_if_false": "errors on the component already existed before this change, or the change came after onset"
+  },
+  "status": "inconclusive",
+  "contradicting_ledger_ids": []
+ }
+]

@@ -1,0 +1,1047 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+    <title>SignalTrace | demo-fold</title><style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f6fa;color:#18253b;margin:0}
+main{max-width:1080px;margin:auto;padding:24px;overflow-wrap:anywhere}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid #202d46;padding-bottom:14px;margin-bottom:22px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px}.brand b{color:#6135a3}
+small,.muted{color:#53627a}small{font-size:13px}h1,h2,p{margin:0 0 10px}h1{font-size:26px;line-height:1.25}
+h2{font-size:19px;margin-top:2px}p:last-child{margin:0}
+.tag{font-size:12px;border:1px solid #c9d4e4;border-radius:6px;padding:4px 9px;font-weight:600;background:#fff}
+.overline{font-size:11px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase;color:#53627a}
+section{padding:20px 23px;margin-bottom:15px;border-radius:10px;background:white;border:1px solid #d9e1ed}
+.top{border-top:4px solid #6436a5}.grid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;gap:13px;margin:17px 0}
+.metric{border-left:2px solid #d7deeb;padding-left:13px;min-width:0}.metric strong{display:block;font-size:18px}
+.callout{background:#f3effa;border-radius:6px;padding:15px 17px;margin-bottom:13px}.callout .overline{color:#56318c}
+a{display:inline-block;padding:1px 6px;background:#ece8f8;color:#4a2d82;text-decoration:none;font:13px/1.65 monospace;border-radius:4px}
+a:hover,a:focus{outline:2px solid #7753b4}summary{cursor:pointer;font-weight:600}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:14px;border-radius:6px}
+article,details+details{border-top:1px solid #e2e7ef;padding-top:12px;margin-top:12px}
+article p{margin:6px 0}.status{color:#3b4f69;background:#eff3fa}.rejected{color:#973922;background:#fff2eb}
+.supported{color:#006650;background:#e5f6ef}li{padding:5px 0}.row{display:grid;grid-template-columns:42px 110px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #e2e7ef}
+:target{background:#fff6da;outline:2px solid #e7bd68;scroll-margin:20px}.row strong{color:#56318c}
+footer{padding:4px 0 20px}strong{font-weight:650}details[open]>summary{margin-bottom:10px}
+@media(max-width:680px){main{padding:12px}section{padding:15px}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:32px 1fr}.row span:last-child{grid-column:2}h1{font-size:21px}}
+@media print{body{background:white}main{padding:0}article,.row{break-inside:avoid}}
+</style></head><body><main>
+    <header><div class="brand">Signal<b>Trace</b> <small> &nbsp; Level 01</small></div>
+    <span class="tag">Local LLM</span><span class="tag">Read only · Pending human approval</span></header>
+    <section class="top"><div class="line"><small>demo-fold · 2026-11-01T12:10:00Z</small>
+    <strong>Likely trigger</strong></div>
+    <h1>Departure totals stopped advancing</h1><div class="grid"><div class="metric"><div class="overline">First affected</div><strong>slot_assigner</strong></div><div class="metric"><div class="overline">Suspected origin</div><strong>clock_ingress</strong></div><div class="metric"><div class="overline">Confidence score</div><strong>0.75 / 1</strong></div><div class="metric"><div class="overline">Severity</div><strong>SEV2</strong></div></div><div class="callout"><div class="overline">Planner interpretation · review required</div>
+        <p>The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.</p><p>The cited independent observation supports the proposed mechanism. <a href="#L0012">L0012</a> <a href="#L0011">L0011</a> <a href="#L0008">L0008</a> <a href="#L0003">L0003</a></p></div>
+    <p><strong>Observed evidence</strong> &nbsp; Likely trigger: config on clock_ingress at 2026-11-01T01:15:00Z “compact_local” preceded “Two UTC instants map to 01:30 without fold_marker” on slot_assigner. Intermediate observation “compact_local emits repeated local times with no fold_marker”.</p>
+    <p><small>Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline. The score is a heuristic.</small></p>
+    
+    </section>
+    <section><h2>Scope and impact</h2><p>data quality · a high-criticality job is in the blast radius; a failed job has passed its recorded SLA deadline</p>
+    <p>Observed downstream &nbsp; <strong>departures</strong>
+    &nbsp; · &nbsp; Potential downstream &nbsp; <strong>departures</strong></p></section>
+    <section><h2>Hypotheses and counterevidence</h2><article><div class="line"><strong>H1 · Hypothesis</strong>
+        <span class="tag status rejected">rejected</span></div>
+        <p>The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.</p><p><small>Test against</small> A comparable failure before the proposed trigger would contradict this explanation.</p>
+        <small>Evidence</small> <a href="#L0010">L0010</a> <a href="#L0008">L0008</a>
+        <small>Counterevidence</small> <a href="#L0007">L0007</a></article><article><div class="line"><strong>H2 · Hypothesis</strong>
+        <span class="tag status inconclusive">inconclusive</span></div>
+        <p>The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.</p><p><small>Test against</small> A comparable failure before the proposed trigger would contradict this explanation.</p>
+        <small>Evidence</small> <a href="#L0012">L0012</a> <a href="#L0011">L0011</a> <a href="#L0008">L0008</a>
+        </article><article><div class="line"><strong>H3 · Hypothesis</strong>
+        <span class="tag status supported">supported</span></div>
+        <p>The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.</p><p><small>Test against</small> A comparable failure before the proposed trigger would contradict this explanation.</p>
+        <small>Evidence</small> <a href="#L0012">L0012</a> <a href="#L0011">L0011</a> <a href="#L0008">L0008</a> <a href="#L0003">L0003</a>
+        </article></section>
+    <section><h2>Investigation decisions</h2><div class="row"><small>01</small><strong>inspect</strong><span>What could have initiated the first observed failure?<br><small>source_data · N0 · wide · 0 matched</small> </span></div><div class="row"><small>02</small><strong>inspect</strong><span>What could have initiated the first observed failure?<br><small>config · N0 · wide · 0 matched</small> </span></div><div class="row"><small>03</small><strong>inspect</strong><span>What could have initiated the first observed failure?<br><small>git · N0 · wide · 1 matched</small> <a href="#L0010">L0010</a></span></div><div class="row"><small>04</small><strong>challenge</strong><span>A comparable failure before the proposed trigger would contradict this explanation.<br><small>logs · N0 · before · 1 matched</small> <a href="#L0007">L0007</a></span></div><div class="row"><small>05</small><strong>assess</strong><span>The cited failure precedes the proposed trigger.</span></div><div class="row"><small>06</small><strong>inspect</strong><span>What could have initiated the first observed failure?<br><small>source_data · N1 · wide · 1 matched</small> <a href="#L0011">L0011</a></span></div><div class="row"><small>07</small><strong>inspect</strong><span>What could have initiated the first observed failure?<br><small>config · N1 · wide · 1 matched</small> <a href="#L0012">L0012</a></span></div><div class="row"><small>08</small><strong>challenge</strong><span>A comparable failure before the proposed trigger would contradict this explanation.<br><small>logs · N0 · before · 0 matched</small> </span></div><div class="row"><small>09</small><strong>assess</strong><span>The comparison does not distinguish this hypothesis from alternatives.</span></div><div class="row"><small>10</small><strong>challenge</strong><span>A comparable failure before the proposed trigger would contradict this explanation.<br><small>runs · N0 · before · 1 matched</small> <a href="#L0003">L0003</a></span></div><div class="row"><small>11</small><strong>assess</strong><span>The cited independent observation supports the proposed mechanism.</span></div><div class="row"><small>12</small><strong>finish</strong><span>Selected H3 for review under data_quality.</span></div></section>
+    <section><h2>Evidence by claim</h2><ol><li>Run inputs and outputs connect clock_ingress upstream of slot_assigner. <a href="#L0002">L0002</a> <a href="#L0003">L0003</a> <a href="#L0004">L0004</a> <a href="#L0005">L0005</a></li><li>Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has passed its recorded SLA deadline <a href="#L0003">L0003</a> <a href="#L0005">L0005</a> <a href="#L0006">L0006</a></li><li>slot_assigner first showed failed run at 2026-11-01T12:00:00Z. Observed symptoms include error log, failed run <a href="#L0005">L0005</a> <a href="#L0008">L0008</a></li><li>downstream departures showed symptoms afterwards <a href="#L0006">L0006</a> <a href="#L0009">L0009</a></li><li>alert received: Departure totals stopped advancing <a href="#L0001">L0001</a></li><li>Likely trigger: config on clock_ingress at 2026-11-01T01:15:00Z “compact_local” preceded “Two UTC instants map to 01:30 without fold_marker” on slot_assigner. Intermediate observation “compact_local emits repeated local times with no fold_marker”. <a href="#L0012">L0012</a> <a href="#L0011">L0011</a> <a href="#L0008">L0008</a> <a href="#L0003">L0003</a></li></ol><details><summary>Chronological timeline</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-10-31T23:00:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;clock_ingress&quot;,
+    &quot;ledger_id&quot;: &quot;L0002&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-10-31T23:01:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;slot_assigner&quot;,
+    &quot;ledger_id&quot;: &quot;L0003&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T01:15:00Z&quot;,
+    &quot;source&quot;: &quot;config&quot;,
+    &quot;component&quot;: &quot;clock_ingress&quot;,
+    &quot;ledger_id&quot;: &quot;L0012&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T02:10:00Z&quot;,
+    &quot;source&quot;: &quot;source_data&quot;,
+    &quot;component&quot;: &quot;clock_ingress&quot;,
+    &quot;ledger_id&quot;: &quot;L0011&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T11:58:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;clock_ingress&quot;,
+    &quot;ledger_id&quot;: &quot;L0004&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T12:00:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;slot_assigner&quot;,
+    &quot;ledger_id&quot;: &quot;L0005&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T12:00:02Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;component&quot;: &quot;slot_assigner&quot;,
+    &quot;ledger_id&quot;: &quot;L0008&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T12:05:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;departures&quot;,
+    &quot;ledger_id&quot;: &quot;L0006&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T12:05:02Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;component&quot;: &quot;departures&quot;,
+    &quot;ledger_id&quot;: &quot;L0009&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-01T12:10:00Z&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;component&quot;: &quot;departures&quot;,
+    &quot;ledger_id&quot;: &quot;L0001&quot;
+  }
+]</pre></details></section>
+    <section><h2>Evidence records</h2><details id="L0001"><summary>L0001 · alerts · departures · 2026-11-01T12:10:00Z</summary>
+                <pre>{
+  &quot;summary&quot;: &quot;Departure totals stopped advancing&quot;
+}</pre><small>SHA-256 a4f7b080e0495e45caa836e2af5cd86010e3af352a344f4f3a969005e063cfe6</small></details><details id="L0002"><summary>L0002 · runs · clock_ingress · 2026-10-31T23:00:00Z</summary>
+                <pre>{
+  &quot;inputs&quot;: [
+    &quot;raw.times&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;local.times&quot;
+  ],
+  &quot;status&quot;: &quot;success&quot;
+}</pre><small>SHA-256 84622ce5c55e7547b7bf9644c3a783b6f99a2eecd208397f69b0abe9c8fcfb29</small></details><details id="L0003"><summary>L0003 · runs · slot_assigner · 2026-10-31T23:01:00Z</summary>
+                <pre>{
+  &quot;inputs&quot;: [
+    &quot;local.times&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;buckets&quot;
+  ],
+  &quot;status&quot;: &quot;success&quot;
+}</pre><small>SHA-256 9b86770afa2a8d60e86c496ed3fad7bba883134d12ac112c8b7f446d4679b0eb</small></details><details id="L0004"><summary>L0004 · runs · clock_ingress · 2026-11-01T11:58:00Z</summary>
+                <pre>{
+  &quot;inputs&quot;: [
+    &quot;raw.times&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;local.times&quot;
+  ],
+  &quot;status&quot;: &quot;success&quot;
+}</pre><small>SHA-256 c34ad7b881b39eb457745b03082ad4b2e5c69ded877fb5a4e9d9c89830def92f</small></details><details id="L0005"><summary>L0005 · runs · slot_assigner · 2026-11-01T12:00:00Z</summary>
+                <pre>{
+  &quot;criticality&quot;: &quot;high&quot;,
+  &quot;inputs&quot;: [
+    &quot;local.times&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;buckets&quot;
+  ],
+  &quot;sla_deadline&quot;: &quot;2026-11-01T12:04:00Z&quot;,
+  &quot;status&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 f459f5c9888ca7c7788be1f6b2424b14df5e4ce1c5238389d5856863a42fdc01</small></details><details id="L0006"><summary>L0006 · runs · departures · 2026-11-01T12:05:00Z</summary>
+                <pre>{
+  &quot;inputs&quot;: [
+    &quot;buckets&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;totals&quot;
+  ],
+  &quot;status&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 dffc7a8bf88c0865f74d2610a538da35adfe9a599087c45e74fcac8cd5ffff33</small></details><details id="L0007"><summary>L0007 · logs · slot_assigner · 2026-11-01T03:30:00Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;fold_marker absent for repeated wall time on preview batch&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 048d3252f29248c9629f2819c882518c18c61b32823e06446d3a966c0603f954</small></details><details id="L0008"><summary>L0008 · logs · slot_assigner · 2026-11-01T12:00:02Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;Two UTC instants map to 01:30 without fold_marker&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 7cf583dbe2b9444ebb66e2caf69696e8ba8ef73e02e3f6b7bd27d917df387e8b</small></details><details id="L0009"><summary>L0009 · logs · departures · 2026-11-01T12:05:02Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;Prior stage produced no buckets&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 6e5f28468db41f461ee85d5aae691ca6482a6918898db4ea6c32ed112ba2994c</small></details><details id="L0010"><summary>L0010 · git · slot_assigner · 2026-11-01T10:00:00Z</summary>
+                <pre>{
+  &quot;diff&quot;: &quot;- debug(fold_marker)\n+ debug(slot_id)&quot;,
+  &quot;message&quot;: &quot;Reduce diagnostic verbosity&quot;
+}</pre><small>SHA-256 f51c6ee48027a25d9759af7f451d2b76674aa19cba7dd80a3830e14ad9f53413</small></details><details id="L0011"><summary>L0011 · source_data · clock_ingress · 2026-11-01T02:10:00Z</summary>
+                <pre>{
+  &quot;distinct_instants&quot;: 2,
+  &quot;distinct_local_times&quot;: 1,
+  &quot;observation&quot;: &quot;compact_local emits repeated local times with no fold_marker&quot;
+}</pre><small>SHA-256 75c33c93e2bd3894cc54660fff3972985994be4e778e0533772c7e8dafd00205</small></details><details id="L0012"><summary>L0012 · config · clock_ingress · 2026-11-01T01:15:00Z</summary>
+                <pre>{
+  &quot;actor&quot;: &quot;[REDACTED]&quot;,
+  &quot;key&quot;: &quot;walltime_mode&quot;,
+  &quot;new&quot;: &quot;compact_local&quot;,
+  &quot;old&quot;: &quot;offset_aware&quot;,
+  &quot;resource&quot;: &quot;encoder&quot;
+}</pre><small>SHA-256 b8ef099c3a0134abc9c05475867f9f56e6afe1fa64322ae68a3af197b64e0049</small></details></section>
+    <section><h2>Human review</h2><p>Approve the diagnosis, reject it or request more evidence outside this report. No change has been applied.</p>
+    <details><summary>Advisory information · NOT APPLIED</summary><pre>{
+  &quot;status&quot;: &quot;NOT APPLIED&quot;,
+  &quot;proposed_change&quot;: &quot;Review the evidence and request further investigation if necessary. No change proposed at Level 01.&quot;,
+  &quot;files_or_config&quot;: [],
+  &quot;risk&quot;: &quot;A plausible correlation can still be coincidental. Verify before changing any system.&quot;,
+  &quot;impact&quot;: &quot;slot_assigner and 1 downstream job(s): departures&quot;,
+  &quot;validation_plan&quot;: &quot;Reproduce the symptom before and after any change.&quot;,
+  &quot;rollback&quot;: &quot;Revert whatever change is made.&quot;
+}</pre></details>
+    <details><summary>Run settings, usage and full trace</summary><pre>{
+  &quot;models&quot;: [
+    &quot;qwen3:4b&quot;
+  ],
+  &quot;tokens&quot;: {
+    &quot;input&quot;: 10041,
+    &quot;output&quot;: 488
+  },
+  &quot;tool_calls&quot;: 11,
+  &quot;wall_clock_s&quot;: 170.76,
+  &quot;model_calls&quot;: 12,
+  &quot;mode&quot;: &quot;local&quot;,
+  &quot;token_accounting&quot;: &quot;reported&quot;,
+  &quot;protocol_sha256&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+  &quot;temperature&quot;: 0,
+  &quot;planner_turns&quot;: 12
+}</pre><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0001&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0002&quot;,
+      &quot;L0003&quot;,
+      &quot;L0004&quot;,
+      &quot;L0005&quot;,
+      &quot;L0006&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0009&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;action&quot;: &quot;group_alerts&quot;,
+    &quot;groups&quot;: [
+      [
+        &quot;L0001&quot;
+      ]
+    ],
+    &quot;selected&quot;: [
+      &quot;L0001&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;action&quot;: &quot;classify&quot;,
+    &quot;component&quot;: &quot;slot_assigner&quot;,
+    &quot;scores&quot;: {
+      &quot;api_dependency&quot;: 0,
+      &quot;app_code&quot;: 0,
+      &quot;auth_connectivity&quot;: 0,
+      &quot;data_quality&quot;: 0,
+      &quot;gcp_service&quot;: 0,
+      &quot;generic&quot;: 0,
+      &quot;infra_config&quot;: 0,
+      &quot;pipeline_failure&quot;: 0,
+      &quot;schema_contract&quot;: 0,
+      &quot;sql_transform&quot;: 0
+    },
+    &quot;chosen&quot;: &quot;generic&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;action&quot;: &quot;playbook_context&quot;,
+    &quot;domain&quot;: &quot;generic&quot;,
+    &quot;ledger_ids&quot;: [
+      &quot;L0002&quot;,
+      &quot;L0003&quot;,
+      &quot;L0004&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;
+    ],
+    &quot;expected_sources&quot;: [
+      &quot;logs&quot;,
+      &quot;metrics&quot;,
+      &quot;runs&quot;,
+      &quot;orchestrator&quot;,
+      &quot;git&quot;,
+      &quot;config&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;slot_assigner&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;source_data&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;wide&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 0,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 1,
+    &quot;state_hash&quot;: &quot;39da1f69c4aa646d596e5c54a92f6d2183266f3ca1afd4849409b9426099e60f&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0008&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;inspect&quot;,
+      &quot;arguments&quot;: {
+        &quot;source&quot;: &quot;source_data&quot;,
+        &quot;node&quot;: &quot;N0&quot;,
+        &quot;window&quot;: &quot;wide&quot;,
+        &quot;page&quot;: 0,
+        &quot;question&quot;: &quot;What could have initiated the first observed failure?&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 9,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Read complete. Use the latest rows to revise or test a hypothesis.&quot;
+  },
+  {
+    &quot;step&quot;: 10,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;slot_assigner&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;config&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;wide&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 0,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 11,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 2,
+    &quot;state_hash&quot;: &quot;6ffd8d5f2f6adb453039e5499e13fffe210c66744e17e3da2b5d11bfe72d67bd&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0008&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;inspect&quot;,
+      &quot;arguments&quot;: {
+        &quot;source&quot;: &quot;config&quot;,
+        &quot;node&quot;: &quot;N0&quot;,
+        &quot;window&quot;: &quot;wide&quot;,
+        &quot;page&quot;: 0,
+        &quot;question&quot;: &quot;What could have initiated the first observed failure?&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 12,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Read complete. Use the latest rows to revise or test a hypothesis.&quot;
+  },
+  {
+    &quot;step&quot;: 13,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;slot_assigner&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0010&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;git&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;wide&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0010&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 14,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 3,
+    &quot;state_hash&quot;: &quot;cb188e6fd56816d835f62e61f12bc29490c66e793d534d206be65de4e8053ef0&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0008&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;inspect&quot;,
+      &quot;arguments&quot;: {
+        &quot;source&quot;: &quot;git&quot;,
+        &quot;node&quot;: &quot;N0&quot;,
+        &quot;window&quot;: &quot;wide&quot;,
+        &quot;page&quot;: 0,
+        &quot;question&quot;: &quot;What could have initiated the first observed failure?&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 15,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Read complete. Use the latest rows to revise or test a hypothesis.&quot;
+  },
+  {
+    &quot;step&quot;: 16,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;slot_assigner&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T09:59:59.999999Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0007&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0007&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 17,
+    &quot;action&quot;: &quot;hypothesis_opened&quot;,
+    &quot;id&quot;: &quot;H1&quot;,
+    &quot;hypothesis&quot;: &quot;The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.&quot;,
+    &quot;status&quot;: &quot;open&quot;,
+    &quot;trigger&quot;: &quot;L0010&quot;,
+    &quot;symptom&quot;: &quot;L0008&quot;,
+    &quot;finding&quot;: &quot;matching errors predate the proposed trigger&quot;,
+    &quot;contradictions&quot;: [
+      &quot;L0007&quot;
+    ],
+    &quot;probe&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0007&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    },
+    &quot;interpretation&quot;: &quot;&quot;
+  },
+  {
+    &quot;step&quot;: 18,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 4,
+    &quot;state_hash&quot;: &quot;0df376dd8cda979e82799d0d253edb6971ff608a869d753f563cb84f77cfa247&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;challenge&quot;,
+      &quot;arguments&quot;: {
+        &quot;trigger&quot;: {
+          &quot;id&quot;: &quot;L0010&quot;,
+          &quot;quote&quot;: &quot;- debug(fold_marker)\n+ debug(slot_id)&quot;
+        },
+        &quot;bridge&quot;: [],
+        &quot;symptom&quot;: {
+          &quot;id&quot;: &quot;L0008&quot;,
+          &quot;quote&quot;: &quot;Two UTC instants map to 01:30 without fold_marker&quot;
+        },
+        &quot;probe&quot;: {
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;node&quot;: &quot;N0&quot;,
+          &quot;window&quot;: &quot;before&quot;
+        },
+        &quot;hypothesis&quot;: &quot;The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.&quot;,
+        &quot;falsifier&quot;: &quot;A comparable failure before the proposed trigger would contradict this explanation.&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 19,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Assess the pending probe. matching errors predate the proposed trigger&quot;
+  },
+  {
+    &quot;step&quot;: 20,
+    &quot;action&quot;: &quot;hypothesis_assessed&quot;,
+    &quot;score&quot;: 0.0,
+    &quot;id&quot;: &quot;H1&quot;,
+    &quot;hypothesis&quot;: &quot;The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.&quot;,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;trigger&quot;: &quot;L0010&quot;,
+    &quot;symptom&quot;: &quot;L0008&quot;,
+    &quot;finding&quot;: &quot;matching errors predate the proposed trigger&quot;,
+    &quot;contradictions&quot;: [
+      &quot;L0007&quot;
+    ],
+    &quot;probe&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0007&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    },
+    &quot;interpretation&quot;: &quot;The cited failure precedes the proposed trigger.&quot;
+  },
+  {
+    &quot;step&quot;: 21,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 5,
+    &quot;state_hash&quot;: &quot;8b759a9f2c55c4239ce910e50d632bc19838d5131888cd876f81f6633596f032&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;assess&quot;,
+      &quot;arguments&quot;: {
+        &quot;id&quot;: &quot;H1&quot;,
+        &quot;evidence&quot;: [
+          {
+            &quot;id&quot;: &quot;L0007&quot;,
+            &quot;quote&quot;: &quot;fold_marker absent for repeated wall time on preview batch&quot;
+          }
+        ],
+        &quot;outcome&quot;: &quot;reject&quot;,
+        &quot;interpretation&quot;: &quot;The cited failure precedes the proposed trigger.&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 22,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;rejected. matching errors predate the proposed trigger&quot;
+  },
+  {
+    &quot;step&quot;: 23,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;clock_ingress&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0011&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;source_data&quot;,
+      &quot;node&quot;: &quot;N1&quot;,
+      &quot;window&quot;: &quot;wide&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0011&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 24,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 6,
+    &quot;state_hash&quot;: &quot;14bf20505c4fde64142d16721472c64e222d7898573088734e701dbb8772d7e1&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;inspect&quot;,
+      &quot;arguments&quot;: {
+        &quot;source&quot;: &quot;source_data&quot;,
+        &quot;node&quot;: &quot;N1&quot;,
+        &quot;window&quot;: &quot;wide&quot;,
+        &quot;page&quot;: 0,
+        &quot;question&quot;: &quot;What could have initiated the first observed failure?&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 25,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Read complete. Use the latest rows to revise or test a hypothesis.&quot;
+  },
+  {
+    &quot;step&quot;: 26,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;clock_ingress&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T12:10:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0012&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;config&quot;,
+      &quot;node&quot;: &quot;N1&quot;,
+      &quot;window&quot;: &quot;wide&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0012&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 27,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 7,
+    &quot;state_hash&quot;: &quot;f6082d2b990b3399c9957801dd0f101a1617010fb6ccfd05d8195e97aad33ead&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;inspect&quot;,
+      &quot;arguments&quot;: {
+        &quot;source&quot;: &quot;config&quot;,
+        &quot;node&quot;: &quot;N1&quot;,
+        &quot;window&quot;: &quot;wide&quot;,
+        &quot;page&quot;: 0,
+        &quot;question&quot;: &quot;What could have initiated the first observed failure?&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 28,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Read complete. Use the latest rows to revise or test a hypothesis.&quot;
+  },
+  {
+    &quot;step&quot;: 29,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;slot_assigner&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T01:14:59.999999Z&quot;
+    },
+    &quot;ledger_ids&quot;: [],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 0,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 30,
+    &quot;action&quot;: &quot;hypothesis_opened&quot;,
+    &quot;id&quot;: &quot;H2&quot;,
+    &quot;hypothesis&quot;: &quot;The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.&quot;,
+    &quot;status&quot;: &quot;open&quot;,
+    &quot;trigger&quot;: &quot;L0012&quot;,
+    &quot;symptom&quot;: &quot;L0008&quot;,
+    &quot;finding&quot;: &quot;awaiting probe assessment&quot;,
+    &quot;contradictions&quot;: [],
+    &quot;probe&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 0,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [],
+      &quot;quarantined&quot;: 0
+    },
+    &quot;interpretation&quot;: &quot;&quot;
+  },
+  {
+    &quot;step&quot;: 31,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 8,
+    &quot;state_hash&quot;: &quot;3e8fa11cff2236b123ee3692a68eb79ea457e91e103501862392540023485650&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;challenge&quot;,
+      &quot;arguments&quot;: {
+        &quot;trigger&quot;: {
+          &quot;id&quot;: &quot;L0012&quot;,
+          &quot;quote&quot;: &quot;compact_local&quot;
+        },
+        &quot;bridge&quot;: [
+          {
+            &quot;id&quot;: &quot;L0011&quot;,
+            &quot;quote&quot;: &quot;compact_local emits repeated local times with no fold_marker&quot;
+          }
+        ],
+        &quot;symptom&quot;: {
+          &quot;id&quot;: &quot;L0008&quot;,
+          &quot;quote&quot;: &quot;Two UTC instants map to 01:30 without fold_marker&quot;
+        },
+        &quot;probe&quot;: {
+          &quot;source&quot;: &quot;logs&quot;,
+          &quot;node&quot;: &quot;N0&quot;,
+          &quot;window&quot;: &quot;before&quot;
+        },
+        &quot;hypothesis&quot;: &quot;The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.&quot;,
+        &quot;falsifier&quot;: &quot;A comparable failure before the proposed trigger would contradict this explanation.&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 32,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Assess the pending probe. awaiting probe assessment&quot;
+  },
+  {
+    &quot;step&quot;: 33,
+    &quot;action&quot;: &quot;hypothesis_assessed&quot;,
+    &quot;score&quot;: 0.0,
+    &quot;id&quot;: &quot;H2&quot;,
+    &quot;hypothesis&quot;: &quot;The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.&quot;,
+    &quot;status&quot;: &quot;inconclusive&quot;,
+    &quot;trigger&quot;: &quot;L0012&quot;,
+    &quot;symptom&quot;: &quot;L0008&quot;,
+    &quot;finding&quot;: &quot;probe did not resolve this hypothesis&quot;,
+    &quot;contradictions&quot;: [],
+    &quot;probe&quot;: {
+      &quot;source&quot;: &quot;logs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 0,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [],
+      &quot;quarantined&quot;: 0
+    },
+    &quot;interpretation&quot;: &quot;The comparison does not distinguish this hypothesis from alternatives.&quot;
+  },
+  {
+    &quot;step&quot;: 34,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 9,
+    &quot;state_hash&quot;: &quot;ad8c3b9185b106c22699cc4a13e3234f9b2778e66200fd41d198f98b8b1ac577&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;assess&quot;,
+      &quot;arguments&quot;: {
+        &quot;id&quot;: &quot;H2&quot;,
+        &quot;evidence&quot;: [],
+        &quot;outcome&quot;: &quot;unresolved&quot;,
+        &quot;interpretation&quot;: &quot;The comparison does not distinguish this hypothesis from alternatives.&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 35,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;inconclusive. probe did not resolve this hypothesis&quot;
+  },
+  {
+    &quot;step&quot;: 36,
+    &quot;action&quot;: &quot;planner_read&quot;,
+    &quot;params&quot;: {
+      &quot;component&quot;: &quot;slot_assigner&quot;,
+      &quot;since&quot;: &quot;2026-10-29T12:00:00Z&quot;,
+      &quot;until&quot;: &quot;2026-11-01T01:14:59.999999Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0003&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0003&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    }
+  },
+  {
+    &quot;step&quot;: 37,
+    &quot;action&quot;: &quot;hypothesis_opened&quot;,
+    &quot;id&quot;: &quot;H3&quot;,
+    &quot;hypothesis&quot;: &quot;The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.&quot;,
+    &quot;status&quot;: &quot;open&quot;,
+    &quot;trigger&quot;: &quot;L0012&quot;,
+    &quot;symptom&quot;: &quot;L0008&quot;,
+    &quot;finding&quot;: &quot;awaiting probe assessment&quot;,
+    &quot;contradictions&quot;: [],
+    &quot;probe&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0003&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    },
+    &quot;interpretation&quot;: &quot;&quot;
+  },
+  {
+    &quot;step&quot;: 38,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 10,
+    &quot;state_hash&quot;: &quot;8b5116e1784d0c276320422955f76bcf7c813200071d9bd3a3a0de4eac75da9f&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;challenge&quot;,
+      &quot;arguments&quot;: {
+        &quot;trigger&quot;: {
+          &quot;id&quot;: &quot;L0012&quot;,
+          &quot;quote&quot;: &quot;compact_local&quot;
+        },
+        &quot;bridge&quot;: [
+          {
+            &quot;id&quot;: &quot;L0011&quot;,
+            &quot;quote&quot;: &quot;compact_local emits repeated local times with no fold_marker&quot;
+          }
+        ],
+        &quot;symptom&quot;: {
+          &quot;id&quot;: &quot;L0008&quot;,
+          &quot;quote&quot;: &quot;Two UTC instants map to 01:30 without fold_marker&quot;
+        },
+        &quot;probe&quot;: {
+          &quot;source&quot;: &quot;runs&quot;,
+          &quot;node&quot;: &quot;N0&quot;,
+          &quot;window&quot;: &quot;before&quot;
+        },
+        &quot;hypothesis&quot;: &quot;The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.&quot;,
+        &quot;falsifier&quot;: &quot;A comparable failure before the proposed trigger would contradict this explanation.&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 39,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;Assess the pending probe. awaiting probe assessment&quot;
+  },
+  {
+    &quot;step&quot;: 40,
+    &quot;action&quot;: &quot;hypothesis_assessed&quot;,
+    &quot;score&quot;: 0.75,
+    &quot;id&quot;: &quot;H3&quot;,
+    &quot;hypothesis&quot;: &quot;The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.&quot;,
+    &quot;status&quot;: &quot;supported&quot;,
+    &quot;trigger&quot;: &quot;L0012&quot;,
+    &quot;symptom&quot;: &quot;L0008&quot;,
+    &quot;finding&quot;: &quot;Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline&quot;,
+    &quot;contradictions&quot;: [],
+    &quot;probe&quot;: {
+      &quot;source&quot;: &quot;runs&quot;,
+      &quot;node&quot;: &quot;N0&quot;,
+      &quot;window&quot;: &quot;before&quot;,
+      &quot;page&quot;: 0,
+      &quot;matched&quot;: 1,
+      &quot;more&quot;: false,
+      &quot;ids&quot;: [
+        &quot;L0003&quot;
+      ],
+      &quot;quarantined&quot;: 0
+    },
+    &quot;interpretation&quot;: &quot;The cited independent observation supports the proposed mechanism.&quot;
+  },
+  {
+    &quot;step&quot;: 41,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 11,
+    &quot;state_hash&quot;: &quot;c1b969b2d0b9ee0fa14ec222a3c83e6f0ce6e43a40ef8b1aa48531ed93df1d1f&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0003&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;assess&quot;,
+      &quot;arguments&quot;: {
+        &quot;id&quot;: &quot;H3&quot;,
+        &quot;evidence&quot;: [
+          {
+            &quot;id&quot;: &quot;L0003&quot;,
+            &quot;quote&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;outcome&quot;: &quot;retain&quot;,
+        &quot;interpretation&quot;: &quot;The cited independent observation supports the proposed mechanism.&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 42,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;supported. Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline&quot;
+  },
+  {
+    &quot;step&quot;: 43,
+    &quot;action&quot;: &quot;planner_call&quot;,
+    &quot;turn&quot;: 12,
+    &quot;state_hash&quot;: &quot;2b88356695e7c0de65888a3b8d8ed748ddd74db50d0b94f9116dfb319c386b6f&quot;,
+    &quot;protocol&quot;: &quot;fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e&quot;,
+    &quot;visible_ids&quot;: [
+      &quot;L0001&quot;,
+      &quot;L0003&quot;,
+      &quot;L0005&quot;,
+      &quot;L0007&quot;,
+      &quot;L0008&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;
+    ],
+    &quot;call&quot;: {
+      &quot;name&quot;: &quot;finish&quot;,
+      &quot;arguments&quot;: {
+        &quot;id&quot;: &quot;H3&quot;,
+        &quot;domain&quot;: &quot;data_quality&quot;
+      }
+    }
+  },
+  {
+    &quot;step&quot;: 44,
+    &quot;action&quot;: &quot;stop&quot;,
+    &quot;reason&quot;: &quot;diagnosis&quot;,
+    &quot;calls&quot;: 12,
+    &quot;denied&quot;: 0,
+    &quot;domain&quot;: &quot;data_quality&quot;
+  }
+]</pre></details></section>
+    <footer><small>SignalTrace · Level 01</small><small>12 planner turns · 12 model calls · 11 evidence reads · 170.76 s</small></footer>
+    </main></body></html>

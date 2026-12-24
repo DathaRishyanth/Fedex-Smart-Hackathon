@@ -1,0 +1,2 @@
+{"actor": "dev@example.com", "component": "trades_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}
+{"actor": "dev@example.com", "component": "trades_transform", "key": "ntp_server", "new": "none", "old": "internal", "resource": "host_time", "ts": "2026-11-11T04:00:00Z"}

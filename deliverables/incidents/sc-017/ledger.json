@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.029962+00:00",
+  "sha256": "0abf8b25ea1a4cb572cb9fcbfdaff7f55fb734c5fb4fc55641d694e0191785af",
+  "content": "{\"component\": \"invoice_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on invoice_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.030429+00:00",
+  "sha256": "622fc9f6c91da2b58a672bb5e88c11cb840fb4dea4b3708e1a272deba73e2093",
+  "content": "{\"component\": \"invoice_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.invoice_src\"], \"outputs\": [\"stg.invoice\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.030572+00:00",
+  "sha256": "34d9beab0138e027c7917b54550c3a72c83c4162db5ef843b6df2c78baa99332",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.invoice\"], \"outputs\": [\"core.invoice\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.031852+00:00",
+  "sha256": "5b2154686e2a850c93df70e3ae67e2641846da796d5293e0655631119ece7c99",
+  "content": "{\"component\": \"invoice_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.invoice\"], \"outputs\": [\"mart.invoice\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.032491+00:00",
+  "sha256": "a335784cb5759c96c4d91396c7080d14e884002a5cabcd4023bd422def11684e",
+  "content": "{\"component\": \"invoice_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"success\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.032616+00:00",
+  "sha256": "4fb6af48acfc3b323524e0e14ecf22672301d8b696f03319704cfd282e13e9ae",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.032871+00:00",
+  "sha256": "f6e74c41ecc1f9740315141deeed8b2c5d83459cb878cc0deba9dac1d4961a9f",
+  "content": "{\"component\": \"invoice_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.033453+00:00",
+  "sha256": "72f5104c71c1e8f4286f10972d2a3335ad2c563b735921ba2bb47805d5786fbb",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.034253+00:00",
+  "sha256": "6b6a98c5d99a5b9160d453150c418b72a5bbcee1a3ec63622122203e27bc25be",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.034398+00:00",
+  "sha256": "41018d923b9e3f65f168ac2ac5c128efed07b387bd7ba3fd91ca7ab19c0b22df",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.034506+00:00",
+  "sha256": "c70688f01c67a481d5f7c5543931d7d987585bf8c446c04785bd9bccd4b382d5",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.034602+00:00",
+  "sha256": "2fc451a940ca16fcd846b9e719c2c31a1523c7782260d6fbab999444cddf1480",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.034733+00:00",
+  "sha256": "ac54881ec533c648f606c583a3a0aad5e73cb7dc581cea9685f330ccae8553e5",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.036118+00:00",
+  "sha256": "8be9151db05b4238177c94cf0467fb4b32d9171cb04bcdfe385e381fe487c451",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.036226+00:00",
+  "sha256": "f2fbe614a8adc164251308ec2963e079e231ad04e77e5eca3e97c8261cb81582",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.036319+00:00",
+  "sha256": "2c45c8a366b87f67dc92ef11cc908b729349448238b3572bedab2d78bfbf6391",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.037577+00:00",
+  "sha256": "c966dc75a1307b53f9e81b7689af6876c3fbccc3d5a74213ba5e67a82ae0d35e",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.037707+00:00",
+  "sha256": "f8d95c45caf177b7047c1845c7e1409daa39b52ea0507df203d39f00a9140260",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 11}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.038867+00:00",
+  "sha256": "af28ad44a7124a768d8ee4791afe71f3615977662aa509c4dd18be99c34c879b",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"name\": \"error_count\", \"value\": 11}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.040509+00:00",
+  "sha256": "16210e1a514d6a8dace19e8d35b9b8dac5f432989ab81894a4e89d85454c1f91",
+  "content": "{\"component\": \"invoice_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.040901+00:00",
+  "sha256": "a0d0f039292a2f5414c030d966d2715dcd4ec4362f721a3c82b3edb952be2830",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.041028+00:00",
+  "sha256": "82598644b2e1082132de7878a984cf34ad4c4d99cda3206f1ff0a816ee0080be",
+  "content": "{\"component\": \"invoice_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.041134+00:00",
+  "sha256": "15ef52d986ee49b2fd8cc6aeee672ed232ece18ff399e4cf4f960ce8e280078e",
+  "content": "{\"component\": \"invoice_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.041238+00:00",
+  "sha256": "65e1eaf6cd0fbee1ae93c13ebf8c3b5af8a6b5582d15dfb72c3492cf2a11c34b",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"message\": \"Traceback: KeyError 'currency' in enrich step\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.041339+00:00",
+  "sha256": "6c408efeb19217e585f54927b572bb7262f95a94bbadc083bb11d4b83b282c03",
+  "content": "{\"component\": \"invoice_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.043176+00:00",
+  "sha256": "01f9f827e49db4f99aaa7046f3be4436a332650919941046a2750a49353b60af",
+  "content": "{\"component\": \"invoice_publish\", \"data\": {\"commit\": \"df681c3099\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.044387+00:00",
+  "sha256": "0b17d827405dcbdbf10e305828dbbec96c22cf1e8330241bfde0b9a8bea494c1",
+  "content": "{\"component\": \"invoice_transform\", \"data\": {\"commit\": \"baeba7e7b9\", \"diff\": \"- r.get('currency')\\n+ r['currency']\", \"message\": \"refactor enrich lookup\"}, \"source\": \"git\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.045290+00:00",
+  "sha256": "838102e7ebfea0404d5a1cb3a9cab92d2bddc8c94a1ecef68cc822562232d1c5",
+  "content": "{\"component\": \"invoice_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

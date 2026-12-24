@@ -1,0 +1,145 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.315584+00:00",
+  "sha256": "22766d056c782f8bb8e682cc891d5c505522e80d37ddebc79aed11412bb9aee1",
+  "content": "{\"component\": \"stock_serve\", \"data\": {\"name\": \"job_alert\", \"summary\": \"alert on stock_serve\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.316062+00:00",
+  "sha256": "8db9fa7405aada4b5bfcf8ff5b009c4bce6d332fd10252892e030f6c0bfb572f",
+  "content": "{\"component\": \"stock_sidecar\", \"data\": {\"criticality\": \"low\", \"inputs\": [\"x.stock\"], \"outputs\": [\"y.stock\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.316211+00:00",
+  "sha256": "f2dac4c652c4e0f987536dd9b4748ce4d41eb9ff5dc98b920313c965cca7c7e8",
+  "content": "{\"component\": \"stock_load\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"src.stock\"], \"outputs\": [\"tmp.stock\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.317367+00:00",
+  "sha256": "658763f853460524caffc9091dd5f5c41d8bc835994192890c0047304655c6fe",
+  "content": "{\"component\": \"stock_model\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"tmp.stock\"], \"outputs\": [\"dw.stock\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.317513+00:00",
+  "sha256": "7f2185cc544eed0c92973838d6225a01fd67855f660b8cde5b65e78d976e7e8d",
+  "content": "{\"component\": \"stock_serve\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"dw.stock\"], \"outputs\": [\"rpt.stock\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.318337+00:00",
+  "sha256": "09e5995f62614f220829f5ab947cbce6d609c7e57253e0a1111d42584cdb2a3b",
+  "content": "{\"component\": \"stock_load\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.318454+00:00",
+  "sha256": "4ed50c68c356205d5717b3b2bb7f121378ccf8cde7335354a39b7b69f690f320",
+  "content": "{\"component\": \"stock_model\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.318551+00:00",
+  "sha256": "20f330144f2a85c385d2c674961f8ebd954e8ed97cfb5c5a0c58325ad6630e2f",
+  "content": "{\"component\": \"stock_serve\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.318656+00:00",
+  "sha256": "a73a3f8146d91cf503dbcffda1c568d2a62e7d85db12a9735be7825ac716f096",
+  "content": "{\"component\": \"stock_sidecar\", \"data\": {\"message\": \"cache warmup failed\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.318922+00:00",
+  "sha256": "681a0f24bbcabe091c333fbbf48d483c16b253b3d354df2e132b55971960334d",
+  "content": "{\"component\": \"stock_model\", \"data\": {\"message\": \"memory limit exceeded while buffering batch\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.320915+00:00",
+  "sha256": "668b1f1f833ad1925fc6640af943e9a3a077fc9f1ac670d3cc279034eeb2e5aa",
+  "content": "{\"component\": \"stock_model\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"batch_rows\", \"new\": \"1000000\", \"old\": \"1000\", \"resource\": \"job_params\"}, \"source\": \"config\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ }
+]

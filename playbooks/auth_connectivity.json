@@ -1,0 +1,29 @@
+{
+ "class": "auth_connectivity",
+ "title": "Authentication, permissions, connectivity",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "permission ?denied|403|401|unauthenticated|expired|connection (refused|timed out)|could not resolve|access denied|certificate|tls handshake|handshake rejected|certificate chain",
+   "weight": 5
+  },
+  {
+   "source": "config",
+   "pattern": "iam|role|secret|firewall|key",
+   "weight": 2
+  }
+ ],
+ "evidence_checklist": [
+  "logs",
+  "config"
+ ],
+ "typical_hypotheses": [
+  "A credential, role or network rule changed or expired"
+ ],
+ "remediation_template": {
+  "proposed_change": "Restore the least-privilege grant, credential or network rule.",
+  "risk": "Over-granting widens access.",
+  "validation_plan": "Test the call with the same identity in staging.",
+  "rollback": "Remove the added grant or rule."
+ }
+}

@@ -1,0 +1,527 @@
+{
+  "runner": "cpu-v6",
+  "denied_turns": [],
+  "reads": [
+    "source_data/N0/wide/0 (0 visible)",
+    "config/N0/wide/0 (0 visible)",
+    "git/N0/wide/0 (1 visible)",
+    "logs/N0/before/0 (1 visible)",
+    "source_data/N1/wide/0 (1 visible)",
+    "config/N1/wide/0 (1 visible)",
+    "logs/N0/before/0 (0 visible)",
+    "runs/N0/before/0 (1 visible)"
+  ],
+  "assessments": [
+    {
+      "id": "H1",
+      "status": "rejected",
+      "trigger": "L0010",
+      "symptom": "L0008"
+    },
+    {
+      "id": "H2",
+      "status": "inconclusive",
+      "trigger": "L0012",
+      "symptom": "L0008"
+    },
+    {
+      "id": "H3",
+      "status": "supported",
+      "trigger": "L0012",
+      "symptom": "L0008"
+    }
+  ],
+  "model": "qwen3:4b",
+  "preflight": {
+    "version": "0.40.22",
+    "structured_output": true,
+    "wall_s": 13.999,
+    "first_chunk_s": 8.804,
+    "load_s": 7.55,
+    "prompt_s": 1.24,
+    "generation_s": 5.199,
+    "input": 40,
+    "output": 42,
+    "tokens_per_s": 8.08
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "instructions_sha256": "72ced5b5e19f5172fdd85f33918f931480de9ed2af188f549f2e4d3d43740373",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 6,
+      "evidence_paths": 0,
+      "messages_sha256": "050c5825f28568958ab0ac5be23d032be42f9ea6d9a2d2e7ae42569a8c4e49cc",
+      "prompt_bytes": 1757,
+      "available_targets": [
+        "config/N0/wide/0",
+        "config/N1/wide/0",
+        "git/N0/wide/0",
+        "git/N1/wide/0",
+        "source_data/N0/wide/0",
+        "source_data/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 2795,
+      "wall_s": 19.474,
+      "first_chunk_s": 15.322,
+      "load_s": 0.005,
+      "prompt_s": 15.284,
+      "generation_s": 4.152,
+      "input": 547,
+      "output": 33,
+      "tokens_per_s": 7.95,
+      "selection": {
+        "inspect": {
+          "target": "source_data/N0/wide/0",
+          "intent": "origin"
+        }
+      },
+      "requested": "inspect source_data/N0/wide/0"
+    },
+    {
+      "turn": 2,
+      "instructions_sha256": "2483882a3fde9d030e62cab8f9f5de5a5e22d2beb7858a8b55cc90ee5617d1e1",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 4,
+      "evidence_paths": 0,
+      "messages_sha256": "822f6c60b2a3b3e1936475ca6fd39cfb9267cbf3eb2d304cf5d5c3c36a5d2318",
+      "prompt_bytes": 1840,
+      "available_targets": [
+        "config/N0/wide/0",
+        "config/N1/wide/0",
+        "git/N0/wide/0",
+        "git/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 2838,
+      "wall_s": 6.495,
+      "first_chunk_s": 3.147,
+      "load_s": 0.018,
+      "prompt_s": 3.087,
+      "generation_s": 3.345,
+      "input": 564,
+      "output": 32,
+      "tokens_per_s": 9.57,
+      "selection": {
+        "inspect": {
+          "target": "config/N0/wide/0",
+          "intent": "origin"
+        }
+      },
+      "requested": "inspect config/N0/wide/0"
+    },
+    {
+      "turn": 3,
+      "instructions_sha256": "c087bfd83e9eaf6c0bb841fca3079d2245ec08c7745de53ec60b3e6555149096",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 2,
+      "evidence_paths": 0,
+      "messages_sha256": "d7f0cb380f7c24baa7362d86616e1a4997fd89a588ba5bb7f63fe29b6c9179e0",
+      "prompt_bytes": 1838,
+      "available_targets": [
+        "git/N0/wide/0",
+        "git/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 2800,
+      "wall_s": 5.911,
+      "first_chunk_s": 2.341,
+      "load_s": 0.003,
+      "prompt_s": 2.329,
+      "generation_s": 3.569,
+      "input": 562,
+      "output": 33,
+      "tokens_per_s": 9.25,
+      "selection": {
+        "inspect": {
+          "target": "git/N0/wide/0",
+          "intent": "origin"
+        }
+      },
+      "requested": "inspect git/N0/wide/0"
+    },
+    {
+      "turn": 4,
+      "instructions_sha256": "2120ec6c92fc49f55617502382e971f267dd869a25c762e7c61b9579153f3b81",
+      "output_limit": 144,
+      "timeout_s": 180,
+      "choices": [
+        "challenge",
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 3,
+      "evidence_paths": 1,
+      "messages_sha256": "f6af41b2edbdfac712ba88249f9baae56a4ef3fa16acf53b2970463a10a2e893",
+      "prompt_bytes": 2413,
+      "available_targets": [
+        "config/N1/wide/0",
+        "git/N1/wide/0",
+        "source_data/N1/wide/0"
+      ],
+      "candidate_paths": [
+        "L0010>L0008"
+      ],
+      "offered_tests": [
+        "runs/N0/before",
+        "runs/N0/incident",
+        "logs/N0/before"
+      ],
+      "request_bytes": 4619,
+      "wall_s": 13.802,
+      "first_chunk_s": 7.833,
+      "load_s": 0.004,
+      "prompt_s": 7.811,
+      "generation_s": 5.972,
+      "input": 737,
+      "output": 56,
+      "tokens_per_s": 9.38,
+      "selection": {
+        "challenge": {
+          "path": "L0010>L0008",
+          "relation": "changed_meaning",
+          "probe": "logs/N0/before",
+          "refute_if": "prior_failure"
+        }
+      },
+      "requested": "challenge L0010>L0008 via logs/N0/before"
+    },
+    {
+      "turn": 5,
+      "instructions_sha256": "5c1af9b522b82784326c6447d2b0e7842392e43acc9d76c33d0689a7ca4fc039",
+      "output_limit": 112,
+      "timeout_s": 180,
+      "choices": [
+        "assess",
+        "abstain"
+      ],
+      "read_choices": 0,
+      "evidence_paths": 0,
+      "messages_sha256": "d66f2794dd437ac23103e5fc29428053a6b8a9746c760e852f497f0fd6bb04e3",
+      "prompt_bytes": 2587,
+      "available_targets": [],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3689,
+      "wall_s": 16.044,
+      "first_chunk_s": 10.805,
+      "load_s": 0.003,
+      "prompt_s": 10.787,
+      "generation_s": 5.243,
+      "input": 819,
+      "output": 44,
+      "tokens_per_s": 8.39,
+      "selection": {
+        "assess": {
+          "id": "H1",
+          "evidence": "L0007",
+          "finding": "reject_earlier_failure"
+        }
+      },
+      "requested": "assess H1"
+    },
+    {
+      "turn": 6,
+      "instructions_sha256": "0ed2418d25858b60bb59504e3c468e116764be1462e1519ab790584036af4399",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 3,
+      "evidence_paths": 0,
+      "messages_sha256": "ca5b42587475b1d7bc9dc92b4a8a373faef0523811d2b65a3958449373b964ed",
+      "prompt_bytes": 2309,
+      "available_targets": [
+        "config/N1/wide/0",
+        "git/N1/wide/0",
+        "source_data/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3361,
+      "wall_s": 5.434,
+      "first_chunk_s": 2.444,
+      "load_s": 0.003,
+      "prompt_s": 2.421,
+      "generation_s": 2.991,
+      "input": 746,
+      "output": 26,
+      "tokens_per_s": 8.69,
+      "selection": {
+        "inspect": {
+          "target": "source_data/N1/wide/0",
+          "intent": "origin"
+        }
+      },
+      "requested": "inspect source_data/N1/wide/0"
+    },
+    {
+      "turn": 7,
+      "instructions_sha256": "790aac4df838ecb8c1e504a6949cce3779925b4835aaf3e740c585d5c55b0bd4",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 2,
+      "evidence_paths": 0,
+      "messages_sha256": "60f2db6711973f91ed82ebe7c5b78c910cb8edc43f1faf6105210d2d8b204e14",
+      "prompt_bytes": 2529,
+      "available_targets": [
+        "config/N1/wide/0",
+        "git/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3579,
+      "wall_s": 13.129,
+      "first_chunk_s": 7.793,
+      "load_s": 0.006,
+      "prompt_s": 7.768,
+      "generation_s": 5.337,
+      "input": 826,
+      "output": 32,
+      "tokens_per_s": 6.0,
+      "selection": {
+        "inspect": {
+          "target": "config/N1/wide/0",
+          "intent": "origin"
+        }
+      },
+      "requested": "inspect config/N1/wide/0"
+    },
+    {
+      "turn": 8,
+      "instructions_sha256": "4979590000fbb3fa3c1725c0a3a7ae16afbd4eb851c6ed80d1fce345319fe548",
+      "output_limit": 144,
+      "timeout_s": 180,
+      "choices": [
+        "challenge",
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 1,
+      "evidence_paths": 1,
+      "messages_sha256": "7758c6cd98f298c017b6914d0976cc9542e40767cf4b254e3aa135c93ff9430b",
+      "prompt_bytes": 3142,
+      "available_targets": [
+        "git/N1/wide/0"
+      ],
+      "candidate_paths": [
+        "L0012>L0011>L0008"
+      ],
+      "offered_tests": [
+        "runs/N0/before",
+        "runs/N1/before",
+        "runs/N0/incident",
+        "logs/N0/before"
+      ],
+      "request_bytes": 5432,
+      "wall_s": 21.798,
+      "first_chunk_s": 13.391,
+      "load_s": 0.004,
+      "prompt_s": 13.362,
+      "generation_s": 8.409,
+      "input": 1009,
+      "output": 61,
+      "tokens_per_s": 7.25,
+      "selection": {
+        "challenge": {
+          "path": "L0012>L0011>L0008",
+          "relation": "changed_meaning",
+          "probe": "logs/N0/before",
+          "refute_if": "prior_failure"
+        }
+      },
+      "requested": "challenge L0012>L0011>L0008 via logs/N0/before"
+    },
+    {
+      "turn": 9,
+      "instructions_sha256": "2f6b14b5058989ed3d972e48003bc5c380f144430a9db5d87eca561b6c37a1e5",
+      "output_limit": 112,
+      "timeout_s": 180,
+      "choices": [
+        "assess",
+        "abstain"
+      ],
+      "read_choices": 0,
+      "evidence_paths": 0,
+      "messages_sha256": "b72309a6769a9a87d78a7c72fc8365cd0223e5c41eca539cfd1ad16f7bbcab24",
+      "prompt_bytes": 3083,
+      "available_targets": [],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 4192,
+      "wall_s": 11.065,
+      "first_chunk_s": 7.009,
+      "load_s": 0.007,
+      "prompt_s": 6.979,
+      "generation_s": 4.056,
+      "input": 1004,
+      "output": 39,
+      "tokens_per_s": 9.62,
+      "selection": {
+        "assess": {
+          "id": "H2",
+          "evidence": "empty",
+          "finding": "unresolved"
+        }
+      },
+      "requested": "assess H2"
+    },
+    {
+      "turn": 10,
+      "instructions_sha256": "2668d7084d9356bef1d65c4a655e1d1e18f75a483fb464247a71ff5cb0f93e47",
+      "output_limit": 144,
+      "timeout_s": 180,
+      "choices": [
+        "challenge",
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 1,
+      "evidence_paths": 1,
+      "messages_sha256": "428fa24a3227c9320655caf7c5c4472b99acd58b3f405cc300695a776d1c3d42",
+      "prompt_bytes": 3188,
+      "available_targets": [
+        "git/N1/wide/0"
+      ],
+      "candidate_paths": [
+        "L0012>L0011>L0008"
+      ],
+      "offered_tests": [
+        "runs/N0/before",
+        "runs/N1/before",
+        "runs/N0/incident"
+      ],
+      "request_bytes": 5471,
+      "wall_s": 15.831,
+      "first_chunk_s": 5.475,
+      "load_s": 0.009,
+      "prompt_s": 5.448,
+      "generation_s": 10.355,
+      "input": 1033,
+      "output": 61,
+      "tokens_per_s": 5.89,
+      "selection": {
+        "challenge": {
+          "path": "L0012>L0011>L0008",
+          "relation": "changed_meaning",
+          "probe": "runs/N0/before",
+          "refute_if": "prior_failure"
+        }
+      },
+      "requested": "challenge L0012>L0011>L0008 via runs/N0/before"
+    },
+    {
+      "turn": 11,
+      "instructions_sha256": "f800439660f6d96827e317484016d78e903cba72319163a93e40da996f092843",
+      "output_limit": 112,
+      "timeout_s": 180,
+      "choices": [
+        "assess",
+        "abstain"
+      ],
+      "read_choices": 0,
+      "evidence_paths": 0,
+      "messages_sha256": "074f55ec40ba3b4a17c82d55e8e385402d4927a567849174f979bea9ce09902b",
+      "prompt_bytes": 3381,
+      "available_targets": [],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 4587,
+      "wall_s": 32.702,
+      "first_chunk_s": 26.854,
+      "load_s": 0.002,
+      "prompt_s": 26.255,
+      "generation_s": 5.846,
+      "input": 1115,
+      "output": 42,
+      "tokens_per_s": 7.18,
+      "selection": {
+        "assess": {
+          "id": "H3",
+          "evidence": "L0003",
+          "finding": "retain_signal"
+        }
+      },
+      "requested": "assess H3"
+    },
+    {
+      "turn": 12,
+      "instructions_sha256": "ddc1ac4d51346c6d1cd0e2a16e5a299b342be54f1e0a60e6a4f4fadb98cee78d",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "finish",
+        "abstain"
+      ],
+      "read_choices": 0,
+      "evidence_paths": 0,
+      "messages_sha256": "e677537d4f504140ef24482ee8e310a0d153f587d077d9aea6f080f775b6d9d4",
+      "prompt_bytes": 3325,
+      "available_targets": [],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 4536,
+      "wall_s": 8.982,
+      "first_chunk_s": 3.958,
+      "load_s": 0.009,
+      "prompt_s": 3.935,
+      "generation_s": 5.024,
+      "input": 1079,
+      "output": 29,
+      "tokens_per_s": 5.77,
+      "selection": {
+        "finish": {
+          "id": "H3",
+          "domain": "data_quality"
+        }
+      },
+      "requested": "finish H3"
+    }
+  ],
+  "transport_error": null,
+  "stop_reason": "diagnosis",
+  "accepted_actions": [
+    "inspect",
+    "inspect",
+    "inspect",
+    "challenge",
+    "assess",
+    "inspect",
+    "inspect",
+    "challenge",
+    "assess",
+    "challenge",
+    "assess",
+    "finish"
+  ],
+  "planner_issues": [],
+  "context": 4096,
+  "max_state_bytes": 7200,
+  "timeout_s": 180,
+  "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e"
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "H1",
+  "claim": "Likely trigger: config tls_bundle.certificate current -> previous on vault_load preceded and is linked to: error log, failed run on vault_load",
+  "supporting_ledger_ids": [
+   "L0009",
+   "L0008"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "vault_load",
+     "until": "2026-11-11T03:00:00Z"
+    }
+   },
+   "expected_if_false": "errors on the component already existed before this change, or the change came after onset"
+  },
+  "status": "supported",
+  "contradicting_ledger_ids": []
+ }
+]

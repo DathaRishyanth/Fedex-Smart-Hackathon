@@ -1,0 +1,2 @@
+{"actor": "dev@example.com", "component": "weather_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}
+{"actor": "dev@example.com", "component": "weather_ingest", "key": "parallel_requests", "new": "80", "old": "5", "resource": "client_settings", "ts": "2026-11-11T04:00:00Z"}

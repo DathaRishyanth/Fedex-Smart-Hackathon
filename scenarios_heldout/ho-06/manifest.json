@@ -1,0 +1,14 @@
+{
+ "bundle_version": "1",
+ "incident_id": "INC-bcef11b6",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "sources": {
+  "alerts": "alerts.jsonl",
+  "logs": "logs.jsonl",
+  "metrics": "metrics.jsonl",
+  "runs": "runs.jsonl",
+  "orchestrator": "orchestrator.jsonl",
+  "git": "git.jsonl",
+  "config": "config.jsonl"
+ }
+}

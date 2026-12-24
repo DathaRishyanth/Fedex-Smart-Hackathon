@@ -1,0 +1,379 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.848738+00:00",
+  "sha256": "f0f7af27cc9d86a3dc021ca5b5d64fd97ba336201149b9af662db2b57465774a",
+  "content": "{\"component\": \"iot_publish\", \"data\": {\"name\": \"error_count_alert\", \"summary\": \"error_count alert on iot_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.849757+00:00",
+  "sha256": "877d409b06972994bead3486f81a3f8a2b0dfa52d82e6fffa009e14a7a1fea89",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.iot_src\"], \"outputs\": [\"stg.iot\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.849943+00:00",
+  "sha256": "c01b3bd173c6ff64a734ff34ebc3d4af85184c79507578ed1f96464f9e24123e",
+  "content": "{\"component\": \"iot_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.iot\"], \"outputs\": [\"core.iot\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.850211+00:00",
+  "sha256": "f1e7d0e3d3ec692712a02586503f602499fac64aceaac8c4d9a26ce703158ad6",
+  "content": "{\"component\": \"iot_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.iot\"], \"outputs\": [\"mart.iot\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.851183+00:00",
+  "sha256": "cb74b8c333576abf588df3a3167691ea9a578a92019bcedfbb694b9e1b0c9129",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.851306+00:00",
+  "sha256": "0eb0a1a6769e2b18874ff3e060097b41e8e15c3f23b0cf7955ec158ad53b16b8",
+  "content": "{\"component\": \"iot_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.851405+00:00",
+  "sha256": "2be9fe77f833dd3c8e39a4af562be883b611dcff2f80793af0c610d2bb5f79e8",
+  "content": "{\"component\": \"iot_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.852175+00:00",
+  "sha256": "1f7157a51f9f8dcdc48c932e01522ef47c2830efb3fca1c2ef031bdc0055d877",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.852600+00:00",
+  "sha256": "972ec3e6d5eb8a5bf34c7a7356ee17dfae611a6bd50e82a296576dbaa379b329",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.852895+00:00",
+  "sha256": "d3a18d8d036e70f02664233afc487842da428c45bae0751124ed074c76243f30",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.852999+00:00",
+  "sha256": "d312075035d87ddc4d4907ebedce4d37e84b4bc3ea67c5bc6e12ea7b6ff35bf7",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853090+00:00",
+  "sha256": "4281a57835995d2f8ef4f430eadd240ea254feac06b16aaa75c743d435f8ee2d",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853359+00:00",
+  "sha256": "424bdcb1703968058a2cb032ea16d64c31b10e0270c7717235d69da4388d9f53",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853461+00:00",
+  "sha256": "4439ace593ed3bdef54681b2dfe90a9d39d79ea7419949c9145371eb4c1a5130",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853547+00:00",
+  "sha256": "29f4074b964a9c2e7df22399333155529b2e417a4035cca9a7139402e6e42d2b",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853632+00:00",
+  "sha256": "ef26c97abd7df4d2c17fd3da2082d2bf63f16a1f6e579346268c50f750bf6484",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853717+00:00",
+  "sha256": "ae22f31e70835eacb686dd44284095ec2530aff827a23d05478afcf2565204f2",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 0}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853827+00:00",
+  "sha256": "13fb131b8fa45f9d8623b6206209e6aa15f7a0aef99b6f97f9379d90b7bfcd81",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 18}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.853916+00:00",
+  "sha256": "1857bc8772b8acb6edff2d4a09f9e2ba09660a59f5c5cd75bbfa5004941e3aeb",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"name\": \"error_count\", \"value\": 18}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.855212+00:00",
+  "sha256": "ad82f378afb229ec1b23cf50d3b13d9e6a9c32faa7f6cfc32a8a1ea0106d332c",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.855346+00:00",
+  "sha256": "812eb4f71d37e73a831e575ba7496279a5df6a9297d459827f65a24f61a86ea3",
+  "content": "{\"component\": \"iot_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.855552+00:00",
+  "sha256": "cabedf918e72d6d4a60a23eb59e1becb209a50b970593a35ac09826ab06e22eb",
+  "content": "{\"component\": \"iot_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.856453+00:00",
+  "sha256": "ac057de9ec5e4ac948c6390425471e2e80bd24698c8397fb3dd5e068d831e6b6",
+  "content": "{\"component\": \"iot_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.856958+00:00",
+  "sha256": "d0b3528b1452c12bed39c49a2b0200852959c3fe24a3ceed0c25cc8a31970def",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"message\": \"Invalid configuration: missing environment variable SINK_URI\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.857570+00:00",
+  "sha256": "ad11c5db3a803fd7a03c5482056b3a536586a52dc45333aa10a31f312c3259fa",
+  "content": "{\"component\": \"iot_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.857713+00:00",
+  "sha256": "de966a5c8936f46aa398ef95a9ba295ebe9c648f1d1751f2812b56035cf3d67f",
+  "content": "{\"component\": \"iot_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.858299+00:00",
+  "sha256": "72a6c9573417493ea92fa3d158cd679b3e63041021fc15f12328e2d9438867bc",
+  "content": "{\"component\": \"iot_publish\", \"data\": {\"commit\": \"4d1fae661e\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.858893+00:00",
+  "sha256": "f8ad829747fcee05b766ebde2472252543ac1fe5f4cae1f6f50878074bbe6549",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ },
+ {
+  "id": "L0029",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.859130+00:00",
+  "sha256": "a20863cfb49b86ea5539c3e28772de916ff9c1cf9cae1098a7dfbd50d2807863",
+  "content": "{\"component\": \"iot_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"SINK_URI\", \"new\": \"unset\", \"old\": \"set\", \"resource\": \"job_env\"}, \"source\": \"config\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ }
+]

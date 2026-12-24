@@ -1,0 +1,110 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:52:54.287191+00:00",
+  "sha256": "6a2539b10d50ae8dd615d4cc571b93eefbcbda4e7f097dbeaad35a741f3c7afe",
+  "content": "{\"component\": \"gate_eb8c\", \"data\": {\"summary\": \"Outbound manifest unavailable\"}, \"source\": \"alerts\", \"ts\": \"2026-09-12T12:02:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:52:54.289098+00:00",
+  "sha256": "434dfcddc4c32298a7901dc55731a2022fb654e955c849b1c622624cd173e177",
+  "content": "{\"component\": \"composer_eb8c\", \"data\": {\"inputs\": [\"raw\"], \"outputs\": [\"segments\"], \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-09-12T04:15:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:52:54.289280+00:00",
+  "sha256": "d475df649ff5aa29c81a85be9a18f069a5c970cb3fbf10cd5b0a4a515888cf0f",
+  "content": "{\"component\": \"gate_eb8c\", \"data\": {\"inputs\": [\"segments\"], \"outputs\": [\"manifest\"], \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-09-12T04:30:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:52:54.289430+00:00",
+  "sha256": "b2c51c9a2b9fed60a2d28ad2d4525f9b210474031595a54f08664fbaafab05a7",
+  "content": "{\"component\": \"composer_eb8c\", \"data\": {\"inputs\": [\"raw\"], \"outputs\": [\"segments\"], \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-09-12T11:45:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:52:54.289577+00:00",
+  "sha256": "ff695e87a2706e2d878f0298ed19f679dda4a5d19ef6b05d5f330032e3e6e154",
+  "content": "{\"component\": \"gate_eb8c\", \"data\": {\"inputs\": [\"segments\"], \"outputs\": [\"manifest\"], \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-09-12T12:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:52:54.290196+00:00",
+  "sha256": "649b9dc026ad6cd7c1e7789506cb27b5be79fe040a6596081693ed441900b55a",
+  "content": "{\"component\": \"gate_eb8c\", \"data\": {\"message\": \"routingprefix required to resolve hub\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-09-12T12:01:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "source_data",
+  "query": {
+   "source": "source_data",
+   "params": {
+    "component": "composer_eb8c",
+    "since": "2026-09-09T12:00:00Z",
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:53:15.289119+00:00",
+  "sha256": "1d50f2b89160bc8b73e46d3f5726edda27e8db5f3f4d465b2756ac85d4338c1b",
+  "content": "{\"component\": \"composer_eb8c\", \"data\": {\"observation\": \"condensed removes the routingprefix\"}, \"source\": \"source_data\", \"ts\": \"2026-09-12T09:15:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "component": "composer_eb8c",
+    "since": "2026-09-09T12:00:00Z",
+    "until": "2026-09-12T12:05:00Z"
+   }
+  },
+  "timestamp": "2026-12-24T13:53:24.543730+00:00",
+  "sha256": "a420f7f9d6f84f2ef8b3fce1a928fe55a4568f9c9ecca010cd331242d456d922",
+  "content": "{\"component\": \"composer_eb8c\", \"data\": {\"key\": \"label_style\", \"new\": \"condensed\", \"old\": \"full_text\", \"resource\": \"composer\"}, \"source\": \"config\", \"ts\": \"2026-09-12T07:00:00Z\"}"
+ }
+]

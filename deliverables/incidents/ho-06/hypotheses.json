@@ -1,0 +1,42 @@
+[
+ {
+  "id": "H1",
+  "claim": "Likely trigger: commit 'cast price field' on promo_model preceded and is linked to: error log, failed run on promo_model",
+  "supporting_ledger_ids": [
+   "L0010",
+   "L0008"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "promo_model",
+     "until": "2026-11-11T04:00:00Z"
+    }
+   },
+   "expected_if_false": "errors on the component already existed before this change, or the change came after onset"
+  },
+  "status": "supported",
+  "contradicting_ledger_ids": []
+ },
+ {
+  "id": "H2",
+  "claim": "Likely trigger: commit 'round price field' on promo_model preceded and is linked to: error log, failed run on promo_model",
+  "supporting_ledger_ids": [
+   "L0009",
+   "L0008"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "promo_model",
+     "until": "2026-11-11T03:00:00Z"
+    }
+   },
+   "expected_if_false": "errors on the component already existed before this change, or the change came after onset"
+  },
+  "status": "supported",
+  "contradicting_ledger_ids": []
+ }
+]

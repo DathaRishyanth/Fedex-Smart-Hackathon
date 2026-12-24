@@ -1,0 +1,3 @@
+{"component": "geo_load", "criticality": "medium", "inputs": ["src.geo"], "outputs": ["tmp.geo"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "geo_model", "criticality": "medium", "inputs": ["tmp.geo"], "outputs": ["dw.geo"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "geo_serve", "criticality": "high", "inputs": ["dw.geo"], "outputs": ["rpt.geo"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

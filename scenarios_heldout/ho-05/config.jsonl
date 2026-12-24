@@ -1,0 +1,1 @@
+{"actor": "ops@example.com", "component": "vault_load", "key": "certificate", "new": "previous", "old": "current", "resource": "tls_bundle", "ts": "2026-11-11T03:00:00Z"}

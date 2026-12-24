@@ -1,0 +1,1 @@
+{"commit": "f30c64e5c1", "component": "parcel_load", "diff": "- region_code STRING", "message": "drop column region_code", "ts": "2026-11-11T02:00:00Z"}

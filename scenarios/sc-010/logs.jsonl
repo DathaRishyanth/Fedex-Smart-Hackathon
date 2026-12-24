@@ -1,0 +1,7 @@
+{"component": "crm_ingest", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:00:00Z"}
+{"component": "crm_transform", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:01:00Z"}
+{"component": "crm_publish", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:02:00Z"}
+{"component": "crm_publish", "message": "deprecated flag in use", "severity": "WARNING", "ts": "2026-11-10T09:00:00Z"}
+{"component": "crm_ingest", "message": "Connection timed out reaching source database", "severity": "ERROR", "ts": "2026-11-11T06:05:00Z"}
+{"component": "crm_transform", "message": "upstream_failed: dependency did not complete", "severity": "ERROR", "ts": "2026-11-11T06:20:00Z"}
+{"component": "crm_publish", "message": "upstream_failed: dependency did not complete", "severity": "ERROR", "ts": "2026-11-11T06:20:00Z"}

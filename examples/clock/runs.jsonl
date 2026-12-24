@@ -1,0 +1,5 @@
+{"component":"clock_ingress","ts":"2026-10-31T23:00:00Z","inputs":["raw.times"],"outputs":["local.times"],"status":"success"}
+{"component":"slot_assigner","ts":"2026-10-31T23:01:00Z","inputs":["local.times"],"outputs":["buckets"],"status":"success"}
+{"component":"clock_ingress","ts":"2026-11-01T11:58:00Z","inputs":["raw.times"],"outputs":["local.times"],"status":"success"}
+{"component":"slot_assigner","ts":"2026-11-01T12:00:00Z","inputs":["local.times"],"outputs":["buckets"],"criticality":"high","sla_deadline":"2026-11-01T12:04:00Z","status":"failed"}
+{"component":"departures","ts":"2026-11-01T12:05:00Z","inputs":["buckets"],"outputs":["totals"],"status":"failed"}

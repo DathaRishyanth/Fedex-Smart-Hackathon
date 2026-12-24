@@ -1,0 +1,305 @@
+{
+  "runner": "cpu-v6",
+  "denied_turns": [],
+  "reads": [
+    "config/N0/wide/0 (1 visible)",
+    "runs/N0/before/0 (1 visible)",
+    "config/N1/wide/0 (0 visible)",
+    "logs/N0/wide/0 (1 visible)",
+    "logs/N1/wide/0 (0 visible)"
+  ],
+  "assessments": [
+    {
+      "id": "H1",
+      "status": "inconclusive",
+      "trigger": "L0008",
+      "symptom": "L0007"
+    }
+  ],
+  "model": "qwen3:4b",
+  "preflight": {
+    "version": "0.40.22",
+    "structured_output": true,
+    "wall_s": 5.599,
+    "first_chunk_s": 0.448,
+    "load_s": 0.003,
+    "prompt_s": 0.12,
+    "generation_s": 5.155,
+    "input": 40,
+    "output": 42,
+    "tokens_per_s": 8.15
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "instructions_sha256": "687d77f2b287ebdce18589ec8be04399cc35e6d1b25950f460f029fa7b0e0a8e",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 2,
+      "evidence_paths": 0,
+      "messages_sha256": "1910cdb127081992d886be5982cdb3c83d3fee11518d07be85d109fde75fa33a",
+      "prompt_bytes": 1616,
+      "available_targets": [
+        "config/N0/wide/0",
+        "config/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 2562,
+      "wall_s": 21.273,
+      "first_chunk_s": 16.8,
+      "load_s": 0.003,
+      "prompt_s": 16.781,
+      "generation_s": 4.472,
+      "input": 473,
+      "output": 32,
+      "tokens_per_s": 7.16,
+      "selection": {
+        "inspect": {
+          "target": "config/N0/wide/0",
+          "intent": "origin"
+        }
+      },
+      "requested": "inspect config/N0/wide/0"
+    },
+    {
+      "turn": 2,
+      "instructions_sha256": "492f061b4a9895e586356515bf88788e562acd7865e18082ac78828760f1be28",
+      "output_limit": 144,
+      "timeout_s": 180,
+      "choices": [
+        "challenge",
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 1,
+      "evidence_paths": 1,
+      "messages_sha256": "3bcf7dde6908f83c5c0f015deba5d5c7a9aa7dc52c338afcc9030f1eccf78cfd",
+      "prompt_bytes": 2274,
+      "available_targets": [
+        "config/N1/wide/0"
+      ],
+      "candidate_paths": [
+        "L0008>L0007"
+      ],
+      "offered_tests": [
+        "runs/N0/before",
+        "runs/N0/incident",
+        "logs/N0/before"
+      ],
+      "request_bytes": 4435,
+      "wall_s": 13.347,
+      "first_chunk_s": 7.3,
+      "load_s": 0.003,
+      "prompt_s": 7.278,
+      "generation_s": 6.041,
+      "input": 664,
+      "output": 55,
+      "tokens_per_s": 9.1,
+      "selection": {
+        "challenge": {
+          "path": "L0008>L0007",
+          "relation": "changed_quantity",
+          "probe": "runs/N0/before",
+          "refute_if": "prior_failure"
+        }
+      },
+      "requested": "challenge L0008>L0007 via runs/N0/before"
+    },
+    {
+      "turn": 3,
+      "instructions_sha256": "32c9443467401a6a569fab071a17757b708dc3dd786d3297505ebbc4bc8bf6d6",
+      "output_limit": 112,
+      "timeout_s": 180,
+      "choices": [
+        "assess",
+        "abstain"
+      ],
+      "read_choices": 0,
+      "evidence_paths": 0,
+      "messages_sha256": "1a9d8ade115e7d79519ee1e4ce1ee60ee9e18191b574afb9e74fedd4f329492d",
+      "prompt_bytes": 2461,
+      "available_targets": [],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3556,
+      "wall_s": 17.283,
+      "first_chunk_s": 12.304,
+      "load_s": 0.019,
+      "prompt_s": 11.888,
+      "generation_s": 4.99,
+      "input": 746,
+      "output": 41,
+      "tokens_per_s": 8.22,
+      "selection": {
+        "assess": {
+          "id": "H1",
+          "evidence": "L0003",
+          "finding": "retain_control"
+        }
+      },
+      "requested": "assess H1"
+    },
+    {
+      "turn": 4,
+      "instructions_sha256": "9ac63ebd5b957c7e8c490a71b749385cad5e4864300a9373fb00b89428f467a5",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "abstain"
+      ],
+      "read_choices": 1,
+      "evidence_paths": 0,
+      "messages_sha256": "7d8973b63e746a73b4fc9ed3b2e68a920ea6cbb7074bc237386291dcb4d4e5bc",
+      "prompt_bytes": 2179,
+      "available_targets": [
+        "config/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3190,
+      "wall_s": 6.487,
+      "first_chunk_s": 2.56,
+      "load_s": 0.002,
+      "prompt_s": 2.546,
+      "generation_s": 3.926,
+      "input": 673,
+      "output": 32,
+      "tokens_per_s": 8.15,
+      "selection": {
+        "inspect": {
+          "target": "config/N1/wide/0",
+          "intent": "origin"
+        }
+      },
+      "requested": "inspect config/N1/wide/0"
+    },
+    {
+      "turn": 5,
+      "instructions_sha256": "039250b39d8ce4690c7d131c0c2aeeeb2dd035998d6eaf965d3dff8f9cdb8e92",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "proximate",
+        "abstain"
+      ],
+      "read_choices": 2,
+      "evidence_paths": 0,
+      "messages_sha256": "1e35f699a1eb83d134482e5719c17e5e5e3ef20b1b6f17477710bf4884b709f9",
+      "prompt_bytes": 2258,
+      "available_targets": [
+        "logs/N0/wide/0",
+        "logs/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3627,
+      "wall_s": 7.749,
+      "first_chunk_s": 3.813,
+      "load_s": 0.012,
+      "prompt_s": 3.789,
+      "generation_s": 3.936,
+      "input": 710,
+      "output": 33,
+      "tokens_per_s": 8.38,
+      "selection": {
+        "inspect": {
+          "target": "logs/N0/wide/0",
+          "intent": "propagation"
+        }
+      },
+      "requested": "inspect logs/N0/wide/0"
+    },
+    {
+      "turn": 6,
+      "instructions_sha256": "d227b390642cffc1528275d20167ad0590f9a4cf531a0bbbf5b81661b35f81c0",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "inspect",
+        "proximate",
+        "abstain"
+      ],
+      "read_choices": 1,
+      "evidence_paths": 0,
+      "messages_sha256": "1dc19760ac0e791203ab560b977cdd165d06a1b00c3d3d3f97355645770860bd",
+      "prompt_bytes": 2281,
+      "available_targets": [
+        "logs/N1/wide/0"
+      ],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3639,
+      "wall_s": 11.939,
+      "first_chunk_s": 4.537,
+      "load_s": 0.002,
+      "prompt_s": 4.517,
+      "generation_s": 7.407,
+      "input": 722,
+      "output": 32,
+      "tokens_per_s": 4.32,
+      "selection": {
+        "inspect": {
+          "target": "logs/N1/wide/0",
+          "intent": "alternative"
+        }
+      },
+      "requested": "inspect logs/N1/wide/0"
+    },
+    {
+      "turn": 7,
+      "instructions_sha256": "f8249277b5d21c644a54333eed6a4e02765018d72d24dce7be90b38f4b0c14c6",
+      "output_limit": 96,
+      "timeout_s": 180,
+      "choices": [
+        "proximate",
+        "abstain"
+      ],
+      "read_choices": 0,
+      "evidence_paths": 0,
+      "messages_sha256": "3c69960d1533ad6db3eedbfe96fb2ceaee45251866173d5313450d6bf85b5425",
+      "prompt_bytes": 2211,
+      "available_targets": [],
+      "candidate_paths": [],
+      "offered_tests": [],
+      "request_bytes": 3232,
+      "wall_s": 7.619,
+      "first_chunk_s": 3.294,
+      "load_s": 0.003,
+      "prompt_s": 3.239,
+      "generation_s": 4.336,
+      "input": 712,
+      "output": 37,
+      "tokens_per_s": 8.53,
+      "selection": {
+        "proximate": {
+          "symptom": "L0007",
+          "missing": "alternatives"
+        }
+      },
+      "requested": "proximate"
+    }
+  ],
+  "transport_error": null,
+  "stop_reason": "diagnosis",
+  "accepted_actions": [
+    "inspect",
+    "challenge",
+    "assess",
+    "inspect",
+    "inspect",
+    "inspect",
+    "proximate"
+  ],
+  "planner_issues": [],
+  "context": 4096,
+  "max_state_bytes": 7200,
+  "timeout_s": 180,
+  "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e"
+}

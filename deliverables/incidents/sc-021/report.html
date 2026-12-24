@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+    <title>SignalTrace | INC-e931aac0</title><style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f6fa;color:#18253b;margin:0}
+main{max-width:1080px;margin:auto;padding:24px;overflow-wrap:anywhere}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid #202d46;padding-bottom:14px;margin-bottom:22px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px}.brand b{color:#6135a3}
+small,.muted{color:#53627a}small{font-size:13px}h1,h2,p{margin:0 0 10px}h1{font-size:26px;line-height:1.25}
+h2{font-size:19px;margin-top:2px}p:last-child{margin:0}
+.tag{font-size:12px;border:1px solid #c9d4e4;border-radius:6px;padding:4px 9px;font-weight:600;background:#fff}
+.overline{font-size:11px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase;color:#53627a}
+section{padding:20px 23px;margin-bottom:15px;border-radius:10px;background:white;border:1px solid #d9e1ed}
+.top{border-top:4px solid #6436a5}.grid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;gap:13px;margin:17px 0}
+.metric{border-left:2px solid #d7deeb;padding-left:13px;min-width:0}.metric strong{display:block;font-size:18px}
+.callout{background:#f3effa;border-radius:6px;padding:15px 17px;margin-bottom:13px}.callout .overline{color:#56318c}
+a{display:inline-block;padding:1px 6px;background:#ece8f8;color:#4a2d82;text-decoration:none;font:13px/1.65 monospace;border-radius:4px}
+a:hover,a:focus{outline:2px solid #7753b4}summary{cursor:pointer;font-weight:600}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:14px;border-radius:6px}
+article,details+details{border-top:1px solid #e2e7ef;padding-top:12px;margin-top:12px}
+article p{margin:6px 0}.status{color:#3b4f69;background:#eff3fa}.rejected{color:#973922;background:#fff2eb}
+.supported{color:#006650;background:#e5f6ef}li{padding:5px 0}.row{display:grid;grid-template-columns:42px 110px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #e2e7ef}
+:target{background:#fff6da;outline:2px solid #e7bd68;scroll-margin:20px}.row strong{color:#56318c}
+footer{padding:4px 0 20px}strong{font-weight:650}details[open]>summary{margin-bottom:10px}
+@media(max-width:680px){main{padding:12px}section{padding:15px}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:32px 1fr}.row span:last-child{grid-column:2}h1{font-size:21px}}
+@media print{body{background:white}main{padding:0}article,.row{break-inside:avoid}}
+</style></head><body><main>
+    <header><div class="brand">Signal<b>Trace</b> <small> &nbsp; Level 01</small></div>
+    <span class="tag">Deterministic baseline</span><span class="tag">Read only · Pending human approval</span></header>
+    <section class="top"><div class="line"><small>INC-e931aac0 · 2026-11-11T06:40:00Z</small>
+    <strong>No incident detected</strong></div>
+    <h1>duration_s alert on loyalty_transform</h1><div class="grid"><div class="metric"><div class="overline">First affected</div><strong>Unknown</strong></div><div class="metric"><div class="overline">Suspected origin</div><strong>Unconfirmed</strong></div><div class="metric"><div class="overline">Confidence score</div><strong>0.00 / 1</strong></div><div class="metric"><div class="overline">Severity</div><strong>NONE</strong></div></div>
+    <p><strong>Observed evidence</strong> &nbsp; not confirmed</p>
+    <p><small>no affected component found. The score is a heuristic.</small></p>
+    
+    </section>
+    <section><h2>Scope and impact</h2><p>generic · no persistent anomaly, error log or failed run found</p>
+    <p>Observed downstream &nbsp; <strong>None observed</strong>
+    &nbsp; · &nbsp; Potential downstream &nbsp; <strong>None known</strong></p></section>
+    
+    
+    <section><h2>Evidence by claim</h2><ol><li>alert received: duration_s alert on loyalty_transform <a href="#L0001">L0001</a></li></ol><details><summary>Chronological timeline</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:40:00Z&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;component&quot;: &quot;loyalty_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0001&quot;
+  }
+]</pre></details></section>
+    <section><h2>Evidence records</h2><details id="L0001"><summary>L0001 · alerts · loyalty_transform · 2026-11-11T06:40:00Z</summary>
+                <pre>{
+  &quot;name&quot;: &quot;duration_s_alert&quot;,
+  &quot;summary&quot;: &quot;duration_s alert on loyalty_transform&quot;
+}</pre><small>SHA-256 66f3ddcf9797a3180794c5916352e219b9d5d69858df24aca79fe13d07e8250f</small></details></section>
+    <section><h2>Human review</h2><p>Approve the diagnosis, reject it or request more evidence outside this report. No change has been applied.</p>
+    <details><summary>Advisory information · NOT APPLIED</summary><pre>{
+  &quot;status&quot;: &quot;NOT APPLIED&quot;,
+  &quot;proposed_change&quot;: &quot;No change proposed; keep monitoring.&quot;,
+  &quot;files_or_config&quot;: [],
+  &quot;risk&quot;: &quot;A real problem with no recorded symptom would be missed.&quot;,
+  &quot;impact&quot;: &quot;none&quot;,
+  &quot;validation_plan&quot;: &quot;Check that the signal returns to baseline.&quot;,
+  &quot;rollback&quot;: &quot;nothing to roll back&quot;
+}</pre></details>
+    <details><summary>Run settings, usage and full trace</summary><pre>{
+  &quot;models&quot;: [],
+  &quot;tokens&quot;: {
+    &quot;input&quot;: 0,
+    &quot;output&quot;: 0
+  },
+  &quot;tool_calls&quot;: 7,
+  &quot;wall_clock_s&quot;: 0.019,
+  &quot;model_calls&quot;: 0,
+  &quot;mode&quot;: &quot;deterministic&quot;,
+  &quot;token_accounting&quot;: &quot;no_provider_meter&quot;
+}</pre><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0001&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0002&quot;,
+      &quot;L0003&quot;,
+      &quot;L0004&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0005&quot;,
+      &quot;L0006&quot;,
+      &quot;L0007&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0008&quot;,
+      &quot;L0009&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;,
+      &quot;L0013&quot;,
+      &quot;L0014&quot;,
+      &quot;L0015&quot;,
+      &quot;L0016&quot;,
+      &quot;L0017&quot;,
+      &quot;L0018&quot;,
+      &quot;L0019&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0020&quot;,
+      &quot;L0021&quot;,
+      &quot;L0022&quot;,
+      &quot;L0023&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;git&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0024&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;config&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0025&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;action&quot;: &quot;group_alerts&quot;,
+    &quot;groups&quot;: [
+      [
+        &quot;L0001&quot;
+      ]
+    ],
+    &quot;selected&quot;: [
+      &quot;L0001&quot;
+    ]
+  }
+]</pre></details></section>
+    <footer><small>SignalTrace · Level 01</small><small>0 planner turns · 0 model calls · 7 evidence reads · 0.019 s</small></footer>
+    </main></body></html>

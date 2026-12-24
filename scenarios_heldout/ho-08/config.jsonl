@@ -1,0 +1,1 @@
+{"actor": "ops@example.com", "component": "geo_load", "key": "cost_center", "new": "b", "old": "a", "resource": "labels", "ts": "2026-11-11T04:00:00Z"}

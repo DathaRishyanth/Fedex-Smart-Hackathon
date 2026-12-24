@@ -1,0 +1,1 @@
+{"commit": "d4b12f6766", "component": "meter_load", "diff": "- km\n+ km*1000 AS distance_km", "message": "store distance_km in metres", "ts": "2026-11-11T03:00:00Z"}

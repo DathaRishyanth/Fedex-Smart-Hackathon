@@ -1,0 +1,1 @@
+{"actor": "dev@example.com", "component": "clicks_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}

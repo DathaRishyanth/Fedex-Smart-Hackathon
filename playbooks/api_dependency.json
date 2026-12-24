@@ -1,0 +1,26 @@
+{
+ "class": "api_dependency",
+ "title": "API failures, rate limits, dependency issues",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "429|rate ?limit|too many requests|502|504|upstream api|api (error|returned)|dependency",
+   "weight": 5
+  }
+ ],
+ "evidence_checklist": [
+  "logs",
+  "metrics",
+  "config",
+  "git"
+ ],
+ "typical_hypotheses": [
+  "A dependency is failing or a client now exceeds its limit"
+ ],
+ "remediation_template": {
+  "proposed_change": "Add backoff or reduce request rate; contact the dependency owner.",
+  "risk": "Slower throughput may miss SLAs.",
+  "validation_plan": "Replay traffic in staging below the limit.",
+  "rollback": "Restore previous client settings."
+ }
+}

@@ -1,0 +1,3 @@
+{"component": "fx_ingest", "criticality": "medium", "inputs": ["raw.fx_src"], "outputs": ["stg.fx"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "fx_transform", "criticality": "medium", "inputs": ["stg.fx"], "outputs": ["core.fx"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "fx_publish", "criticality": "high", "inputs": ["core.fx"], "outputs": ["mart.fx"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

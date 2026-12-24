@@ -1,0 +1,183 @@
+{
+ "incident_id": "INC-24193290",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "error_count alert on search_publish",
+ "is_real_incident": true,
+ "failure_domain": "infra_config",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "search_transform",
+ "downstream_impact": [
+  "search_publish"
+ ],
+ "observed_downstream_impact": [
+  "search_publish"
+ ],
+ "diagnosis_status": "possible_trigger",
+ "suspected_cause_component": "search_transform",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "config",
+   "component": "search_transform",
+   "ledger_id": "L0028"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "search_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "search_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "search_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "search_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "search_transform",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "search_transform",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "search_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "search_transform",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "search_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Possible trigger: config job_spec.memory 8Gi -> 1Gi on search_transform preceded and is linked to: anomalous error_count, error log, failed run, failed task on search_transform",
+  "causal_chain": [
+   {
+    "statement": "A config change preceded the first symptom on search_transform at 2026-11-11T04:00:00Z: job_spec.memory (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0028"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "search_transform first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include anomalous error_count, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream search_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "alert received: error_count alert on search_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Possible trigger: config job_spec.memory 8Gi -> 1Gi on search_transform preceded and is linked to: anomalous error_count, error log, failed run, failed task on search_transform",
+    "ledger_ids": [
+     "L0028",
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.6,
+  "confidence_basis": "precedes first symptom; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "error_count alert on search_publish",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0028"
+ ],
+ "missing_evidence": [
+  "direct mechanism linking the change to the failure; class and timing alone are not enough"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Restore job_spec.memory on search_transform through IaC.\nProposed change (not applied):\n- 1Gi\n+ 8Gi",
+  "files_or_config": [
+   "search_transform: job_spec.memory"
+  ],
+  "risk": "Drift if edited outside IaC.",
+  "impact": "search_transform and 1 downstream job(s): search_publish",
+  "validation_plan": "In staging, apply the proposal and re-run search_transform, then search_publish. Plan the IaC change and deploy to staging. Confirm the original symptom is gone.",
+  "rollback": "Set job_spec.memory back to 1Gi."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.023,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

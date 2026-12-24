@@ -1,0 +1,1 @@
+{"actor": "ops@example.com", "component": "stock_model", "key": "batch_rows", "new": "1000000", "old": "1000", "resource": "job_params", "ts": "2026-11-11T04:00:00Z"}

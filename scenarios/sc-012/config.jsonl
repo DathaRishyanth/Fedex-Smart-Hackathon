@@ -1,0 +1,2 @@
+{"actor": "dev@example.com", "component": "iot_ingest", "key": "owner", "new": "team-b", "old": "team-a", "resource": "labels", "ts": "2026-11-10T04:00:00Z"}
+{"actor": "dev@example.com", "component": "iot_ingest", "key": "SINK_URI", "new": "unset", "old": "set", "resource": "job_env", "ts": "2026-11-11T04:00:00Z"}

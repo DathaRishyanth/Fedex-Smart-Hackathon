@@ -1,0 +1,3 @@
+{"component": "fleet_ingest", "criticality": "medium", "inputs": ["raw.fleet_src"], "outputs": ["stg.fleet"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:00:00Z"}
+{"component": "fleet_transform", "criticality": "medium", "inputs": ["stg.fleet"], "outputs": ["core.fleet"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "fleet_publish", "criticality": "high", "inputs": ["core.fleet"], "outputs": ["mart.fleet"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

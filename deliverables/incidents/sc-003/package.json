@@ -1,0 +1,213 @@
+{
+ "incident_id": "INC-0c95c7ec",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "error_count alert on billing_publish",
+ "is_real_incident": true,
+ "failure_domain": "schema_contract",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "billing_ingest",
+ "downstream_impact": [
+  "billing_publish",
+  "billing_transform"
+ ],
+ "observed_downstream_impact": [
+  "billing_publish",
+  "billing_transform"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "billing_ingest",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "git",
+   "component": "billing_ingest",
+   "ledger_id": "L0028"
+  },
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "billing_ingest",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "billing_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "orchestrator",
+   "component": "billing_ingest",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "billing_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "billing_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "billing_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "billing_ingest",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "billing_ingest",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "billing_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "billing_transform",
+   "ledger_id": "L0026"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "billing_ingest",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "billing_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: commit 'rename column amount_minor to amount' on billing_ingest preceded and is linked to: anomalous error_count, error log, failed run, failed task on billing_ingest",
+  "causal_chain": [
+   {
+    "statement": "A git change preceded the first symptom on billing_ingest at 2026-11-11T04:00:00Z: rename column amount_minor to amount (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0028"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "billing_ingest first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include anomalous error_count, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0002",
+     "L0005",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream billing_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "downstream billing_transform showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0026"
+    ]
+   },
+   {
+    "statement": "alert received: error_count alert on billing_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: commit 'rename column amount_minor to amount' on billing_ingest preceded and is linked to: anomalous error_count, error log, failed run, failed task on billing_ingest",
+    "ledger_ids": [
+     "L0028",
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: amount, amount_minor, minor; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "error_count alert on billing_publish",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0005",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0026",
+  "L0028"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Revert commit acd14c7a6c on billing_ingest after review.\nProposed patch (not applied, check against the repository):\n+ amount_minor INT64\n- amount NUMERIC",
+  "files_or_config": [
+   "billing_ingest: commit acd14c7a6c"
+  ],
+  "risk": "Other consumers may depend on either version.",
+  "impact": "billing_ingest and 2 downstream job(s): billing_transform, billing_publish",
+  "validation_plan": "In staging, apply the proposal and re-run billing_ingest, then billing_transform, billing_publish. Validate the schema against every consumer in lineage. Confirm the original symptom is gone.",
+  "rollback": "Re-apply commit acd14c7a6c."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.024,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

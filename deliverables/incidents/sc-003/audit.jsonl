@@ -1,0 +1,9 @@
+{"t": 1798036048.534479, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.5356874, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.5375948, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.5385115, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.5431628, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.5472825, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.549169, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036048.5549724, "action": "query", "target": "logs {'component': 'billing_ingest', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798036048.557315, "action": "query", "target": "logs {'component': 'billing_ingest', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

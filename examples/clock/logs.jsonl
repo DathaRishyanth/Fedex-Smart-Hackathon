@@ -1,0 +1,3 @@
+{"component":"slot_assigner","ts":"2026-11-01T03:30:00Z","severity":"ERROR","message":"fold_marker absent for repeated wall time on preview batch"}
+{"component":"slot_assigner","ts":"2026-11-01T12:00:02Z","severity":"ERROR","message":"Two UTC instants map to 01:30 without fold_marker"}
+{"component":"departures","ts":"2026-11-01T12:05:02Z","severity":"ERROR","message":"Prior stage produced no buckets"}

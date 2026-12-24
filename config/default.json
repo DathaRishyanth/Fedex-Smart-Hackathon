@@ -1,0 +1,27 @@
+{
+  "anomaly_z": 4.0,
+  "anomaly_min_points": 2,
+  "change_lookback_hours": 24,
+  "max_steps": 40,
+  "max_seconds": 900,
+  "min_class_score": 3,
+  "models": {
+    "reader": "claude-haiku-5-5",
+    "reasoner": "claude-sonnet-5-6",
+    "provider": "anthropic",
+    "api_key_env": "ANTHROPIC_API_KEY"
+  },
+  "confirm_threshold": 0.6,
+  "lookback_expanded_hours": 72,
+  "max_rounds": 3,
+  "max_candidates": 8,
+  "max_model_calls": 14,
+  "llm": "none",
+  "incident_window_hours": 6,
+  "alert_group_minutes": 120,
+  "max_model_tokens": 90000,
+  "max_action_errors": 3,
+  "model_timeout_s": 60,
+  "max_state_bytes": 24576,
+  "max_output_tokens": 800
+}

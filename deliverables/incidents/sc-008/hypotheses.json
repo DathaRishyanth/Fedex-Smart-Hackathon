@@ -1,0 +1,40 @@
+[
+ {
+  "id": "H1",
+  "claim": "Likely trigger: config labels.owner team-a -> team-b on media_ingest preceded and is linked to: anomalous error_count, error log, failed run, failed task on media_ingest",
+  "supporting_ledger_ids": [
+   "L0028",
+   "L0024"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "media_ingest",
+     "until": "2026-11-10T04:00:00Z"
+    }
+   },
+   "expected_if_false": "errors on the component already existed before this change, or the change came after onset"
+  },
+  "status": "inconclusive",
+  "contradicting_ledger_ids": []
+ },
+ {
+  "id": "H2",
+  "claim": "Proximate cause only: media_ingest failed with: 503 service unavailable: backendError from storage region (the underlying trigger is not established)",
+  "supporting_ledger_ids": [
+   "L0024"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "media_ingest",
+     "until": "2026-11-11T06:05:00Z"
+    }
+   },
+   "expected_if_false": "a change with a direct link to this error exists"
+  },
+  "status": "supported"
+ }
+]

@@ -1,0 +1,119 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.289603+00:00",
+  "sha256": "4b9440710c808701b2e9d62a71e54bd84065cc437e06acecb04b81f8d144ed1f",
+  "content": "{\"component\": \"quote_serve\", \"data\": {\"name\": \"job_alert\", \"summary\": \"alert on quote_serve\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.290366+00:00",
+  "sha256": "6471443921bd16e56c3a0883685f63b0ac3227d0658e246239e845d517e36d8d",
+  "content": "{\"component\": \"quote_load\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"src.quote\"], \"outputs\": [\"tmp.quote\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.290664+00:00",
+  "sha256": "476576da737ab78a899992f70fd010115fbf67c6b516c7f2e6b1fdbcafd19ae3",
+  "content": "{\"component\": \"quote_model\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"tmp.quote\"], \"outputs\": [\"dw.quote\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.291203+00:00",
+  "sha256": "aedae90ba931421e41f5990299f2aa71a65ff717641c88f643e3d1511cc8c690",
+  "content": "{\"component\": \"quote_serve\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"dw.quote\"], \"outputs\": [\"rpt.quote\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.292766+00:00",
+  "sha256": "630601c623fdd607a473f679896512fb9e9ca1039fc5e2a33b83dfc017589064",
+  "content": "{\"component\": \"quote_load\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.293179+00:00",
+  "sha256": "5bbc814f13f0bef26f90c24aa39b9694572cb8fa580c8e3ca0b7307f60aee396",
+  "content": "{\"component\": \"quote_model\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.293537+00:00",
+  "sha256": "6e84d70dad9df6fc72b4d1f642dce53d443ad6e2e995fbc493ae15f0eadb32d6",
+  "content": "{\"component\": \"quote_serve\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.294684+00:00",
+  "sha256": "6706e8010dafe125b3cdaf6dfde1a11454c40a2c37ad7564d59dee6f357f8165",
+  "content": "{\"component\": \"quote_load\", \"data\": {\"message\": \"connection refused by source host\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.296271+00:00",
+  "sha256": "91572f99e1bfea12c25d006f908659396da0005e56ef58858f37e5e2f972e7f1",
+  "content": "{\"component\": \"quote_load\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"allow_list\", \"new\": \"b\", \"old\": \"a\", \"resource\": \"firewall_rule\"}, \"source\": \"config\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ }
+]

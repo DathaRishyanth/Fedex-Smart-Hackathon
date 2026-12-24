@@ -1,0 +1,40 @@
+[
+ {
+  "id": "H1",
+  "claim": "Likely trigger: config labels.owner team-a -> team-b on clicks_ingest preceded and is linked to: anomalous duration_s, error log, failed run, failed task on clicks_transform",
+  "supporting_ledger_ids": [
+   "L0027",
+   "L0024"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "clicks_transform",
+     "until": "2026-11-10T04:00:00Z"
+    }
+   },
+   "expected_if_false": "errors on the component already existed before this change, or the change came after onset"
+  },
+  "status": "inconclusive",
+  "contradicting_ledger_ids": []
+ },
+ {
+  "id": "H2",
+  "claim": "Proximate cause only: clicks_transform failed with: Task timed out after 3600s with no heartbeat (the underlying trigger is not established)",
+  "supporting_ledger_ids": [
+   "L0024"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "params": {
+     "component": "clicks_transform",
+     "until": "2026-11-11T06:05:00Z"
+    }
+   },
+   "expected_if_false": "a change with a direct link to this error exists"
+  },
+  "status": "supported"
+ }
+]

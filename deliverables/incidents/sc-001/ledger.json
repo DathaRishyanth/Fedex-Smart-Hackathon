@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.457230+00:00",
+  "sha256": "f40326311b83fc40a324cb5a1ffd8b1ba3ca184bfe5ee35fe35576f5c18ad2d5",
+  "content": "{\"component\": \"orders_publish\", \"data\": {\"name\": \"duration_s_alert\", \"summary\": \"duration_s alert on orders_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.459524+00:00",
+  "sha256": "d9e557e96f5bf8e2b3792ff9c6f8041115c91c118a4f5fcf6779037941fce6ff",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.orders_src\"], \"outputs\": [\"stg.orders\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.459694+00:00",
+  "sha256": "f325fdbad51324e18846e45bfbd6c97803923dda6c21ac8637c43429abfede55",
+  "content": "{\"component\": \"orders_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.orders\"], \"outputs\": [\"core.orders\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.459923+00:00",
+  "sha256": "75fe3bcb2e8d6e136ae278532d0c04dd1b7a4fae337568cc7d7fcea82e67497b",
+  "content": "{\"component\": \"orders_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.orders\"], \"outputs\": [\"mart.orders\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.461161+00:00",
+  "sha256": "ed22dfbd2c4c08ece2e3f75f418c9c73c7700ca25c884d20468934fba00f0b5f",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.461620+00:00",
+  "sha256": "c1560390574f7e797a1186fc00750dbdf922011f7bb58f589e97739cee878151",
+  "content": "{\"component\": \"orders_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.461895+00:00",
+  "sha256": "eb815a11f2e53c2932eeec1c9f2904b623336e370f3b0d617011075e8b40ff86",
+  "content": "{\"component\": \"orders_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.462598+00:00",
+  "sha256": "b84316f335ff77be10aa5b44078c2c57007ce8ed6df62fd656153951577b1e75",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.462792+00:00",
+  "sha256": "d21586cef808c7ce1273b4ad72268963ec02690153b3a5f2b86b2f0c4b063915",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.462931+00:00",
+  "sha256": "ae2a9a4264ed6d2bc6cfc0922a34543d6f3d04ddea4859711c68bb2d16079c61",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.463024+00:00",
+  "sha256": "26f0561004076d51d6c1ac8e5d861b996e45041e8bc67c1ef36042fbbfbacc7e",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.463147+00:00",
+  "sha256": "ea8ed63dcecc1764c5e779ef4d7e23ff7da106488a1a457fc63bfea71325d7c2",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.463237+00:00",
+  "sha256": "d29e200c1f7e1dfbc61153650af1dfef0e68d2729345f6ef4a3ce56ff68ec2d1",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.463326+00:00",
+  "sha256": "99e3a6217a0c20609ea8dc1065af64f9b7f4965dc4494f717a4e937945e9059b",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.463437+00:00",
+  "sha256": "08de1c6374e4ec086c970a0411c16714218579b4a5d68eca008a40bfd79449d9",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.463670+00:00",
+  "sha256": "5f20135dc54150d30fb74f35cd6c007dbd1a6a055722c482054c060e107b14a6",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.463922+00:00",
+  "sha256": "d00d4579c9599c5eb5d0192f2717d6a91f290c2b474f14c83cb3e924d778c078",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 120}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.464029+00:00",
+  "sha256": "c2e497f9c3316eeb0acc79349c8360ad5e08cfc4adcb1f5844f57a6087202239",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.464223+00:00",
+  "sha256": "d63d497071a09ac3b2921398d7027d89dc80d16f56cab09fa55ff5ca08e4d4e3",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"name\": \"duration_s\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.465982+00:00",
+  "sha256": "e926e9fd6cad59865cd699943751e0f8e204c833d6a37798b3e44d6c9720deab",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.466115+00:00",
+  "sha256": "dfe23b73f38a99db73957e9046001fd9befeaa58a427061fb27ec72aed8921a3",
+  "content": "{\"component\": \"orders_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.466618+00:00",
+  "sha256": "3747f048a56602be78e45972e056b34cfd2e374017269344892fe6230aff9114",
+  "content": "{\"component\": \"orders_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.466852+00:00",
+  "sha256": "71360b2ff2ece2e9583c325fa042263ebd1792621d45b3752653339c240066ef",
+  "content": "{\"component\": \"orders_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.466986+00:00",
+  "sha256": "dadef10ab4f38c32b36558dc2ae6f57a6460c6f8ba1332c53d939843d3653ff2",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"message\": \"Task failed: worker killed after out of memory\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.467092+00:00",
+  "sha256": "3defedaba1d21bcf1a770f6fa7a199b00a3148a077090520f5f91810652929b1",
+  "content": "{\"component\": \"orders_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.467193+00:00",
+  "sha256": "90cd784f73179c270274bd6e81e628b6e2c7e6fe331804c5e28a4691fe9aa2a3",
+  "content": "{\"component\": \"orders_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.468050+00:00",
+  "sha256": "db595bf7650ac95240607e48604131ee183b16fc3a419db4f60394f7a91bbb5b",
+  "content": "{\"component\": \"orders_publish\", \"data\": {\"commit\": \"5c73a2f2cd\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.468392+00:00",
+  "sha256": "5925de40fc1fb371713c0b179e3114a5bd656ad03be7feb4a6a99f11125680a1",
+  "content": "{\"component\": \"orders_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

@@ -1,0 +1,164 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.430016+00:00",
+  "sha256": "a4f7b080e0495e45caa836e2af5cd86010e3af352a344f4f3a969005e063cfe6",
+  "content": "{\"component\": \"departures\", \"data\": {\"summary\": \"Departure totals stopped advancing\"}, \"source\": \"alerts\", \"ts\": \"2026-11-01T12:10:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.430359+00:00",
+  "sha256": "84622ce5c55e7547b7bf9644c3a783b6f99a2eecd208397f69b0abe9c8fcfb29",
+  "content": "{\"component\": \"clock_ingress\", \"data\": {\"inputs\": [\"raw.times\"], \"outputs\": [\"local.times\"], \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-10-31T23:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.430559+00:00",
+  "sha256": "9b86770afa2a8d60e86c496ed3fad7bba883134d12ac112c8b7f446d4679b0eb",
+  "content": "{\"component\": \"slot_assigner\", \"data\": {\"inputs\": [\"local.times\"], \"outputs\": [\"buckets\"], \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-10-31T23:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.430848+00:00",
+  "sha256": "c34ad7b881b39eb457745b03082ad4b2e5c69ded877fb5a4e9d9c89830def92f",
+  "content": "{\"component\": \"clock_ingress\", \"data\": {\"inputs\": [\"raw.times\"], \"outputs\": [\"local.times\"], \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-01T11:58:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.431382+00:00",
+  "sha256": "f459f5c9888ca7c7788be1f6b2424b14df5e4ce1c5238389d5856863a42fdc01",
+  "content": "{\"component\": \"slot_assigner\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"local.times\"], \"outputs\": [\"buckets\"], \"sla_deadline\": \"2026-11-01T12:04:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-01T12:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.431496+00:00",
+  "sha256": "dffc7a8bf88c0865f74d2610a538da35adfe9a599087c45e74fcac8cd5ffff33",
+  "content": "{\"component\": \"departures\", \"data\": {\"inputs\": [\"buckets\"], \"outputs\": [\"totals\"], \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-01T12:05:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.432900+00:00",
+  "sha256": "048d3252f29248c9629f2819c882518c18c61b32823e06446d3a966c0603f954",
+  "content": "{\"component\": \"slot_assigner\", \"data\": {\"message\": \"fold_marker absent for repeated wall time on preview batch\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-01T03:30:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.433041+00:00",
+  "sha256": "7cf583dbe2b9444ebb66e2caf69696e8ba8ef73e02e3f6b7bd27d917df387e8b",
+  "content": "{\"component\": \"slot_assigner\", \"data\": {\"message\": \"Two UTC instants map to 01:30 without fold_marker\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-01T12:00:02Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.433144+00:00",
+  "sha256": "6e5f28468db41f461ee85d5aae691ca6482a6918898db4ea6c32ed112ba2994c",
+  "content": "{\"component\": \"departures\", \"data\": {\"message\": \"Prior stage produced no buckets\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-01T12:05:02Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "component": "slot_assigner",
+    "since": "2026-10-31T12:00:00Z",
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.436680+00:00",
+  "sha256": "f51c6ee48027a25d9759af7f451d2b76674aa19cba7dd80a3830e14ad9f53413",
+  "content": "{\"component\": \"slot_assigner\", \"data\": {\"diff\": \"- debug(fold_marker)\\n+ debug(slot_id)\", \"message\": \"Reduce diagnostic verbosity\"}, \"source\": \"git\", \"ts\": \"2026-11-01T10:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "component": "clock_ingress",
+    "since": "2026-10-29T12:00:00Z",
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.444478+00:00",
+  "sha256": "b8ef099c3a0134abc9c05475867f9f56e6afe1fa64322ae68a3af197b64e0049",
+  "content": "{\"component\": \"clock_ingress\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"walltime_mode\", \"new\": \"compact_local\", \"old\": \"offset_aware\", \"resource\": \"encoder\"}, \"source\": \"config\", \"ts\": \"2026-11-01T01:15:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "source_data",
+  "query": {
+   "source": "source_data",
+   "params": {
+    "component": "clock_ingress",
+    "since": "2026-10-31T12:00:00Z",
+    "until": "2026-11-01T12:10:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.446789+00:00",
+  "sha256": "75c33c93e2bd3894cc54660fff3972985994be4e778e0533772c7e8dafd00205",
+  "content": "{\"component\": \"clock_ingress\", \"data\": {\"distinct_instants\": 2, \"distinct_local_times\": 1, \"observation\": \"compact_local emits repeated local times with no fold_marker\"}, \"source\": \"source_data\", \"ts\": \"2026-11-01T02:10:00Z\"}"
+ }
+]

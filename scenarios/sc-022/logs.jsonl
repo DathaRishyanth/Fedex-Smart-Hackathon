@@ -1,0 +1,4 @@
+{"component": "returns_ingest", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:00:00Z"}
+{"component": "returns_transform", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:01:00Z"}
+{"component": "returns_publish", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:02:00Z"}
+{"component": "returns_publish", "message": "deprecated flag in use", "severity": "WARNING", "ts": "2026-11-10T09:00:00Z"}

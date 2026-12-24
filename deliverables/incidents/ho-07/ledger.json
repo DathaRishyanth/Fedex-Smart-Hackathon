@@ -1,0 +1,262 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.385155+00:00",
+  "sha256": "492f860e3e8445789c1582321291be8634b81b9cdf3d815c743ebc2237644d35",
+  "content": "{\"component\": \"audit_serve\", \"data\": {\"name\": \"job_alert\", \"summary\": \"alert on audit_serve\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.385557+00:00",
+  "sha256": "f918ab66a4f713b04af80117d3bdeb7b2db832088f888fd9bb05b562d59f0f9e",
+  "content": "{\"component\": \"audit_load\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"src.audit\"], \"outputs\": [\"tmp.audit\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.385709+00:00",
+  "sha256": "634800958b259532327e4724ae56c4da60a19507ac104287f1f48a0423e2ddec",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"tmp.audit\"], \"outputs\": [\"dw.audit\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.385868+00:00",
+  "sha256": "9c38a48fdefcd7d265cf8854a54c2e27cd5d56265fd7448354bbc1553f823db8",
+  "content": "{\"component\": \"audit_serve\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"dw.audit\"], \"outputs\": [\"rpt.audit\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389007+00:00",
+  "sha256": "30854a09d5bed6fefb3d2aeaa13ed53e3b94c601f3b7decfd4f7ffd43b5b2d6f",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389162+00:00",
+  "sha256": "4d069a8a3044c9d68cab20ac91109dc171d04a90ab274a3d19fe9aa7307dd57e",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389269+00:00",
+  "sha256": "3079dc53e4176f06b24e297d3e581a4b276cc8ca022e99108f695a6567cd56a6",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389386+00:00",
+  "sha256": "c3a03be67270cd2d89ed1981b3799ebfe6a43652ae12b6581e4fcd5125b37d54",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389492+00:00",
+  "sha256": "8c6ef26decd86f0faadf8854f417f85223a38300f07979b8c3c6e14ee2e32fa8",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389583+00:00",
+  "sha256": "f06dd12affd059fe5f835fed0b2d23105d6908e66fa7ffd3b848b5f03192cee9",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389670+00:00",
+  "sha256": "8693a0d3bf718047790ab54b14f74da4579d8a740c2c2fb98a525dda8d1154c5",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389755+00:00",
+  "sha256": "21bdeddf61e95af9cd4703b4e84061a059d98045feefa581bab157b53656fde6",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.389992+00:00",
+  "sha256": "f06a707c9671dc3ce9e759c660207a8813be71b94b402cc1b2063918cc4cfc6e",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.390103+00:00",
+  "sha256": "393fdcb51cf29abb556e8c7543bf0eb9f8aa287a5664f8fac3b973f134eee916",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 900}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.390194+00:00",
+  "sha256": "a128b1e75babeaf396643be986630806fcc997157e7a99385b55de10c1174fcf",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.390279+00:00",
+  "sha256": "1379a1d8b39ec1ba7e964f3799447e39732a29a41f6638585dc4aefd5d4b11b5",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"name\": \"row_count\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.391014+00:00",
+  "sha256": "0ec7076340a2ed76dbf1c5d3f61251d37bc114abfe0ac0d7fe261074c67ca842",
+  "content": "{\"component\": \"audit_load\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.391669+00:00",
+  "sha256": "e20ddd07f33de80da4309dadfb3684530b4d7ae1b287f490b58419cd120fe1f5",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.392586+00:00",
+  "sha256": "8479b2c2faec658acc38eee43fa98f6b8836f2e5720ee54448b4093bc2d985c1",
+  "content": "{\"component\": \"audit_serve\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.392708+00:00",
+  "sha256": "f373cd1077611562b93a6608c82b40d7c4086febc62cbadee2d3188c317d7925",
+  "content": "{\"component\": \"audit_model\", \"data\": {\"message\": \"step ended abnormally\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ }
+]

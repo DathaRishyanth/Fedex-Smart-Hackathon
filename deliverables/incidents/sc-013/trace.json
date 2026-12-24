@@ -1,0 +1,206 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "orchestrator",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0005",
+   "L0006",
+   "L0007"
+  ]
+ },
+ {
+  "step": 4,
+  "action": "query",
+  "source": "metrics",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0008",
+   "L0009",
+   "L0010",
+   "L0011",
+   "L0012",
+   "L0013",
+   "L0014",
+   "L0015",
+   "L0016",
+   "L0017",
+   "L0018",
+   "L0019"
+  ]
+ },
+ {
+  "step": 5,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0020",
+   "L0021",
+   "L0022",
+   "L0023",
+   "L0024",
+   "L0025",
+   "L0026"
+  ]
+ },
+ {
+  "step": 6,
+  "action": "query",
+  "source": "git",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0027"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "query",
+  "source": "config",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0028",
+   "L0029"
+  ]
+ },
+ {
+  "step": 8,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 9,
+  "action": "classify",
+  "component": "weather_ingest",
+  "scores": {
+   "api_dependency": 5,
+   "app_code": 0,
+   "auth_connectivity": 2,
+   "data_quality": 0,
+   "gcp_service": 0,
+   "generic": 0,
+   "infra_config": 0,
+   "pipeline_failure": 1,
+   "schema_contract": 0,
+   "sql_transform": 0
+  },
+  "chosen": "api_dependency"
+ },
+ {
+  "step": 10,
+  "action": "playbook_context",
+  "domain": "api_dependency",
+  "ledger_ids": [
+   "L0008",
+   "L0009",
+   "L0010",
+   "L0011",
+   "L0012",
+   "L0013",
+   "L0014",
+   "L0015",
+   "L0016",
+   "L0017",
+   "L0018",
+   "L0019",
+   "L0020",
+   "L0024",
+   "L0028",
+   "L0029"
+  ],
+  "expected_sources": [
+   "logs",
+   "metrics",
+   "config",
+   "git"
+  ]
+ },
+ {
+  "step": 11,
+  "action": "round",
+  "number": 1,
+  "window_hours": 24,
+  "candidates": [
+   "L0029"
+  ]
+ },
+ {
+  "step": 12,
+  "action": "hypothesis",
+  "id": "H1",
+  "status": "supported",
+  "confidence": 0.75,
+  "reasons": [
+   "precedes first symptom",
+   "error text shares terms with the change: requests",
+   "only change in scope"
+  ]
+ },
+ {
+  "step": 13,
+  "action": "loop",
+  "reason": "checking competing and older changes; widening to 72h"
+ },
+ {
+  "step": 14,
+  "action": "round",
+  "number": 2,
+  "window_hours": 72,
+  "candidates": [
+   "L0028"
+  ]
+ },
+ {
+  "step": 15,
+  "action": "hypothesis",
+  "id": "H2",
+  "status": "inconclusive",
+  "confidence": 0.1,
+  "reasons": [
+   "precedes first symptom",
+   "more than 24h old"
+  ]
+ }
+]

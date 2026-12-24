@@ -1,0 +1,74 @@
+{
+ "incident_id": "INC-e931aac0",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "duration_s alert on loyalty_transform",
+ "is_real_incident": false,
+ "failure_domain": "generic",
+ "severity": {
+  "level": "NONE",
+  "justification": "no persistent anomaly, error log or failed run found"
+ },
+ "first_affected_component": null,
+ "downstream_impact": [],
+ "observed_downstream_impact": [],
+ "diagnosis_status": "no_incident_detected",
+ "suspected_cause_component": null,
+ "timeline": [
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "loyalty_transform",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "not confirmed",
+  "causal_chain": [
+   {
+    "statement": "alert received: duration_s alert on loyalty_transform",
+    "ledger_ids": [
+     "L0001"
+    ]
+   }
+  ],
+  "confidence": 0.0,
+  "confidence_basis": "no affected component found"
+ },
+ "symptom": "duration_s alert on loyalty_transform",
+ "evidence": [
+  "L0001"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "No change proposed; keep monitoring.",
+  "files_or_config": [],
+  "risk": "A real problem with no recorded symptom would be missed.",
+  "impact": "none",
+  "validation_plan": "Check that the signal returns to baseline.",
+  "rollback": "nothing to roll back"
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 7,
+  "wall_clock_s": 0.019,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

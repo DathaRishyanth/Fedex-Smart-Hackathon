@@ -1,0 +1,143 @@
+{
+ "incident_id": "INC-6327245c",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on quote_serve",
+ "is_real_incident": true,
+ "failure_domain": "auth_connectivity",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "quote_load",
+ "downstream_impact": [
+  "quote_model",
+  "quote_serve"
+ ],
+ "observed_downstream_impact": [
+  "quote_model",
+  "quote_serve"
+ ],
+ "diagnosis_status": "proximate_only",
+ "suspected_cause_component": "quote_load",
+ "timeline": [
+  {
+   "ts": "2026-11-11T05:00:00Z",
+   "source": "logs",
+   "component": "quote_load",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "quote_load",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "quote_model",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "quote_serve",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "quote_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Proximate cause only: quote_load failed with: connection refused by source host (the underlying trigger is not established)",
+  "causal_chain": [
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "quote_load first showed error log at 2026-11-11T05:00:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0008",
+     "L0002"
+    ]
+   },
+   {
+    "statement": "downstream quote_model showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003"
+    ]
+   },
+   {
+    "statement": "downstream quote_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004"
+    ]
+   },
+   {
+    "statement": "alert received: alert on quote_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Proximate cause only: quote_load failed with: connection refused by source host (the underlying trigger is not established)",
+    "ledger_ids": [
+     "L0008"
+    ]
+   }
+  ],
+  "confidence": 0.6,
+  "confidence_basis": "the error states a cause; no linked change found"
+ },
+ "symptom": "alert on quote_serve",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0008"
+ ],
+ "missing_evidence": [
+  "what triggered the error: no linked change was found"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "For the proximate cause only: Restore the least-privilege grant, credential or network rule.",
+  "files_or_config": [],
+  "risk": "Over-granting widens access.",
+  "impact": "quote_load and 2 downstream job(s): quote_model, quote_serve",
+  "validation_plan": "Test the call with the same identity in staging.",
+  "rollback": "Remove the added grant or rule."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.011,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

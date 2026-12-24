@@ -1,0 +1,8 @@
+{"$schema": "http://json-schema.org/draft-07/schema#", "title": "playbook", "type": "object", "additionalProperties": false,
+ "required": ["class", "title", "signals", "evidence_checklist", "typical_hypotheses", "remediation_template"],
+ "properties": {"class": {"type": "string"}, "title": {"type": "string"},
+  "signals": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source", "pattern", "weight"],
+    "properties": {"source": {"enum": ["logs", "metrics", "runs", "orchestrator", "git", "config"]}, "pattern": {"type": "string"}, "weight": {"type": "number"}}}},
+  "evidence_checklist": {"type": "array", "items": {"type": "string"}}, "typical_hypotheses": {"type": "array", "items": {"type": "string"}},
+  "remediation_template": {"type": "object", "additionalProperties": false, "required": ["proposed_change", "risk", "validation_plan", "rollback"],
+    "properties": {"proposed_change": {"type": "string"}, "risk": {"type": "string"}, "validation_plan": {"type": "string"}, "rollback": {"type": "string"}}}}}

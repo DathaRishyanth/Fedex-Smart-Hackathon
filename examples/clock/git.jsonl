@@ -1,0 +1,1 @@
+{"component":"slot_assigner","ts":"2026-11-01T10:00:00Z","message":"Reduce diagnostic verbosity","diff":"- debug(fold_marker)\n+ debug(slot_id)"}

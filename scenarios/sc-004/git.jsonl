@@ -1,0 +1,2 @@
+{"commit": "65ae3254c6", "component": "rides_publish", "diff": "+ notes", "message": "update README", "ts": "2026-11-10T05:00:00Z"}
+{"commit": "ffc652ccfb", "component": "rides_ingest", "diff": "- driver_ref STRING", "message": "drop column driver_ref", "ts": "2026-11-11T04:00:00Z"}

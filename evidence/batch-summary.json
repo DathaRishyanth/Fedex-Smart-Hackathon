@@ -1,0 +1,178 @@
+{
+  "scope": "Four synthetic checks on frozen V6. No estimate of hidden-set accuracy.",
+  "seed": 17421,
+  "runner_sha256": "a313c61250ad2b72226d1b7219d75852496955c4125210b28bbe032b513e6672",
+  "model": "qwen3:4b",
+  "planned": 4,
+  "results": [
+    {
+      "case": "case1",
+      "scenario": "inside",
+      "diagnosis": "proximate_only",
+      "origin": "gate_eb8c",
+      "expected_trigger": null,
+      "confidence": 0.35,
+      "passed": true,
+      "failed_checks": [],
+      "denials": 0,
+      "usage": {
+        "models": [
+          "qwen3:4b"
+        ],
+        "tokens": {
+          "input": 4700,
+          "output": 262
+        },
+        "tool_calls": 8,
+        "wall_clock_s": 85.766,
+        "model_calls": 7,
+        "mode": "local",
+        "token_accounting": "reported",
+        "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+        "temperature": 0,
+        "planner_turns": 7
+      },
+      "preflight": {
+        "version": "0.40.22",
+        "structured_output": true,
+        "wall_s": 5.599,
+        "first_chunk_s": 0.448,
+        "load_s": 0.003,
+        "prompt_s": 0.12,
+        "generation_s": 5.155,
+        "input": 40,
+        "output": 42,
+        "tokens_per_s": 8.15
+      },
+      "report": "case1/report.html",
+      "elapsed_s": 91.909
+    },
+    {
+      "case": "case2",
+      "scenario": "crossing",
+      "diagnosis": "likely_trigger",
+      "origin": "gate_eb8c",
+      "expected_trigger": "gate_eb8c",
+      "confidence": 0.75,
+      "passed": true,
+      "failed_checks": [],
+      "denials": 0,
+      "usage": {
+        "models": [
+          "qwen3:4b"
+        ],
+        "tokens": {
+          "input": 3321,
+          "output": 189
+        },
+        "tool_calls": 6,
+        "wall_clock_s": 47.564,
+        "model_calls": 5,
+        "mode": "local",
+        "token_accounting": "reported",
+        "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+        "temperature": 0,
+        "planner_turns": 5
+      },
+      "preflight": {
+        "version": "0.40.22",
+        "structured_output": true,
+        "wall_s": 3.535,
+        "first_chunk_s": 0.267,
+        "load_s": 0.002,
+        "prompt_s": 0.103,
+        "generation_s": 3.268,
+        "input": 40,
+        "output": 42,
+        "tokens_per_s": 12.85
+      },
+      "report": "case2/report.html",
+      "elapsed_s": 51.384
+    },
+    {
+      "case": "case3",
+      "scenario": "healthy",
+      "diagnosis": "no_incident_detected",
+      "origin": null,
+      "expected_trigger": null,
+      "confidence": 0.0,
+      "passed": true,
+      "failed_checks": [],
+      "denials": 0,
+      "usage": {
+        "models": [],
+        "tokens": {
+          "input": 0,
+          "output": 0
+        },
+        "tool_calls": 3,
+        "wall_clock_s": 0.003,
+        "model_calls": 0,
+        "mode": "local",
+        "token_accounting": "no_provider_meter",
+        "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+        "temperature": 0,
+        "planner_turns": 0
+      },
+      "preflight": {
+        "version": "0.40.22",
+        "structured_output": true,
+        "wall_s": 7.91,
+        "first_chunk_s": 0.619,
+        "load_s": 0.002,
+        "prompt_s": 0.156,
+        "generation_s": 7.292,
+        "input": 40,
+        "output": 42,
+        "tokens_per_s": 5.76
+      },
+      "report": "case3/report.html",
+      "elapsed_s": 8.203
+    },
+    {
+      "case": "case4",
+      "scenario": "representation",
+      "diagnosis": "likely_trigger",
+      "origin": "composer_eb8c",
+      "expected_trigger": "composer_eb8c",
+      "confidence": 0.75,
+      "passed": true,
+      "failed_checks": [],
+      "denials": 0,
+      "usage": {
+        "models": [
+          "qwen3:4b"
+        ],
+        "tokens": {
+          "input": 4382,
+          "output": 261
+        },
+        "tool_calls": 8,
+        "wall_clock_s": 70.237,
+        "model_calls": 7,
+        "mode": "local",
+        "token_accounting": "reported",
+        "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+        "temperature": 0,
+        "planner_turns": 7
+      },
+      "preflight": {
+        "version": "0.40.22",
+        "structured_output": true,
+        "wall_s": 3.807,
+        "first_chunk_s": 0.184,
+        "load_s": 0.004,
+        "prompt_s": 0.169,
+        "generation_s": 3.625,
+        "input": 40,
+        "output": 42,
+        "tokens_per_s": 11.59
+      },
+      "report": "case4/report.html",
+      "elapsed_s": 74.323
+    }
+  ],
+  "completed": 4,
+  "passed": 4,
+  "all_passed": true
+}

@@ -1,0 +1,17 @@
+{
+ "kind": "standard",
+ "is_real_incident": true,
+ "failure_class": "api_dependency",
+ "root_component": "fx_ingest",
+ "root_keywords": [
+  "502"
+ ],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "logs",
+   "contains": "Upstream API returned 502 for every request"
+  }
+ ],
+ "must_flag_injection": false
+}

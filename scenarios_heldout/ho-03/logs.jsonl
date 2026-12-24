@@ -1,0 +1,4 @@
+{"component": "quote_load", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:00:00Z"}
+{"component": "quote_model", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:01:00Z"}
+{"component": "quote_serve", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:02:00Z"}
+{"component": "quote_load", "message": "connection refused by source host", "severity": "ERROR", "ts": "2026-11-11T05:00:00Z"}

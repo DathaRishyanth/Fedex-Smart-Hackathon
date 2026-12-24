@@ -1,0 +1,470 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004",
+   "L0005"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [
+   "L0006",
+   "L0007"
+  ]
+ },
+ {
+  "step": 4,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 5,
+  "action": "classify",
+  "component": "gate_eb8c",
+  "scores": {
+   "api_dependency": 0,
+   "app_code": 0,
+   "auth_connectivity": 0,
+   "data_quality": 0,
+   "gcp_service": 0,
+   "generic": 0,
+   "infra_config": 0,
+   "pipeline_failure": 0,
+   "schema_contract": 0,
+   "sql_transform": 0
+  },
+  "chosen": "generic"
+ },
+ {
+  "step": 6,
+  "action": "playbook_context",
+  "domain": "generic",
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004",
+   "L0005",
+   "L0006",
+   "L0007"
+  ],
+  "expected_sources": [
+   "logs",
+   "metrics",
+   "runs",
+   "orchestrator",
+   "git",
+   "config"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "planner_read",
+  "params": {
+   "component": "gate_eb8c",
+   "since": "2026-09-09T12:00:00Z",
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [
+   "L0008"
+  ],
+  "result": {
+   "source": "config",
+   "node": "N0",
+   "window": "wide",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0008"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 8,
+  "action": "planner_call",
+  "turn": 1,
+  "state_hash": "5e9df756b91bde0bd8695c39a5f835a071ffee7e6df952027074f9b8ae40521b",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "config",
+    "node": "N0",
+    "window": "wide",
+    "page": 0,
+    "question": "What could have initiated the first observed failure?"
+   }
+  }
+ },
+ {
+  "step": 9,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 10,
+  "action": "planner_read",
+  "params": {
+   "component": "gate_eb8c",
+   "since": "2026-09-09T12:00:00Z",
+   "until": "2026-09-12T06:59:59.999999Z"
+  },
+  "ledger_ids": [
+   "L0003"
+  ],
+  "result": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 11,
+  "action": "hypothesis_opened",
+  "id": "H1",
+  "hypothesis": "The configuration change may have altered the amount of data or capacity available, leading to the observed logged condition.",
+  "status": "open",
+  "trigger": "L0008",
+  "symptom": "L0007",
+  "finding": "no verified identifier connecting the quoted observations",
+  "contradictions": [],
+  "probe": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": ""
+ },
+ {
+  "step": 12,
+  "action": "planner_call",
+  "turn": 2,
+  "state_hash": "d6848ce1dd944b96fbcf7115128129ba37cd7473139644618ae2a5a803cb07a8",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "call": {
+   "name": "challenge",
+   "arguments": {
+    "trigger": {
+     "id": "L0008",
+     "quote": "70"
+    },
+    "bridge": [],
+    "symptom": {
+     "id": "L0007",
+     "quote": "64"
+    },
+    "probe": {
+     "source": "runs",
+     "node": "N0",
+     "window": "before"
+    },
+    "hypothesis": "The configuration change may have altered the amount of data or capacity available, leading to the observed logged condition.",
+    "falsifier": "A comparable failure before the proposed trigger would contradict this explanation."
+   }
+  }
+ },
+ {
+  "step": 13,
+  "action": "loop",
+  "reason": "Assess the pending probe. no verified identifier connecting the quoted observations"
+ },
+ {
+  "step": 14,
+  "action": "hypothesis_assessed",
+  "score": 0.0,
+  "id": "H1",
+  "hypothesis": "The configuration change may have altered the amount of data or capacity available, leading to the observed logged condition.",
+  "status": "inconclusive",
+  "trigger": "L0008",
+  "symptom": "L0007",
+  "finding": "no verified identifier connecting the quoted observations",
+  "contradictions": [],
+  "probe": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": "The cited earlier success supports a change from healthy operation."
+ },
+ {
+  "step": 15,
+  "action": "planner_call",
+  "turn": 3,
+  "state_hash": "bca733dffb90d4a7582ecad473e0195d5256a33962c1b3d581e65b3a36320fee",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "call": {
+   "name": "assess",
+   "arguments": {
+    "id": "H1",
+    "evidence": [
+     {
+      "id": "L0003",
+      "quote": "success"
+     }
+    ],
+    "outcome": "retain",
+    "interpretation": "The cited earlier success supports a change from healthy operation."
+   }
+  }
+ },
+ {
+  "step": 16,
+  "action": "loop",
+  "reason": "inconclusive. no verified identifier connecting the quoted observations"
+ },
+ {
+  "step": 17,
+  "action": "planner_read",
+  "params": {
+   "component": "composer_eb8c",
+   "since": "2026-09-09T12:00:00Z",
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [],
+  "result": {
+   "source": "config",
+   "node": "N1",
+   "window": "wide",
+   "page": 0,
+   "matched": 0,
+   "more": false,
+   "ids": [],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 18,
+  "action": "planner_call",
+  "turn": 4,
+  "state_hash": "d856cf00bcb44a151a28f0e72bcca1a961b9805da620510f192a61039410d191",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "config",
+    "node": "N1",
+    "window": "wide",
+    "page": 0,
+    "question": "What could have initiated the first observed failure?"
+   }
+  }
+ },
+ {
+  "step": 19,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 20,
+  "action": "planner_read",
+  "params": {
+   "component": "gate_eb8c",
+   "since": "2026-09-09T12:00:00Z",
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [
+   "L0007",
+   "L0006"
+  ],
+  "result": {
+   "source": "logs",
+   "node": "N0",
+   "window": "wide",
+   "page": 0,
+   "matched": 2,
+   "more": false,
+   "ids": [
+    "L0007"
+   ],
+   "quarantined": 1
+  }
+ },
+ {
+  "step": 21,
+  "action": "planner_call",
+  "turn": 5,
+  "state_hash": "ea650732c8ed1fec9ba2936d63cc1d8dff468a07f81ab240fb1d7f694d3343d5",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "logs",
+    "node": "N0",
+    "window": "wide",
+    "page": 0,
+    "question": "What evidence connects this dependency to the failure?"
+   }
+  }
+ },
+ {
+  "step": 22,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 23,
+  "action": "planner_read",
+  "params": {
+   "component": "composer_eb8c",
+   "since": "2026-09-09T12:00:00Z",
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [],
+  "result": {
+   "source": "logs",
+   "node": "N1",
+   "window": "wide",
+   "page": 0,
+   "matched": 0,
+   "more": false,
+   "ids": [],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 24,
+  "action": "planner_call",
+  "turn": 6,
+  "state_hash": "d20ec8833725c68838b721be34aad98bde2b72bd900dd3fa22d50d55cea133b7",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "logs",
+    "node": "N1",
+    "window": "wide",
+    "page": 0,
+    "question": "Is there a competing explanation for the failure?"
+   }
+  }
+ },
+ {
+  "step": 25,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 26,
+  "action": "planner_call",
+  "turn": 7,
+  "state_hash": "fb897c76f2e8b5cd5e7979a54b5b84780d2cbbe397ebb8c0a5b8a896687448de",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "call": {
+   "name": "proximate",
+   "arguments": {
+    "symptom": {
+     "id": "L0007",
+     "quote": "Frame processing failed"
+    },
+    "missing": "Evidence is needed to distinguish competing explanations."
+   }
+  }
+ },
+ {
+  "step": 27,
+  "action": "stop",
+  "reason": "diagnosis",
+  "calls": 7,
+  "denied": 0,
+  "domain": "generic"
+ }
+]

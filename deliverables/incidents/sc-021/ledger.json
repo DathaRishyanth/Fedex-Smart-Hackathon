@@ -1,0 +1,327 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.181246+00:00",
+  "sha256": "66f3ddcf9797a3180794c5916352e219b9d5d69858df24aca79fe13d07e8250f",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s_alert\", \"summary\": \"duration_s alert on loyalty_transform\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.182749+00:00",
+  "sha256": "890d95738c664a4f6c5af0922cf554d19ec17cebcbd02488a69a1fe4d620e5cc",
+  "content": "{\"component\": \"loyalty_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.loyalty_src\"], \"outputs\": [\"stg.loyalty\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.183232+00:00",
+  "sha256": "67fa3034f7d5c1afc05cc52b903dd31b6dc3c9570b26b30c543f7c1e8644f19f",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.loyalty\"], \"outputs\": [\"core.loyalty\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.184173+00:00",
+  "sha256": "06ed7f2e630be0dcc330d3257d0ab150afcc7deec08df49ed3d8d93bbf0b2a01",
+  "content": "{\"component\": \"loyalty_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.loyalty\"], \"outputs\": [\"mart.loyalty\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.186759+00:00",
+  "sha256": "4a42dec913e46057f0cc5ce32ec7e42d2ec1f91da2e83b7f3b4b6424c9ac7bed",
+  "content": "{\"component\": \"loyalty_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"success\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.187323+00:00",
+  "sha256": "0f9bfe220f555862b9e7e10a47d45d2529e6ee4361cd860e0253ff11609117fb",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"success\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.188033+00:00",
+  "sha256": "32234006bc1c22c38e6d1150c9a6b78a50dae7415a4923ae04c099c771ce7911",
+  "content": "{\"component\": \"loyalty_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"success\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.189271+00:00",
+  "sha256": "027e694a5c4ffaa52a4ae982ae560cbc2e7148a6b411fee150daf25b39debc65",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190075+00:00",
+  "sha256": "1f129d4fa18dc6519ad52d95f81951b50a0035fb63fbbcab47ac3c219cd94c2c",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190214+00:00",
+  "sha256": "c87c2c8279fa5324a4f493984abfa87399d083ca10f500555880dbde55f9a65b",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190329+00:00",
+  "sha256": "9f8c38b818c1cc459b37ecb999d5ba672cf91f514c88f45eebe0f44dd221cba0",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190428+00:00",
+  "sha256": "ff519bf4763046c0640ff471548ac330dd4074cbfe8621b5a038e98b4a6c96da",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190531+00:00",
+  "sha256": "dcfd5889efa6c14e2d4ac0a24ef63d55e662e51c36d6b2bdacda38b3b2911f86",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190624+00:00",
+  "sha256": "50c71355bb4a6246b820f9eade88d79152a8c64ec03f54810850c891523b71a5",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190758+00:00",
+  "sha256": "d111b1b0430b196174d22bfa3d1bbc5a687c2d1fadb3b8dba5b11bf0b68f1ce3",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190866+00:00",
+  "sha256": "9e41c938514002f0e9e3cdb2025f61d3d41a3f540678159ff4109ed9c8e3d04e",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.190958+00:00",
+  "sha256": "1f44f1efac0164aebcac29178219b63d60b0285c8760ecdf530d0e48ff3d21fb",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 100}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.191051+00:00",
+  "sha256": "5c3d482d84c5a23e9e83a3dc7e4fb44eed65c5d686ff22234d53fe27674ce60c",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 103}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.191140+00:00",
+  "sha256": "718a5b0771c364f59ba22712bae38d0fd99ecc8dff2cf46d1be2aeb012c152b7",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"name\": \"duration_s\", \"value\": 103}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.191736+00:00",
+  "sha256": "227ebe5963f68678811a2d8f120a1e48882ffa54cca1a45875b059bf964399ad",
+  "content": "{\"component\": \"loyalty_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.193859+00:00",
+  "sha256": "42da177ef83aaab5f062386d06ef819d1f5ae2924e4474592744d2233683e111",
+  "content": "{\"component\": \"loyalty_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.194008+00:00",
+  "sha256": "5ac243eb25665d94cc4c38bfddbbd31d1f6b90c9166cd09bbfbd06d33f4074a5",
+  "content": "{\"component\": \"loyalty_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.194118+00:00",
+  "sha256": "a5902cbfacdb387774c87e56e107bb2f52561d92d7939b657bcabafa2e10cef7",
+  "content": "{\"component\": \"loyalty_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.194554+00:00",
+  "sha256": "0a6a237a24377a4a5f34b83ed4b373515d40b7bc13c8a3ecc0474961a994e2d6",
+  "content": "{\"component\": \"loyalty_publish\", \"data\": {\"commit\": \"82a72c5d80\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.195998+00:00",
+  "sha256": "3fd6b2c389bb96c9f8e139335391b4e88eea65156a029c24cc9926f538307284",
+  "content": "{\"component\": \"loyalty_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

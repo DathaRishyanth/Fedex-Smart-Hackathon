@@ -1,0 +1,119 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.415546+00:00",
+  "sha256": "fb0f8275958268b5f82bc752cc921e93efff0d75d497e6f0beaa91b8d010ece9",
+  "content": "{\"component\": \"geo_serve\", \"data\": {\"name\": \"job_alert\", \"summary\": \"alert on geo_serve\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.416364+00:00",
+  "sha256": "bb675a29dc3cc779d206eaf6e3c1076f08134f0589aa33be1dd735950e701686",
+  "content": "{\"component\": \"geo_load\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"src.geo\"], \"outputs\": [\"tmp.geo\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.416630+00:00",
+  "sha256": "4e9e5d6481942047d5bd28d6fb961fe847c9e71c3416dfa77191bcbea9e65186",
+  "content": "{\"component\": \"geo_model\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"tmp.geo\"], \"outputs\": [\"dw.geo\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.416857+00:00",
+  "sha256": "3a67b2c032441833bbf1ac4e4e23eaf4976c834bdfc7c73bb2cb40d76a124995",
+  "content": "{\"component\": \"geo_serve\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"dw.geo\"], \"outputs\": [\"rpt.geo\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.418150+00:00",
+  "sha256": "1a0b989c591e77d175ab24420a19eff7b369d69541110e9c886b49cc274544b6",
+  "content": "{\"component\": \"geo_load\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.418333+00:00",
+  "sha256": "9e5b95dad7ff1a0144a06a8a9d30b31fae0b42822ae6f9327ae9247199306129",
+  "content": "{\"component\": \"geo_model\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.418606+00:00",
+  "sha256": "b50179ab6dc2eebef1a457719273f85f47187fd9f632f4f43b6aa26a1b84ccee",
+  "content": "{\"component\": \"geo_serve\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.419831+00:00",
+  "sha256": "15b21502d755ae4d78493489491b2e9c0a16f807346de6098e5af7263eafb1e0",
+  "content": "{\"component\": \"geo_load\", \"data\": {\"message\": \"429 Too Many Requests from geocoder\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.420391+00:00",
+  "sha256": "c3ea0e8bc1db3157314dc809ebdcad3135c9f0f3e41f1308fe39df60e8b633f9",
+  "content": "{\"component\": \"geo_load\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"cost_center\", \"new\": \"b\", \"old\": \"a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ }
+]

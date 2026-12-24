@@ -1,0 +1,9 @@
+{"t": 1798036049.1123195, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.1128767, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.1144226, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.1170745, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.1200554, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.1233678, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.1243918, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798036049.1303813, "action": "query", "target": "logs {'component': 'claims_ingest', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798036049.1327012, "action": "query", "target": "logs {'component': 'claims_ingest', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

@@ -1,0 +1,1 @@
+{"component":"clock_ingress","ts":"2026-11-01T02:10:00Z","observation":"compact_local emits repeated local times with no fold_marker","distinct_instants":2,"distinct_local_times":1}

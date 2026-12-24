@@ -1,0 +1,3 @@
+{"component": "meter_load", "criticality": "medium", "inputs": ["src.meter"], "outputs": ["tmp.meter"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:00:00Z"}
+{"component": "meter_model", "criticality": "medium", "inputs": ["tmp.meter"], "outputs": ["dw.meter"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "meter_serve", "criticality": "high", "inputs": ["dw.meter"], "outputs": ["rpt.meter"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

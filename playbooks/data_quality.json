@@ -1,0 +1,30 @@
+{
+ "class": "data_quality",
+ "title": "Data quality or unexpected source data",
+ "signals": [
+  {
+   "source": "logs",
+   "pattern": "null (rate|ratio)|unexpected (value|values|format)|out of range|malformed|freshness|zero rows|empty file|assertion failed",
+   "weight": 4
+  },
+  {
+   "source": "metrics",
+   "pattern": "null|row_count|reject|freshness",
+   "weight": 1
+  }
+ ],
+ "evidence_checklist": [
+  "metrics",
+  "logs",
+  "runs"
+ ],
+ "typical_hypotheses": [
+  "Source data changed in volume, format or values"
+ ],
+ "remediation_template": {
+  "proposed_change": "Quarantine bad input and add a validation check at ingestion.",
+  "risk": "Quarantining delays data.",
+  "validation_plan": "Run the check against past good and bad batches.",
+  "rollback": "Remove the check."
+ }
+}

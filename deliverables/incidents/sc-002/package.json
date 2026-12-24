@@ -1,0 +1,167 @@
+{
+ "incident_id": "INC-72b40fb1",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "duration_s alert on clicks_publish",
+ "is_real_incident": true,
+ "failure_domain": "pipeline_failure",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "clicks_transform",
+ "downstream_impact": [
+  "clicks_publish"
+ ],
+ "observed_downstream_impact": [
+  "clicks_publish"
+ ],
+ "diagnosis_status": "proximate_only",
+ "suspected_cause_component": "clicks_transform",
+ "timeline": [
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "clicks_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "clicks_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "clicks_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "clicks_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "clicks_transform",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "clicks_transform",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "clicks_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "clicks_transform",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "clicks_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Proximate cause only: clicks_transform failed with: Task timed out after 3600s with no heartbeat (the underlying trigger is not established)",
+  "causal_chain": [
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "clicks_transform first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include anomalous duration_s, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream clicks_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "alert received: duration_s alert on clicks_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Proximate cause only: clicks_transform failed with: Task timed out after 3600s with no heartbeat (the underlying trigger is not established)",
+    "ledger_ids": [
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.6,
+  "confidence_basis": "the error states a cause; no linked change found"
+ },
+ "symptom": "duration_s alert on clicks_publish",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025"
+ ],
+ "missing_evidence": [
+  "what triggered the error: no linked change was found"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "For the proximate cause only: Address the failing task's resource or time limit, then have a human re-run it.",
+  "files_or_config": [],
+  "risk": "A re-run may duplicate writes if the task is not idempotent.",
+  "impact": "clicks_transform and 1 downstream job(s): clicks_publish",
+  "validation_plan": "Run in staging and compare row counts.",
+  "rollback": "Restore the previous task settings."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.016,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

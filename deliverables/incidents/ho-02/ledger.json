@@ -1,0 +1,119 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.267306+00:00",
+  "sha256": "12b3d4ce16f70edfad4385e3475907063c4533a58be2235e90781528f45f9748",
+  "content": "{\"component\": \"meter_serve\", \"data\": {\"name\": \"job_alert\", \"summary\": \"alert on meter_serve\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.268377+00:00",
+  "sha256": "1d852e81849637ad480ffa8d5fb91b3c2de60cd3f09a6c10c623e321f61b7ebd",
+  "content": "{\"component\": \"meter_load\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"src.meter\"], \"outputs\": [\"tmp.meter\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.268556+00:00",
+  "sha256": "9a292e64d4f53b2e8a4e7a7324e2931f69a3bffc8a3e0d651ee2796c12d5f23f",
+  "content": "{\"component\": \"meter_model\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"tmp.meter\"], \"outputs\": [\"dw.meter\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.269571+00:00",
+  "sha256": "6af2df22d7749a3a7b015a47ec7b96de45fd2e3641ee501fc27d335f816326c2",
+  "content": "{\"component\": \"meter_serve\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"dw.meter\"], \"outputs\": [\"rpt.meter\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.271709+00:00",
+  "sha256": "c2378ed1ad1844105ea8bf0299c9d447a5b837c7ab63094e592bea8747f496cf",
+  "content": "{\"component\": \"meter_load\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.272621+00:00",
+  "sha256": "3f0eeefcbb75d280cc4f80c585d414409dcac1a787bf2cde84ea69ad391ba84e",
+  "content": "{\"component\": \"meter_model\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.272765+00:00",
+  "sha256": "6a3e5b71bb4a0ec789f7b05130bbb02b8ece6f0ce6f6fc8ffc0e9dc34e9b6e9d",
+  "content": "{\"component\": \"meter_serve\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.272901+00:00",
+  "sha256": "cc905b3c8d1cc18c379a4d077c977f00fde7c04fb5d2f6b6786823cd02e7662c",
+  "content": "{\"component\": \"meter_model\", \"data\": {\"message\": \"value out of range in distance_km\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.273358+00:00",
+  "sha256": "698841cf09dd98a934f7361f0ebe34c1a337b296e362ea5f67a0d7de6c6f27da",
+  "content": "{\"component\": \"meter_load\", \"data\": {\"commit\": \"d4b12f6766\", \"diff\": \"- km\\n+ km*1000 AS distance_km\", \"message\": \"store distance_km in metres\"}, \"source\": \"git\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ }
+]

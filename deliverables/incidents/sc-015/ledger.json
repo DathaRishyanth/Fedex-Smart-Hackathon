@@ -1,0 +1,366 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.943047+00:00",
+  "sha256": "4778d7d522d93f63268b9393c810bf2cb108819244d9c0695be5acf474e453bf",
+  "content": "{\"component\": \"survey_publish\", \"data\": {\"name\": \"null_ratio_alert\", \"summary\": \"null_ratio alert on survey_publish\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.943556+00:00",
+  "sha256": "65efe18f76fbbd89caf8d20fb1e633130097992c55b8ea8f5d35b162c72cf1a2",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"raw.survey_src\"], \"outputs\": [\"stg.survey\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.943713+00:00",
+  "sha256": "eb7f02e3bfc7cc484f021c91095aa308257e5d1b0d58fb84676654492e45a36b",
+  "content": "{\"component\": \"survey_transform\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"stg.survey\"], \"outputs\": [\"core.survey\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.945848+00:00",
+  "sha256": "5cd71e09fcccb1b3adb32bc849d5466b50c7535371138c9bfd9aef84be598a4e",
+  "content": "{\"component\": \"survey_publish\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"core.survey\"], \"outputs\": [\"mart.survey\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.947500+00:00",
+  "sha256": "466c08d6ec2346b76399fb44fd9b1c1e03420c9a565be25f0697a3c47c98040c",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.947674+00:00",
+  "sha256": "a9fe03e69b07d83b721b834cf0ac605c5e840cf3553b6966e10052fef9c14571",
+  "content": "{\"component\": \"survey_transform\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "orchestrator",
+  "query": {
+   "source": "orchestrator",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.947793+00:00",
+  "sha256": "0e2a311568192b914ab0fe4d657fa7c2aba28596d70b7c1feb2bf191bf92c971",
+  "content": "{\"component\": \"survey_publish\", \"data\": {\"detail\": \"run finished\", \"state\": \"failed\"}, \"source\": \"orchestrator\", \"ts\": \"2026-11-11T06:03:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.948735+00:00",
+  "sha256": "aeebc8f1e77d5a9fb6e89ae596003cd0f69893f5944155cb0eb9b8234a83911a",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-10T20:00:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.948986+00:00",
+  "sha256": "3e76185551d4b775a36f47c17a753a2d72fa57ed7073fdc3154749bb657d5d15",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-10T21:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.949090+00:00",
+  "sha256": "a711d544e1710fa8eddee216fb8c466c01e95ba7cb9f6065bbb999d2f892ccd9",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-10T22:00:00Z\"}"
+ },
+ {
+  "id": "L0011",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.949422+00:00",
+  "sha256": "0596be800067b67f8d348dc0d308ceed5e3d4c493f55b248e0f68628c05939c6",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-10T23:00:00Z\"}"
+ },
+ {
+  "id": "L0012",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.949524+00:00",
+  "sha256": "05240d834afd68d83175b9e8a24d72214d18065f5d9d2b50e22abe94cec18599",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-11T00:00:00Z\"}"
+ },
+ {
+  "id": "L0013",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.949616+00:00",
+  "sha256": "b2404f78f647f48294c75350adc5b5de0d942219b3c5ce062384f4e3138dd29b",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-11T01:00:00Z\"}"
+ },
+ {
+  "id": "L0014",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.950225+00:00",
+  "sha256": "8c5dc3f47eb72545272e3ef2265bf04bf600c90bf6f8cfd43fc3d7e75eb71b66",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-11T02:00:00Z\"}"
+ },
+ {
+  "id": "L0015",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.950672+00:00",
+  "sha256": "0acab904456e44a65258202d1bda54637629f86d955a14017f1084c10eb4f698",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0016",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.950871+00:00",
+  "sha256": "e336b9b9f8df5f0e1b5e86acbeadedadc575cb900e6463cddd32d3c08de1779d",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ },
+ {
+  "id": "L0017",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.951062+00:00",
+  "sha256": "6d8c055782f7fba987082b011a04cf99e890d5bd903b1f3eb4bbc6882699661b",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.01}, \"source\": \"metrics\", \"ts\": \"2026-11-11T05:00:00Z\"}"
+ },
+ {
+  "id": "L0018",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.951250+00:00",
+  "sha256": "ac9bfd668d1a590d9b24ebc63410aa173d72f93428bcb36ad1e7f80a806d44a9",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.62}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:10:00Z\"}"
+ },
+ {
+  "id": "L0019",
+  "source": "metrics",
+  "query": {
+   "source": "metrics",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.951352+00:00",
+  "sha256": "3eaadeb256a8d0a48257f8d24d07f2bda0049db2e270ece645e5d58d08c9f1e3",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"name\": \"null_ratio\", \"value\": 0.62}, \"source\": \"metrics\", \"ts\": \"2026-11-11T06:30:00Z\"}"
+ },
+ {
+  "id": "L0020",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.952517+00:00",
+  "sha256": "bbdef7a26831de8a93f1fde569489e324093780d49502c73891f12c183f1eb9c",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0021",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.952646+00:00",
+  "sha256": "3a6a428e2753ac4d8ee55689d18c0823ce5182398c4ed18ab40614133618c36e",
+  "content": "{\"component\": \"survey_transform\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0022",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.952894+00:00",
+  "sha256": "4f645fb04c133a0134ea48fa02d2b345fa1ac58c3c780c7689d426c2cd26af4e",
+  "content": "{\"component\": \"survey_publish\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0023",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.953099+00:00",
+  "sha256": "76cb1b162e156f9946d8145dae950a739bb2acb87fa75deb47d2c09be3e74580",
+  "content": "{\"component\": \"survey_publish\", \"data\": {\"message\": \"deprecated flag in use\", \"severity\": \"WARNING\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T09:00:00Z\"}"
+ },
+ {
+  "id": "L0024",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.953280+00:00",
+  "sha256": "d808f20c601bc30e96f8dea30467ae22f2f0e3ea696f2a8e3e8d67e6801e0230",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"message\": \"Assertion failed: null ratio above threshold in source file\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0025",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.954312+00:00",
+  "sha256": "aec9ef137457468b4d491ea2c9f184d1df422062efb119d7ed98615606ea25f3",
+  "content": "{\"component\": \"survey_publish\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0026",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.954947+00:00",
+  "sha256": "2e85626cb7ba457f6b682d47bc035f6b1a65a686a75a39ab9b13136426b24c48",
+  "content": "{\"component\": \"survey_transform\", \"data\": {\"message\": \"upstream_failed: dependency did not complete\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:20:00Z\"}"
+ },
+ {
+  "id": "L0027",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.956548+00:00",
+  "sha256": "8a6e3d6b5d2253ee20a2281f5017c8677b614ea88f3787971d01d08fd261d718",
+  "content": "{\"component\": \"survey_publish\", \"data\": {\"commit\": \"5af9954c55\", \"diff\": \"+ notes\", \"message\": \"update README\"}, \"source\": \"git\", \"ts\": \"2026-11-10T05:00:00Z\"}"
+ },
+ {
+  "id": "L0028",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:28.957031+00:00",
+  "sha256": "38c76d24f90e0afbe4208b1d7f49e46c96ea171eef7fea9bed5e3f679a1e60a8",
+  "content": "{\"component\": \"survey_ingest\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"owner\", \"new\": \"team-b\", \"old\": \"team-a\", \"resource\": \"labels\"}, \"source\": \"config\", \"ts\": \"2026-11-10T04:00:00Z\"}"
+ }
+]

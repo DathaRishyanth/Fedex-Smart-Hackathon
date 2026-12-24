@@ -1,0 +1,2 @@
+{"commit": "df681c3099", "component": "invoice_publish", "diff": "+ notes", "message": "update README", "ts": "2026-11-10T05:00:00Z"}
+{"commit": "baeba7e7b9", "component": "invoice_transform", "diff": "- r.get('currency')\n+ r['currency']", "message": "refactor enrich lookup", "ts": "2026-11-11T04:00:00Z"}

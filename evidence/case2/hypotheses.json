@@ -1,0 +1,21 @@
+[
+ {
+  "id": "H1",
+  "claim": "The configuration change may have altered the amount of data or capacity available, leading to the observed logged condition.",
+  "supporting_ledger_ids": [
+   "L0008",
+   "L0007",
+   "L0003"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "runs",
+    "node": "N0",
+    "window": "before"
+   },
+   "expected_if_false": "A comparable failure before the proposed trigger would contradict this explanation."
+  },
+  "status": "supported",
+  "contradicting_ledger_ids": []
+ }
+]

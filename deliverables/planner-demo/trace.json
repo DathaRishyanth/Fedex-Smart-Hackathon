@@ -1,0 +1,587 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004",
+   "L0005",
+   "L0006"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0007",
+   "L0008",
+   "L0009"
+  ]
+ },
+ {
+  "step": 4,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 5,
+  "action": "classify",
+  "component": "slot_assigner",
+  "scores": {
+   "api_dependency": 0,
+   "app_code": 0,
+   "auth_connectivity": 0,
+   "data_quality": 0,
+   "gcp_service": 0,
+   "generic": 0,
+   "infra_config": 0,
+   "pipeline_failure": 0,
+   "schema_contract": 0,
+   "sql_transform": 0
+  },
+  "chosen": "generic"
+ },
+ {
+  "step": 6,
+  "action": "playbook_context",
+  "domain": "generic",
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004",
+   "L0005",
+   "L0007",
+   "L0008"
+  ],
+  "expected_sources": [
+   "logs",
+   "metrics",
+   "runs",
+   "orchestrator",
+   "git",
+   "config"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-31T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0010"
+  ],
+  "result": {
+   "source": "git",
+   "node": "N0",
+   "window": "recent",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0010"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 8,
+  "action": "planner_call",
+  "turn": 1,
+  "state_hash": "39da1f69c4aa646d596e5c54a92f6d2183266f3ca1afd4849409b9426099e60f",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0008"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "git",
+    "node": "N0",
+    "window": "recent",
+    "page": 0,
+    "question": "Did a local code change remove the field used to distinguish repeated times?"
+   }
+  }
+ },
+ {
+  "step": 9,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 10,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T09:59:59.999999Z"
+  },
+  "ledger_ids": [
+   "L0007"
+  ],
+  "result": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0007"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 11,
+  "action": "hypothesis_opened",
+  "id": "H1",
+  "hypothesis": "The local edit referencing fold_marker may have introduced the first ambiguous time.",
+  "status": "open",
+  "trigger": "L0010",
+  "symptom": "L0008",
+  "finding": "matching errors predate the proposed trigger",
+  "contradictions": [
+   "L0007"
+  ],
+  "probe": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0007"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": ""
+ },
+ {
+  "step": 12,
+  "action": "planner_call",
+  "turn": 2,
+  "state_hash": "206514ba6400ad6ad69ace524ca2da63765ba353ed58c99f31940bf80869cd5c",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0008",
+   "L0010"
+  ],
+  "call": {
+   "name": "challenge",
+   "arguments": {
+    "hypothesis": "The local edit referencing fold_marker may have introduced the first ambiguous time.",
+    "trigger": {
+     "id": "L0010",
+     "quote": "- debug(fold_marker)"
+    },
+    "symptom": {
+     "id": "L0008",
+     "quote": "Two UTC instants map to 01:30 without fold_marker"
+    },
+    "bridge": [],
+    "falsifier": "An earlier error about the same field rules out this edit as the origin.",
+    "probe": {
+     "source": "logs",
+     "node": "N0",
+     "window": "before"
+    }
+   }
+  }
+ },
+ {
+  "step": 13,
+  "action": "loop",
+  "reason": "Assess the pending probe. matching errors predate the proposed trigger"
+ },
+ {
+  "step": 14,
+  "action": "hypothesis_assessed",
+  "score": 0.0,
+  "id": "H1",
+  "hypothesis": "The local edit referencing fold_marker may have introduced the first ambiguous time.",
+  "status": "rejected",
+  "trigger": "L0010",
+  "symptom": "L0008",
+  "finding": "matching errors predate the proposed trigger",
+  "contradictions": [
+   "L0007"
+  ],
+  "probe": {
+   "source": "logs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0007"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": "The preview already lacked the marker before the local diagnostics edit."
+ },
+ {
+  "step": 15,
+  "action": "planner_call",
+  "turn": 3,
+  "state_hash": "060a89186d8be4a27621541f61b4462a620c2acbec997aa0354a19acf2fe561c",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010"
+  ],
+  "call": {
+   "name": "assess",
+   "arguments": {
+    "id": "H1",
+    "outcome": "reject",
+    "interpretation": "The preview already lacked the marker before the local diagnostics edit.",
+    "evidence": [
+     {
+      "id": "L0007",
+      "quote": "fold_marker absent for repeated wall time"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": 16,
+  "action": "loop",
+  "reason": "rejected. matching errors predate the proposed trigger"
+ },
+ {
+  "step": 17,
+  "action": "planner_read",
+  "params": {
+   "component": "clock_ingress",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0011"
+  ],
+  "result": {
+   "source": "config",
+   "node": "N1",
+   "window": "wide",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0011"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 18,
+  "action": "planner_call",
+  "turn": 4,
+  "state_hash": "941c8fb96026a916cd25889ad84facc5ceef0ed32e9bf9aa23ba48660abfb019",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "config",
+    "node": "N1",
+    "window": "wide",
+    "page": 0,
+    "question": "Did the upstream time encoder change before the first preview error?"
+   }
+  }
+ },
+ {
+  "step": 19,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 20,
+  "action": "planner_read",
+  "params": {
+   "component": "clock_ingress",
+   "since": "2026-10-31T12:00:00Z",
+   "until": "2026-11-01T12:10:00Z"
+  },
+  "ledger_ids": [
+   "L0012"
+  ],
+  "result": {
+   "source": "source_data",
+   "node": "N1",
+   "window": "recent",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0012"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 21,
+  "action": "planner_call",
+  "turn": 5,
+  "state_hash": "d40b0333e9707dfc2acd3f91325191c9f960c3fbbfad0b99d01baa1f8553df6e",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011"
+  ],
+  "call": {
+   "name": "inspect",
+   "arguments": {
+    "source": "source_data",
+    "node": "N1",
+    "window": "recent",
+    "page": 0,
+    "question": "Does compact_local preserve distinct instants across a repeated wall-clock hour?"
+   }
+  }
+ },
+ {
+  "step": 22,
+  "action": "loop",
+  "reason": "Read complete. Use the latest rows to revise or test a hypothesis."
+ },
+ {
+  "step": 23,
+  "action": "planner_read",
+  "params": {
+   "component": "slot_assigner",
+   "since": "2026-10-29T12:00:00Z",
+   "until": "2026-11-01T01:14:59.999999Z"
+  },
+  "ledger_ids": [
+   "L0003"
+  ],
+  "result": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  }
+ },
+ {
+  "step": 24,
+  "action": "hypothesis_opened",
+  "id": "H2",
+  "hypothesis": "Switching the upstream encoder to compact_local removed the marker that distinguishes two occurrences of 01:30. The assignment stage could no longer tell them apart.",
+  "status": "open",
+  "trigger": "L0011",
+  "symptom": "L0008",
+  "finding": "awaiting probe assessment",
+  "contradictions": [],
+  "probe": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": ""
+ },
+ {
+  "step": 25,
+  "action": "planner_call",
+  "turn": 6,
+  "state_hash": "691fe9582ecd5f4ed72ecbd341a7200f9b2de515ef83b900d703cb53c0e7a58c",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "challenge",
+   "arguments": {
+    "hypothesis": "Switching the upstream encoder to compact_local removed the marker that distinguishes two occurrences of 01:30. The assignment stage could no longer tell them apart.",
+    "trigger": {
+     "id": "L0011",
+     "quote": "compact_local"
+    },
+    "bridge": [
+     {
+      "id": "L0012",
+      "quote": "compact_local emits repeated local times with no fold_marker"
+     }
+    ],
+    "symptom": {
+     "id": "L0008",
+     "quote": "Two UTC instants map to 01:30 without fold_marker"
+    },
+    "falsifier": "If the same consumer was already failing before the switch, the proposed change is a weak explanation.",
+    "probe": {
+     "source": "runs",
+     "node": "N0",
+     "window": "before"
+    }
+   }
+  }
+ },
+ {
+  "step": 26,
+  "action": "loop",
+  "reason": "Assess the pending probe. awaiting probe assessment"
+ },
+ {
+  "step": 27,
+  "action": "hypothesis_assessed",
+  "score": 0.75,
+  "id": "H2",
+  "hypothesis": "Switching the upstream encoder to compact_local removed the marker that distinguishes two occurrences of 01:30. The assignment stage could no longer tell them apart.",
+  "status": "supported",
+  "trigger": "L0011",
+  "symptom": "L0008",
+  "finding": "Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline",
+  "contradictions": [],
+  "probe": {
+   "source": "runs",
+   "node": "N0",
+   "window": "before",
+   "page": 0,
+   "matched": 1,
+   "more": false,
+   "ids": [
+    "L0003"
+   ],
+   "quarantined": 0
+  },
+  "interpretation": "The consumer succeeded before the switch. The later producer sample shows two instants collapsing into one local time. The consumer error describes that same ambiguity."
+ },
+ {
+  "step": 28,
+  "action": "planner_call",
+  "turn": 7,
+  "state_hash": "cfad48f7ac36b7cc131f411f03f4da7b81c273962347d6158d0d1ccff6d1f7be",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "assess",
+   "arguments": {
+    "id": "H2",
+    "outcome": "retain",
+    "interpretation": "The consumer succeeded before the switch. The later producer sample shows two instants collapsing into one local time. The consumer error describes that same ambiguity.",
+    "evidence": [
+     {
+      "id": "L0003",
+      "quote": "success"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": 29,
+  "action": "loop",
+  "reason": "supported. Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline"
+ },
+ {
+  "step": 30,
+  "action": "planner_call",
+  "turn": 8,
+  "state_hash": "a4167ad420ab32f90b85d5abe2287e775a24eb4db8557721d48136bdff6a2adb",
+  "protocol": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "visible_ids": [
+   "L0001",
+   "L0003",
+   "L0005",
+   "L0007",
+   "L0008",
+   "L0010",
+   "L0011",
+   "L0012"
+  ],
+  "call": {
+   "name": "finish",
+   "arguments": {
+    "id": "H2",
+    "domain": "infra_config"
+   }
+  }
+ },
+ {
+  "step": 31,
+  "action": "stop",
+  "reason": "diagnosis",
+  "calls": 8,
+  "denied": 0,
+  "domain": "infra_config"
+ }
+]

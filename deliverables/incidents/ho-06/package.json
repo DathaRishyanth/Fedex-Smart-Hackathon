@@ -1,0 +1,147 @@
+{
+ "incident_id": "INC-bcef11b6",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on promo_serve",
+ "is_real_incident": true,
+ "failure_domain": "sql_transform",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "promo_model",
+ "downstream_impact": [
+  "promo_serve"
+ ],
+ "observed_downstream_impact": [
+  "promo_serve"
+ ],
+ "diagnosis_status": "inconclusive",
+ "suspected_cause_component": null,
+ "timeline": [
+  {
+   "ts": "2026-11-11T03:00:00Z",
+   "source": "git",
+   "component": "promo_model",
+   "ledger_id": "L0009"
+  },
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "git",
+   "component": "promo_model",
+   "ledger_id": "L0010"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "promo_model",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "promo_serve",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "promo_model",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "promo_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "not confirmed",
+  "causal_chain": [
+   {
+    "statement": "A git change preceded the first symptom on promo_model at 2026-11-11T03:00:00Z: round price field (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0009"
+    ]
+   },
+   {
+    "statement": "A git change preceded the first symptom on promo_model at 2026-11-11T04:00:00Z: cast price field (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0010"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "promo_model first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0003",
+     "L0008"
+    ]
+   },
+   {
+    "statement": "downstream promo_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004"
+    ]
+   },
+   {
+    "statement": "alert received: alert on promo_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   }
+  ],
+  "confidence": 0.4,
+  "confidence_basis": "competing explanations are too close to separate"
+ },
+ "symptom": "alert on promo_serve",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0008",
+  "L0009",
+  "L0010"
+ ],
+ "missing_evidence": [
+  "evidence that separates: Likely trigger: commit 'cast price field' on promo_model preceded and is linked to: error log, failed run on promo_model | Likely trigger: commit 'round price field' on promo_model preceded and is linked to: error log, failed run on promo_model"
+ ],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Collect the missing evidence before changing anything. Provisional until the cause is confirmed: Correct or revert the transformation query.",
+  "files_or_config": [],
+  "risk": "Already-written rows stay wrong until a human backfills.",
+  "impact": "promo_model and 1 downstream job(s): promo_serve",
+  "validation_plan": "Run the query on a sample and check keys and counts.",
+  "rollback": "Revert to the previous query."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.014,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

@@ -1,0 +1,132 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.362027+00:00",
+  "sha256": "6abbe7c416436c44bb25d152d7a8cf4411ac2fbcaeda238cb3e0c3162dcbc533",
+  "content": "{\"component\": \"promo_serve\", \"data\": {\"name\": \"job_alert\", \"summary\": \"alert on promo_serve\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.363919+00:00",
+  "sha256": "d85f52b9ebfdf10520da9852edf4696b48cd246512458bc4cee1dab68435f25c",
+  "content": "{\"component\": \"promo_load\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"src.promo\"], \"outputs\": [\"tmp.promo\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"success\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.364672+00:00",
+  "sha256": "2480446f80886751880192455f648ade6e7b0fdd7e48f17c183fb17ad6b2abb6",
+  "content": "{\"component\": \"promo_model\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"tmp.promo\"], \"outputs\": [\"dw.promo\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.365255+00:00",
+  "sha256": "104d2c2fbb3939d1c05be2de3a76109c83b4f0e2eef2da51034aa9eb2a479395",
+  "content": "{\"component\": \"promo_serve\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"dw.promo\"], \"outputs\": [\"rpt.promo\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.366472+00:00",
+  "sha256": "46f3a7ddb128274c16d2a753c51bd049e4234c85ff68785f0544cb943a8ff106",
+  "content": "{\"component\": \"promo_load\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.366619+00:00",
+  "sha256": "4e5f47245f621ad0f285f2b60e4cb7b77659c7996f606405610738e3c813ecd9",
+  "content": "{\"component\": \"promo_model\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.366762+00:00",
+  "sha256": "ed3563202a3b18b4f5394106b13e658b26396e56d20f00e04d0d8b5e35cb2cfa",
+  "content": "{\"component\": \"promo_serve\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.366896+00:00",
+  "sha256": "5758483ac8aa680c39c767692e737b865fc8d9abe05dd7a58465d6c6a222f43c",
+  "content": "{\"component\": \"promo_model\", \"data\": {\"message\": \"query failed on price field\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.368822+00:00",
+  "sha256": "b7ca61f4f0c278a44191d93f0e97cd9f5231e955c8ffc4fa5f5e57dc16496024",
+  "content": "{\"component\": \"promo_model\", \"data\": {\"commit\": \"0263796cda\", \"diff\": \"+ ROUND(price)\", \"message\": \"round price field\"}, \"source\": \"git\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ },
+ {
+  "id": "L0010",
+  "source": "git",
+  "query": {
+   "source": "git",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.368991+00:00",
+  "sha256": "4475ed305679ce2ccdc95998e83d231f9e2c9d7bc2423661b93087c5e4d89189",
+  "content": "{\"component\": \"promo_model\", \"data\": {\"commit\": \"1d5d29b1e0\", \"diff\": \"+ CAST(price AS INT64)\", \"message\": \"cast price field\"}, \"source\": \"git\", \"ts\": \"2026-11-11T04:00:00Z\"}"
+ }
+]

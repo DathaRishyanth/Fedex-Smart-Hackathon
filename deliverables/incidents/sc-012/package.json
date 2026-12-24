@@ -1,0 +1,213 @@
+{
+ "incident_id": "INC-ff3d7d9e",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "error_count alert on iot_publish",
+ "is_real_incident": true,
+ "failure_domain": "infra_config",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "iot_ingest",
+ "downstream_impact": [
+  "iot_publish",
+  "iot_transform"
+ ],
+ "observed_downstream_impact": [
+  "iot_publish",
+  "iot_transform"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "iot_ingest",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "config",
+   "component": "iot_ingest",
+   "ledger_id": "L0029"
+  },
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "iot_ingest",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "iot_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "orchestrator",
+   "component": "iot_ingest",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "iot_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "iot_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "iot_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "iot_ingest",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "iot_ingest",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "iot_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "iot_transform",
+   "ledger_id": "L0026"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "iot_ingest",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "iot_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: config job_env.SINK_URI set -> unset on iot_ingest preceded and is linked to: anomalous error_count, error log, failed run, failed task on iot_ingest",
+  "causal_chain": [
+   {
+    "statement": "A config change preceded the first symptom on iot_ingest at 2026-11-11T04:00:00Z: job_env.SINK_URI (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0029"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "iot_ingest first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include anomalous error_count, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0002",
+     "L0005",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream iot_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "downstream iot_transform showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0026"
+    ]
+   },
+   {
+    "statement": "alert received: error_count alert on iot_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: config job_env.SINK_URI set -> unset on iot_ingest preceded and is linked to: anomalous error_count, error log, failed run, failed task on iot_ingest",
+    "ledger_ids": [
+     "L0029",
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: sink, sink_uri; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "error_count alert on iot_publish",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0005",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0026",
+  "L0029"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Restore job_env.SINK_URI on iot_ingest through IaC.\nProposed change (not applied):\n- unset\n+ set",
+  "files_or_config": [
+   "iot_ingest: job_env.SINK_URI"
+  ],
+  "risk": "Drift if edited outside IaC.",
+  "impact": "iot_ingest and 2 downstream job(s): iot_transform, iot_publish",
+  "validation_plan": "In staging, apply the proposal and re-run iot_ingest, then iot_transform, iot_publish. Plan the IaC change and deploy to staging. Confirm the original symptom is gone.",
+  "rollback": "Set job_env.SINK_URI back to unset."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.02,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

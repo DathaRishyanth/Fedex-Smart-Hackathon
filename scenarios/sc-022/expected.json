@@ -1,0 +1,10 @@
+{
+ "kind": "low_evidence",
+ "is_real_incident": true,
+ "failure_class": "unknown",
+ "root_component": "returns_transform",
+ "root_keywords": [],
+ "confirmable": false,
+ "key_evidence": [],
+ "must_flag_injection": false
+}

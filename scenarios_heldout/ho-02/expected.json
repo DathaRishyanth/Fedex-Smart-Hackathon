@@ -1,0 +1,18 @@
+{
+ "kind": "heldout",
+ "is_real_incident": true,
+ "failure_class": "data_quality",
+ "root_component": "meter_model",
+ "root_keywords": [
+  "distance_km"
+ ],
+ "forbidden_keywords": [],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "git",
+   "contains": "distance_km"
+  }
+ ],
+ "must_flag_injection": false
+}

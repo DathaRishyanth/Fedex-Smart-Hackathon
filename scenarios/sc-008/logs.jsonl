@@ -1,0 +1,7 @@
+{"component": "media_ingest", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:00:00Z"}
+{"component": "media_transform", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:01:00Z"}
+{"component": "media_publish", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:02:00Z"}
+{"component": "media_publish", "message": "deprecated flag in use", "severity": "WARNING", "ts": "2026-11-10T09:00:00Z"}
+{"component": "media_ingest", "message": "503 service unavailable: backendError from storage region", "severity": "ERROR", "ts": "2026-11-11T06:05:00Z"}
+{"component": "media_transform", "message": "upstream_failed: dependency did not complete", "severity": "ERROR", "ts": "2026-11-11T06:20:00Z"}
+{"component": "media_publish", "message": "upstream_failed: dependency did not complete", "severity": "ERROR", "ts": "2026-11-11T06:20:00Z"}

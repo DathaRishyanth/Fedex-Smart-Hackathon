@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "record",
+  "type": "object",
+  "properties": {
+    "source": {
+      "enum": [
+        "alerts",
+        "logs",
+        "metrics",
+        "runs",
+        "orchestrator",
+        "git",
+        "config",
+        "source_data",
+        "history"
+      ]
+    },
+    "ts": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "source",
+    "ts",
+    "component",
+    "data"
+  ],
+  "additionalProperties": false
+}

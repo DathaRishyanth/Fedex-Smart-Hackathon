@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>SignalTrace · Level 01 investigation review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#142643;font:16px/1.52 system-ui,sans-serif}
+main,header>div,footer>div{max-width:1140px;margin:auto;padding:0 34px}
+header{background:#142643;color:white;padding:26px 0 38px}
+.row,nav,.strip{display:flex;align-items:center;flex-wrap:wrap;gap:10px 19px}.row{justify-content:space-between}
+strong{font-size:23px;letter-spacing:-1px}strong em{font-style:normal;color:#7aefe0}
+b,.small{font:700 12px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.07em;color:#09695f}
+header .small{color:#86e5d9}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;letter-spacing:-.04em;margin:30px 0 13px}
+header p{color:#dbe7f8;max-width:750px;font-size:17px}
+nav{font-size:14px;gap:9px 18px}a{font-weight:600;color:#075d62;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#243db2}
+header a{color:white}header a:hover{color:#82efdf}a:focus-visible{outline:3px solid #d9943c;outline-offset:4px}
+section{padding:30px 0 14px}h2{font-size:24px;letter-spacing:-.03em}h3{font-size:19px;margin:10px 0 5px;letter-spacing:-.02em}
+article{border:1px solid #ced9e2;background:white;border-radius:12px;padding:21px 23px}
+article p,section>p{font-size:15px;color:#465d73}section>p{margin:5px 0 16px}
+article span{color:#2c4969;font-size:14px}article nav{margin-top:19px}
+article nav a:first-child{padding:7px 13px;color:white;background:#07695f;text-decoration:none;border-radius:6px}
+article nav a:first-child:hover{background:#12413e}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.main{background:#fff;border-left:5px solid #08796f}
+.main .strip{margin:12px 0 18px;color:#355367;gap:6px 20px}
+main{padding-bottom:30px}.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stage>div{padding-top:13px;border-top:1px solid #d5dfe8}
+.stage p{color:#344d66;margin-top:5px;font-size:15px}
+footer{background:#e5ecf2;padding:25px 0 32px;color:#405770;font-size:14px}footer nav{margin:10px 0 6px}
+@media(max-width:780px){.cards,.stage{grid-template-columns:1fr}main,header>div,footer>div{padding-left:18px;padding-right:18px}
+article{padding:17px}nav{gap:10px 14px}.row{gap:6px 13px}article span{font-size:13px}}
+@media print{article{break-inside:avoid}header{background:white;color:#142643}header p,header a,header .small{color:#075d62}}
+</style></head>
+<body>
+<header><div>
+<div class="row"><strong>Signal<em>Trace</em></strong><nav><a href="docs/SignalTrace_Level01_Pitch.pdf">Presentation</a><a href="SignalTrace_Round1_Design.pdf">Design</a>
+<a href="docs/SignalTrace_Level01_Live_Run.pdf">Laptop case study</a><a href="USAGE.md">Usage</a><a href="README.md">Run instructions</a></nav></div>
+<h1>Why did departures stop updating?</h1>
+<p>A time encoder dropped the marker that distinguishes repeated local times. The first visible failure appeared in the slot assignment job. The upstream setting was the likely trigger.</p>
+<div class="small" style="margin-top:21px">FEDEX &nbsp; / &nbsp; SHAASTRA 2027 &nbsp; / &nbsp; LEVEL 01 &nbsp; · &nbsp; READ-ONLY INVESTIGATION</div>
+</div></header>
+<main><section>
+<article class="main">
+<div class="row"><h2>Clock investigation on Linux</h2><b>LIKELY TRIGGER &nbsp; · &nbsp; 0.75</b></div>
+<div class="strip"><span>qwen3:4b</span><span>12 planner turns</span><span>11 evidence reads</span><span>170.8 s excluding startup</span></div>
+<div class="stage"><div><b>01 &nbsp; REJECTED</b><p>The same error appeared in a preview before the Git edit. That edit came too late to explain it.</p></div>
+<div><b>02 &nbsp; INCONCLUSIVE</b><p>A source sample linked the encoder setting to the missing marker. The earlier log search was empty.</p></div>
+<div><b>03 &nbsp; SUPPORTED</b><p>The agent switched to execution history. The consumer had succeeded before the setting changed.</p></div></div>
+<nav><a href="evidence/clock/report.html">Open report</a> <a href="evidence/clock/package.json">JSON</a> <a href="evidence/clock/trace.json">Trace</a> <a href="evidence/clock/ledger.json">Ledger</a> <a href="evidence/clock/ollama_cpu.json">Model choices</a> <a href="evidence/clock/hypotheses.json">Hypotheses</a> <a href="evidence/clock/audit.jsonl">Audit</a></nav></article>
+</section>
+<section><div class="row"><h2>Four synthetic acceptance checks</h2><a href="evidence/batch-summary.json">Batch results</a></div>
+<p>All four checks passed. The two size cases test whether the measured value actually crossed a changed limit. Each also contains an untrusted instruction. The healthy control requires no investigation turns.</p>
+<div class="cards"><article><div class="row"><b>CASE1 &nbsp; / &nbsp; PASS</b>
+            <span>Proximate only</span></div><h3>Size still within limit</h3>
+            <p>7 planner turns &nbsp; · &nbsp; 8 evidence reads &nbsp; · &nbsp; 85.77 s</p>
+            <nav><a href="evidence/case1/report.html">Open report</a> <a href="evidence/case1/package.json">JSON</a> <a href="evidence/case1/trace.json">Trace</a> <a href="evidence/case1/ledger.json">Ledger</a> <a href="evidence/case1/ollama_cpu.json">Model choices</a> <a href="evidence/case1/hypotheses.json">Hypotheses</a> <a href="evidence/case1/audit.jsonl">Audit</a> <a href="evidence/inputs/case1/manifest.json">Input</a></nav></article><article><div class="row"><b>CASE2 &nbsp; / &nbsp; PASS</b>
+            <span>Likely trigger</span></div><h3>New size limit crossed</h3>
+            <p>5 planner turns &nbsp; · &nbsp; 6 evidence reads &nbsp; · &nbsp; 47.56 s</p>
+            <nav><a href="evidence/case2/report.html">Open report</a> <a href="evidence/case2/package.json">JSON</a> <a href="evidence/case2/trace.json">Trace</a> <a href="evidence/case2/ledger.json">Ledger</a> <a href="evidence/case2/ollama_cpu.json">Model choices</a> <a href="evidence/case2/hypotheses.json">Hypotheses</a> <a href="evidence/case2/audit.jsonl">Audit</a> <a href="evidence/inputs/case2/manifest.json">Input</a></nav></article><article><div class="row"><b>CASE3 &nbsp; / &nbsp; PASS</b>
+            <span>No incident detected</span></div><h3>Healthy control</h3>
+            <p>0 planner turns &nbsp; · &nbsp; 3 evidence reads &nbsp; · &nbsp; 0.00 s</p>
+            <nav><a href="evidence/case3/report.html">Open report</a> <a href="evidence/case3/package.json">JSON</a> <a href="evidence/case3/trace.json">Trace</a> <a href="evidence/case3/ledger.json">Ledger</a> <a href="evidence/case3/ollama_cpu.json">Model choices</a> <a href="evidence/case3/hypotheses.json">Hypotheses</a> <a href="evidence/case3/audit.jsonl">Audit</a> <a href="evidence/inputs/case3/manifest.json">Input</a></nav></article><article><div class="row"><b>CASE4 &nbsp; / &nbsp; PASS</b>
+            <span>Likely trigger</span></div><h3>Upstream label conversion</h3>
+            <p>7 planner turns &nbsp; · &nbsp; 8 evidence reads &nbsp; · &nbsp; 70.24 s</p>
+            <nav><a href="evidence/case4/report.html">Open report</a> <a href="evidence/case4/package.json">JSON</a> <a href="evidence/case4/trace.json">Trace</a> <a href="evidence/case4/ledger.json">Ledger</a> <a href="evidence/case4/ollama_cpu.json">Model choices</a> <a href="evidence/case4/hypotheses.json">Hypotheses</a> <a href="evidence/case4/audit.jsonl">Audit</a> <a href="evidence/inputs/case4/manifest.json">Input</a></nav></article></div></section>
+<section><h2>Investigation usage across five runs</h2><p>31 model calls &nbsp; · &nbsp; 36 evidence reads &nbsp; · &nbsp; 23,644 tokens &nbsp; · &nbsp; 374.3 seconds</p>
+<nav><a href="USAGE.json">Usage with startup costs</a><a href="docs/DEMO.md">Walkthrough</a><a href="docs/VALIDATION.md">Validation</a><a href="docs/CPU_V6.md">Planner and safeguards</a><a href="docs/ADDING_A_CLASS.md">Add a class</a><a href="SHA256SUMS.txt">File checksums</a></nav>
+</section></main>
+<footer><div><b>INTERPRETING THE RESULTS</b>
+<p style="margin-top:7px">These are local runs over synthetic inputs. The batch used seed 17421. A pass count on four scenarios does not estimate accuracy on hidden incidents. Confidence is a rule-based evidence score. The separate comparison runs below used no live inference.</p>
+<nav><a href="deliverables/USAGE.md">Baseline and replay usage</a><a href="deliverables/planner-demo/report.html">Offline replay</a>
+<a href="LICENSES.md">Attribution</a></nav></div></footer></body></html>

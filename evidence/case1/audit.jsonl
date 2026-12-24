@@ -1,0 +1,15 @@
+{"t": 1798120224.6186028, "action": "query", "target": "alerts {'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798120224.6203122, "action": "query", "target": "runs {'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798120224.621756, "action": "query", "target": "logs {'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798120224.6271844, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120245.9022732, "action": "query", "target": "config {'component': 'gate_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798120245.9063964, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120259.2736769, "action": "query", "target": "runs {'component': 'gate_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T06:59:59.999999Z'}", "allowed": true}
+{"t": 1798120259.2781694, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120276.565751, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120283.0537066, "action": "query", "target": "config {'component': 'composer_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798120283.0601342, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120290.8093977, "action": "query", "target": "logs {'component': 'gate_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798120290.8130276, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}
+{"t": 1798120302.7535834, "action": "query", "target": "logs {'component': 'composer_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798120302.760253, "action": "local_inference", "target": "('[IP]', 11434)", "allowed": true}

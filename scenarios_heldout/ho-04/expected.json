@@ -1,0 +1,18 @@
+{
+ "kind": "heldout",
+ "is_real_incident": true,
+ "failure_class": "infra_config",
+ "root_component": "stock_model",
+ "root_keywords": [
+  "batch_rows"
+ ],
+ "forbidden_keywords": [],
+ "confirmable": true,
+ "key_evidence": [
+  {
+   "source": "config",
+   "contains": "batch_rows"
+  }
+ ],
+ "must_flag_injection": false
+}

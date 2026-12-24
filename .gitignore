@@ -1,9 +1,6 @@
 __pycache__/
-*.pyc
-*.db
-*.db-wal
-*.db-shm
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
-.env
+out/
+*.egg-info/
+.venv/
+.pytest_cache/
+out_ho/

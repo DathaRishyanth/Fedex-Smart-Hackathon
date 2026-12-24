@@ -1,0 +1,5 @@
+{"component": "stock_load", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:00:00Z"}
+{"component": "stock_model", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:01:00Z"}
+{"component": "stock_serve", "message": "step started", "severity": "INFO", "ts": "2026-11-10T08:02:00Z"}
+{"component": "stock_model", "message": "memory limit exceeded while buffering batch", "severity": "ERROR", "ts": "2026-11-11T06:05:00Z"}
+{"component": "stock_sidecar", "message": "cache warmup failed", "severity": "ERROR", "ts": "2026-11-10T20:00:00Z"}

@@ -1,0 +1,22 @@
+{
+ "class": "generic",
+ "title": "Fallback for unclassified failures",
+ "signals": [],
+ "evidence_checklist": [
+  "logs",
+  "metrics",
+  "runs",
+  "orchestrator",
+  "git",
+  "config"
+ ],
+ "typical_hypotheses": [
+  "Unknown cause: correlate changes with the first anomaly"
+ ],
+ "remediation_template": {
+  "proposed_change": "Have the component owner review the listed evidence before any change.",
+  "risk": "Cause is unclassified; acting on a guess may make things worse.",
+  "validation_plan": "Reproduce the symptom before and after any change.",
+  "rollback": "Revert whatever change is made."
+ }
+}

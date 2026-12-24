@@ -1,0 +1,158 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "orchestrator",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 4,
+  "action": "query",
+  "source": "metrics",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 5,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0005",
+   "L0006",
+   "L0007",
+   "L0008"
+  ]
+ },
+ {
+  "step": 6,
+  "action": "query",
+  "source": "git",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0009"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "query",
+  "source": "config",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 8,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 9,
+  "action": "classify",
+  "component": "meter_model",
+  "scores": {
+   "api_dependency": 0,
+   "app_code": 0,
+   "auth_connectivity": 0,
+   "data_quality": 4,
+   "gcp_service": 0,
+   "generic": 0,
+   "infra_config": 0,
+   "pipeline_failure": 0,
+   "schema_contract": 0,
+   "sql_transform": 0
+  },
+  "chosen": "data_quality"
+ },
+ {
+  "step": 10,
+  "action": "playbook_context",
+  "domain": "data_quality",
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0005",
+   "L0006",
+   "L0008"
+  ],
+  "expected_sources": [
+   "metrics",
+   "logs",
+   "runs"
+  ]
+ },
+ {
+  "step": 11,
+  "action": "round",
+  "number": 1,
+  "window_hours": 24,
+  "candidates": [
+   "L0009"
+  ]
+ },
+ {
+  "step": 12,
+  "action": "hypothesis",
+  "id": "H1",
+  "status": "supported",
+  "confidence": 0.75,
+  "reasons": [
+   "precedes first symptom",
+   "error text shares terms with the change: distance, distance_km",
+   "only change in scope"
+  ]
+ },
+ {
+  "step": 13,
+  "action": "loop",
+  "reason": "checking competing and older changes; widening to 72h"
+ },
+ {
+  "step": 14,
+  "action": "round",
+  "number": 2,
+  "window_hours": 72,
+  "candidates": []
+ }
+]

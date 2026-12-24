@@ -1,0 +1,3 @@
+{"component": "loyalty_ingest", "criticality": "medium", "inputs": ["raw.loyalty_src"], "outputs": ["stg.loyalty"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:00:00Z"}
+{"component": "loyalty_transform", "criticality": "medium", "inputs": ["stg.loyalty"], "outputs": ["core.loyalty"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:01:00Z"}
+{"component": "loyalty_publish", "criticality": "high", "inputs": ["core.loyalty"], "outputs": ["mart.loyalty"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "success", "ts": "2026-11-11T06:02:00Z"}

@@ -1,0 +1,181 @@
+{
+ "incident_id": "INC-fe14010b",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "row_count alert on ledger_publish",
+ "is_real_incident": true,
+ "failure_domain": "sql_transform",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "ledger_transform",
+ "downstream_impact": [
+  "ledger_publish"
+ ],
+ "observed_downstream_impact": [
+  "ledger_publish"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "ledger_transform",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "git",
+   "component": "ledger_transform",
+   "ledger_id": "L0027"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "ledger_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "ledger_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "ledger_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "ledger_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "ledger_transform",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "ledger_transform",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "ledger_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "ledger_transform",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "ledger_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: commit 'simplify join condition' on ledger_transform preceded and is linked to: anomalous row_count, error log, failed run, failed task on ledger_transform",
+  "causal_chain": [
+   {
+    "statement": "A git change preceded the first symptom on ledger_transform at 2026-11-11T04:00:00Z: simplify join condition (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0027"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "ledger_transform first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include anomalous row_count, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream ledger_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "alert received: row_count alert on ledger_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: commit 'simplify join condition' on ledger_transform preceded and is linked to: anomalous row_count, error log, failed run, failed task on ledger_transform",
+    "ledger_ids": [
+     "L0027",
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: join; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "row_count alert on ledger_publish",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0027"
+ ],
+ "missing_evidence": [],
+ "remediation": {
+  "status": "NOT APPLIED",
+  "proposed_change": "Revert commit 850bf1071c on ledger_transform after review.\nProposed patch (not applied, check against the repository):\n+ ON a.id=b.id AND a.day=b.day\n- JOIN b ON a.id=b.id",
+  "files_or_config": [
+   "ledger_transform: commit 850bf1071c"
+  ],
+  "risk": "Already-written rows stay wrong until a human backfills.",
+  "impact": "ledger_transform and 1 downstream job(s): ledger_publish",
+  "validation_plan": "In staging, apply the proposal and re-run ledger_transform, then ledger_publish. Run the query on a sample and check keys and counts. Confirm the original symptom is gone.",
+  "rollback": "Re-apply commit 850bf1071c."
+ },
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.017,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json"
+}

@@ -1,0 +1,3 @@
+{"component": "weather_ingest", "criticality": "medium", "inputs": ["raw.weather_src"], "outputs": ["stg.weather"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:00:00Z"}
+{"component": "weather_transform", "criticality": "medium", "inputs": ["stg.weather"], "outputs": ["core.weather"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:01:00Z"}
+{"component": "weather_publish", "criticality": "high", "inputs": ["core.weather"], "outputs": ["mart.weather"], "sla_deadline": "2026-11-11T08:00:00Z", "status": "failed", "ts": "2026-11-11T06:02:00Z"}

@@ -1,6 +1,24 @@
-# AI and resource usage declaration — team review required
+# SignalTrace Level 01 usage declaration
 
-- Offline default model: median/MAD detector and deterministic evidence ranker v3.0. Zero LLM tokens; zero external API calls. Python 3.10+ standard library, SQLite and optional local Git CLI. Actual Python runtime, tool count and elapsed time in report. CI uses GitHub Actions checkout@v4 and setup-python@v5. Synthetic data only, simulator seed 7 by default, fixed test seeds in tests.
-- Optional model: OpenAI Chat Completions, gpt-4o-mini requested by default (RCA_MODEL override); returned model ID, token totals and request count recorded when available. Prompts in agent.py and report usage; temperature 0. Disabled by default, mocked only. Payload contains anonymous indices, numeric anomaly score/time and coarse result labels. No raw source data, code or secrets sent. Do not enable outside an approved environment. No embedded API key.
-- Runtime: 30 healthy baseline points, 6-scale threshold, 2-point persistence, .80 diagnosis threshold, 120-second grouping window, bounded reads. Git paths and immutable SHA supplied by operator. Reports expose usage and decision/tool trace. Actual 15-minute budget not exhaustively load-tested.
-- Development assistance: ChatGPT generated, revised, documented and tested this prototype and presentation. Development model/token totals unavailable from the interface; do not invent them. Team must review and accurately disclose assistance, tools, services, libraries and licences. Confirm organizers permit build timing and AI assistance (official PDF requires teams to build during the hackathon). No FedEx production data or internal systems were accessed.
+This table covers one clock example and four synthetic checks. Each execution includes a separate startup probe. The healthy control uses zero investigation turns. Times are measured in seconds.
+
+| Run | Model | Ollama | Calls | Tool reads | Input | Output | Seconds | Denied |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| clock | qwen3:4b | 0.40.22 | 12 | 11 | 10041 | 488 | 170.760 | 0 |
+| case1 | qwen3:4b | 0.40.22 | 7 | 8 | 4700 | 262 | 85.766 | 0 |
+| case2 | qwen3:4b | 0.40.22 | 5 | 6 | 3321 | 189 | 47.564 | 0 |
+| case3 | qwen3:4b | 0.40.22 | 0 | 3 | 0 | 0 | 0.003 | 0 |
+| case4 | qwen3:4b | 0.40.22 | 7 | 8 | 4382 | 261 | 70.237 | 0 |
+| **Investigations** | | | 31 | 36 | 22444 | 1200 | 374.330 | 0 |
+
+The five startup probes consumed 200 input and 210 output tokens in 34.85 seconds. Combined usage was 36 model calls and 24054 tokens. A missing count is shown as None. USAGE.json separates the phases per run.
+
+## Reproduction
+
+- Synthetic data seed 17421. V6 sends temperature zero and no sampling seed.
+- Each live run used a local Ollama endpoint. No hosted inference or external incident service was used. The model weights, Ollama and Python dependencies are provisioned separately.
+- The CPU instructions, choice schema and rendering code are in run_ollama_cpu_v6.py. The per-run diagnostics record prompt and instruction hashes, accepted selectors and token counts.
+- Runner SHA-256 `a313c61250ad2b72226d1b7219d75852496955c4125210b28bbe032b513e6672`.
+- Earlier baseline packages and replay are accounted separately in deliverables/USAGE.md. Development assistance, installation and previous debugging attempts are outside these measurements.
+
+The four generated checks are acceptance tests. Their pass count is not a hidden-set accuracy estimate.

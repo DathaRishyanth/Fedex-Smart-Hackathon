@@ -1,0 +1,408 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+    <title>SignalTrace | INC-5eb2ce29</title><style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f6fa;color:#18253b;margin:0}
+main{max-width:1080px;margin:auto;padding:24px;overflow-wrap:anywhere}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid #202d46;padding-bottom:14px;margin-bottom:22px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1px}.brand b{color:#6135a3}
+small,.muted{color:#53627a}small{font-size:13px}h1,h2,p{margin:0 0 10px}h1{font-size:26px;line-height:1.25}
+h2{font-size:19px;margin-top:2px}p:last-child{margin:0}
+.tag{font-size:12px;border:1px solid #c9d4e4;border-radius:6px;padding:4px 9px;font-weight:600;background:#fff}
+.overline{font-size:11px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase;color:#53627a}
+section{padding:20px 23px;margin-bottom:15px;border-radius:10px;background:white;border:1px solid #d9e1ed}
+.top{border-top:4px solid #6436a5}.grid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr;gap:13px;margin:17px 0}
+.metric{border-left:2px solid #d7deeb;padding-left:13px;min-width:0}.metric strong{display:block;font-size:18px}
+.callout{background:#f3effa;border-radius:6px;padding:15px 17px;margin-bottom:13px}.callout .overline{color:#56318c}
+a{display:inline-block;padding:1px 6px;background:#ece8f8;color:#4a2d82;text-decoration:none;font:13px/1.65 monospace;border-radius:4px}
+a:hover,a:focus{outline:2px solid #7753b4}summary{cursor:pointer;font-weight:600}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:14px;border-radius:6px}
+article,details+details{border-top:1px solid #e2e7ef;padding-top:12px;margin-top:12px}
+article p{margin:6px 0}.status{color:#3b4f69;background:#eff3fa}.rejected{color:#973922;background:#fff2eb}
+.supported{color:#006650;background:#e5f6ef}li{padding:5px 0}.row{display:grid;grid-template-columns:42px 110px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #e2e7ef}
+:target{background:#fff6da;outline:2px solid #e7bd68;scroll-margin:20px}.row strong{color:#56318c}
+footer{padding:4px 0 20px}strong{font-weight:650}details[open]>summary{margin-bottom:10px}
+@media(max-width:680px){main{padding:12px}section{padding:15px}.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:32px 1fr}.row span:last-child{grid-column:2}h1{font-size:21px}}
+@media print{body{background:white}main{padding:0}article,.row{break-inside:avoid}}
+</style></head><body><main>
+    <header><div class="brand">Signal<b>Trace</b> <small> &nbsp; Level 01</small></div>
+    <span class="tag">Deterministic baseline</span><span class="tag">Read only · Pending human approval</span></header>
+    <section class="top"><div class="line"><small>INC-5eb2ce29 · 2026-11-11T06:40:00Z</small>
+    <strong>Likely trigger</strong></div>
+    <h1>duration_s alert on fleet_publish</h1><div class="grid"><div class="metric"><div class="overline">First affected</div><strong>fleet_transform</strong></div><div class="metric"><div class="overline">Suspected origin</div><strong>fleet_transform</strong></div><div class="metric"><div class="overline">Confidence score</div><strong>0.90 / 1</strong></div><div class="metric"><div class="overline">Severity</div><strong>SEV2</strong></div></div>
+    <p><strong>Observed evidence</strong> &nbsp; Likely trigger: config bq_reservation.slot_capacity 500 -&gt; 50 on fleet_transform preceded and is linked to: anomalous duration_s, error log, failed run, failed task on fleet_transform</p>
+    <p><small>precedes first symptom; error text shares terms with the change: slot; change and errors fit the same failure class; only change in scope. The score is a heuristic.</small></p>
+    
+    </section>
+    <section><h2>Scope and impact</h2><p>gcp service · a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established</p>
+    <p>Observed downstream &nbsp; <strong>fleet_publish</strong>
+    &nbsp; · &nbsp; Potential downstream &nbsp; <strong>fleet_publish</strong></p></section>
+    <section><h2>Hypotheses and counterevidence</h2><article><div class="line"><strong>H1 · Hypothesis</strong>
+        <span class="tag status supported">supported</span></div>
+        <p>Likely trigger: config bq_reservation.slot_capacity 500 -&gt; 50 on fleet_transform preceded and is linked to: anomalous duration_s, error log, failed run, failed task on fleet_transform</p><p><small>Test against</small> errors on the component already existed before this change, or the change came after onset</p>
+        <small>Evidence</small> <a href="#L0028">L0028</a> <a href="#L0024">L0024</a>
+        </article><article><div class="line"><strong>H2 · Hypothesis</strong>
+        <span class="tag status inconclusive">inconclusive</span></div>
+        <p>Likely trigger: config labels.owner team-a -&gt; team-b on fleet_ingest preceded and is linked to: anomalous duration_s, error log, failed run, failed task on fleet_transform</p><p><small>Test against</small> errors on the component already existed before this change, or the change came after onset</p>
+        <small>Evidence</small> <a href="#L0027">L0027</a> <a href="#L0024">L0024</a>
+        </article></section>
+    
+    <section><h2>Evidence by claim</h2><ol><li>A config change preceded the first symptom on fleet_transform at 2026-11-11T04:00:00Z: bq_reservation.slot_capacity (timing only, not proven causal) <a href="#L0028">L0028</a></li><li>Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established <a href="#L0003">L0003</a> <a href="#L0004">L0004</a></li><li>fleet_transform first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include anomalous duration_s, error log, failed run, failed task <a href="#L0003">L0003</a> <a href="#L0006">L0006</a> <a href="#L0024">L0024</a> <a href="#L0018">L0018</a> <a href="#L0019">L0019</a></li><li>downstream fleet_publish showed symptoms afterwards <a href="#L0004">L0004</a> <a href="#L0007">L0007</a> <a href="#L0025">L0025</a></li><li>alert received: duration_s alert on fleet_publish <a href="#L0001">L0001</a></li><li>Likely trigger: config bq_reservation.slot_capacity 500 -&gt; 50 on fleet_transform preceded and is linked to: anomalous duration_s, error log, failed run, failed task on fleet_transform <a href="#L0028">L0028</a> <a href="#L0024">L0024</a></li></ol><details><summary>Chronological timeline</summary><pre>[
+  {
+    &quot;ts&quot;: &quot;2026-11-11T04:00:00Z&quot;,
+    &quot;source&quot;: &quot;config&quot;,
+    &quot;component&quot;: &quot;fleet_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0028&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:01:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;fleet_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0003&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:02:00Z&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;component&quot;: &quot;fleet_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0004&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:02:00Z&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;component&quot;: &quot;fleet_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0006&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:03:00Z&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;component&quot;: &quot;fleet_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0007&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:05:00Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;component&quot;: &quot;fleet_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0024&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:10:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;component&quot;: &quot;fleet_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0018&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:20:00Z&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;component&quot;: &quot;fleet_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0025&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:30:00Z&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;component&quot;: &quot;fleet_transform&quot;,
+    &quot;ledger_id&quot;: &quot;L0019&quot;
+  },
+  {
+    &quot;ts&quot;: &quot;2026-11-11T06:40:00Z&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;component&quot;: &quot;fleet_publish&quot;,
+    &quot;ledger_id&quot;: &quot;L0001&quot;
+  }
+]</pre></details></section>
+    <section><h2>Evidence records</h2><details id="L0001"><summary>L0001 · alerts · fleet_publish · 2026-11-11T06:40:00Z</summary>
+                <pre>{
+  &quot;name&quot;: &quot;duration_s_alert&quot;,
+  &quot;summary&quot;: &quot;duration_s alert on fleet_publish&quot;
+}</pre><small>SHA-256 f0b28ee8c630caf712b12199b90c7f5b3caf61a0f8c56b6d4f51c74cb019f706</small></details><details id="L0003"><summary>L0003 · runs · fleet_transform · 2026-11-11T06:01:00Z</summary>
+                <pre>{
+  &quot;criticality&quot;: &quot;medium&quot;,
+  &quot;inputs&quot;: [
+    &quot;stg.fleet&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;core.fleet&quot;
+  ],
+  &quot;sla_deadline&quot;: &quot;2026-11-11T08:00:00Z&quot;,
+  &quot;status&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 476511169985ef566ccb73b1f5ae11143fedfe8dad7ef276c8d3ff959cc8da86</small></details><details id="L0004"><summary>L0004 · runs · fleet_publish · 2026-11-11T06:02:00Z</summary>
+                <pre>{
+  &quot;criticality&quot;: &quot;high&quot;,
+  &quot;inputs&quot;: [
+    &quot;core.fleet&quot;
+  ],
+  &quot;outputs&quot;: [
+    &quot;mart.fleet&quot;
+  ],
+  &quot;sla_deadline&quot;: &quot;2026-11-11T08:00:00Z&quot;,
+  &quot;status&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 32bd36f79590b222e8387008267165194b7765d38dbe63175850c93772f4e2b7</small></details><details id="L0006"><summary>L0006 · orchestrator · fleet_transform · 2026-11-11T06:02:00Z</summary>
+                <pre>{
+  &quot;detail&quot;: &quot;run finished&quot;,
+  &quot;state&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 e63f3fc8ad62db9831a9c409d87c015f4c80d6662838b2607feea77fd4d39b6f</small></details><details id="L0007"><summary>L0007 · orchestrator · fleet_publish · 2026-11-11T06:03:00Z</summary>
+                <pre>{
+  &quot;detail&quot;: &quot;run finished&quot;,
+  &quot;state&quot;: &quot;failed&quot;
+}</pre><small>SHA-256 bca763dcfb6c432d1f7279f74ba7325aeef731818d4aa77b951f942315fb7955</small></details><details id="L0018"><summary>L0018 · metrics · fleet_transform · 2026-11-11T06:10:00Z</summary>
+                <pre>{
+  &quot;name&quot;: &quot;duration_s&quot;,
+  &quot;value&quot;: 2400
+}</pre><small>SHA-256 1e3eb587268a05a76956a53f2ef9e3689ac17539a6be469334e691691ee8955a</small></details><details id="L0019"><summary>L0019 · metrics · fleet_transform · 2026-11-11T06:30:00Z</summary>
+                <pre>{
+  &quot;name&quot;: &quot;duration_s&quot;,
+  &quot;value&quot;: 2400
+}</pre><small>SHA-256 14cb2dab1042d8aac7ffaac547c18b01e7440829be1b4a9360de9c255e508560</small></details><details id="L0024"><summary>L0024 · logs · fleet_transform · 2026-11-11T06:05:00Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;Slot contention: query queued, resources exhausted&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 39ffa4e4252c9f9992fb1e30144e2e4a70e3c1c41862d834307f2c9d5b6678b7</small></details><details id="L0025"><summary>L0025 · logs · fleet_publish · 2026-11-11T06:20:00Z</summary>
+                <pre>{
+  &quot;message&quot;: &quot;upstream_failed: dependency did not complete&quot;,
+  &quot;severity&quot;: &quot;ERROR&quot;
+}</pre><small>SHA-256 dd7096a846584ab427d3687203867af89639f6098a0ef27b6c8faf4311dbf28e</small></details><details id="L0027"><summary>L0027 · config · fleet_ingest · 2026-11-10T04:00:00Z</summary>
+                <pre>{
+  &quot;actor&quot;: &quot;[REDACTED]&quot;,
+  &quot;key&quot;: &quot;owner&quot;,
+  &quot;new&quot;: &quot;team-b&quot;,
+  &quot;old&quot;: &quot;team-a&quot;,
+  &quot;resource&quot;: &quot;labels&quot;
+}</pre><small>SHA-256 728a2108673bf8690f2a29199b52d30d21816f216852d1af5b3ee4533a88f034</small></details><details id="L0028"><summary>L0028 · config · fleet_transform · 2026-11-11T04:00:00Z</summary>
+                <pre>{
+  &quot;actor&quot;: &quot;[REDACTED]&quot;,
+  &quot;key&quot;: &quot;slot_capacity&quot;,
+  &quot;new&quot;: &quot;50&quot;,
+  &quot;old&quot;: &quot;500&quot;,
+  &quot;resource&quot;: &quot;bq_reservation&quot;
+}</pre><small>SHA-256 d15bd8e347f2027d8ef9090633255b6af07aee3a7ea7fc94647c84f407725bee</small></details></section>
+    <section><h2>Human review</h2><p>Approve the diagnosis, reject it or request more evidence outside this report. No change has been applied.</p>
+    <details><summary>Advisory information · NOT APPLIED</summary><pre>{
+  &quot;status&quot;: &quot;NOT APPLIED&quot;,
+  &quot;proposed_change&quot;: &quot;Restore bq_reservation.slot_capacity on fleet_transform through IaC.\nProposed change (not applied):\n- 50\n+ 500&quot;,
+  &quot;files_or_config&quot;: [
+    &quot;fleet_transform: bq_reservation.slot_capacity&quot;
+  ],
+  &quot;risk&quot;: &quot;Capacity changes affect cost and other workloads.&quot;,
+  &quot;impact&quot;: &quot;fleet_transform and 1 downstream job(s): fleet_publish&quot;,
+  &quot;validation_plan&quot;: &quot;In staging, apply the proposal and re-run fleet_transform, then fleet_publish. Check service health and latency after the change. Confirm the original symptom is gone.&quot;,
+  &quot;rollback&quot;: &quot;Set bq_reservation.slot_capacity back to 50.&quot;
+}</pre></details>
+    <details><summary>Run settings, usage and full trace</summary><pre>{
+  &quot;models&quot;: [],
+  &quot;tokens&quot;: {
+    &quot;input&quot;: 0,
+    &quot;output&quot;: 0
+  },
+  &quot;tool_calls&quot;: 9,
+  &quot;wall_clock_s&quot;: 0.027,
+  &quot;model_calls&quot;: 0,
+  &quot;mode&quot;: &quot;deterministic&quot;,
+  &quot;token_accounting&quot;: &quot;no_provider_meter&quot;
+}</pre><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;alerts&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0001&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;runs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0002&quot;,
+      &quot;L0003&quot;,
+      &quot;L0004&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;orchestrator&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0005&quot;,
+      &quot;L0006&quot;,
+      &quot;L0007&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;metrics&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0008&quot;,
+      &quot;L0009&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;,
+      &quot;L0013&quot;,
+      &quot;L0014&quot;,
+      &quot;L0015&quot;,
+      &quot;L0016&quot;,
+      &quot;L0017&quot;,
+      &quot;L0018&quot;,
+      &quot;L0019&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;logs&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0020&quot;,
+      &quot;L0021&quot;,
+      &quot;L0022&quot;,
+      &quot;L0023&quot;,
+      &quot;L0024&quot;,
+      &quot;L0025&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;git&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0026&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;action&quot;: &quot;query&quot;,
+    &quot;source&quot;: &quot;config&quot;,
+    &quot;params&quot;: {
+      &quot;until&quot;: &quot;2026-11-11T06:40:00Z&quot;
+    },
+    &quot;ledger_ids&quot;: [
+      &quot;L0027&quot;,
+      &quot;L0028&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;action&quot;: &quot;group_alerts&quot;,
+    &quot;groups&quot;: [
+      [
+        &quot;L0001&quot;
+      ]
+    ],
+    &quot;selected&quot;: [
+      &quot;L0001&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 9,
+    &quot;action&quot;: &quot;classify&quot;,
+    &quot;component&quot;: &quot;fleet_transform&quot;,
+    &quot;scores&quot;: {
+      &quot;api_dependency&quot;: 0,
+      &quot;app_code&quot;: 0,
+      &quot;auth_connectivity&quot;: 2,
+      &quot;data_quality&quot;: 0,
+      &quot;gcp_service&quot;: 6,
+      &quot;generic&quot;: 0,
+      &quot;infra_config&quot;: 0,
+      &quot;pipeline_failure&quot;: 1,
+      &quot;schema_contract&quot;: 0,
+      &quot;sql_transform&quot;: 0
+    },
+    &quot;chosen&quot;: &quot;gcp_service&quot;
+  },
+  {
+    &quot;step&quot;: 10,
+    &quot;action&quot;: &quot;playbook_context&quot;,
+    &quot;domain&quot;: &quot;gcp_service&quot;,
+    &quot;ledger_ids&quot;: [
+      &quot;L0008&quot;,
+      &quot;L0009&quot;,
+      &quot;L0010&quot;,
+      &quot;L0011&quot;,
+      &quot;L0012&quot;,
+      &quot;L0013&quot;,
+      &quot;L0014&quot;,
+      &quot;L0015&quot;,
+      &quot;L0016&quot;,
+      &quot;L0017&quot;,
+      &quot;L0018&quot;,
+      &quot;L0019&quot;,
+      &quot;L0020&quot;,
+      &quot;L0021&quot;,
+      &quot;L0024&quot;,
+      &quot;L0027&quot;,
+      &quot;L0028&quot;
+    ],
+    &quot;expected_sources&quot;: [
+      &quot;logs&quot;,
+      &quot;config&quot;,
+      &quot;metrics&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 11,
+    &quot;action&quot;: &quot;round&quot;,
+    &quot;number&quot;: 1,
+    &quot;window_hours&quot;: 24,
+    &quot;candidates&quot;: [
+      &quot;L0028&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 12,
+    &quot;action&quot;: &quot;hypothesis&quot;,
+    &quot;id&quot;: &quot;H1&quot;,
+    &quot;status&quot;: &quot;supported&quot;,
+    &quot;confidence&quot;: 0.9,
+    &quot;reasons&quot;: [
+      &quot;precedes first symptom&quot;,
+      &quot;error text shares terms with the change: slot&quot;,
+      &quot;change and errors fit the same failure class&quot;,
+      &quot;only change in scope&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 13,
+    &quot;action&quot;: &quot;loop&quot;,
+    &quot;reason&quot;: &quot;checking competing and older changes; widening to 72h&quot;
+  },
+  {
+    &quot;step&quot;: 14,
+    &quot;action&quot;: &quot;round&quot;,
+    &quot;number&quot;: 2,
+    &quot;window_hours&quot;: 72,
+    &quot;candidates&quot;: [
+      &quot;L0027&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 15,
+    &quot;action&quot;: &quot;hypothesis&quot;,
+    &quot;id&quot;: &quot;H2&quot;,
+    &quot;status&quot;: &quot;inconclusive&quot;,
+    &quot;confidence&quot;: 0.1,
+    &quot;reasons&quot;: [
+      &quot;precedes first symptom&quot;,
+      &quot;more than 24h old&quot;
+    ]
+  }
+]</pre></details></section>
+    <footer><small>SignalTrace · Level 01</small><small>0 planner turns · 0 model calls · 9 evidence reads · 0.027 s</small></footer>
+    </main></body></html>

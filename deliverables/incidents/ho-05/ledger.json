@@ -1,0 +1,119 @@
+[
+ {
+  "id": "L0001",
+  "source": "alerts",
+  "query": {
+   "source": "alerts",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.341214+00:00",
+  "sha256": "a500683ffdcd73ec2bba8d64723a6bf4e7c1cea2a049b00528b504ff8b58d678",
+  "content": "{\"component\": \"vault_serve\", \"data\": {\"name\": \"job_alert\", \"summary\": \"alert on vault_serve\"}, \"source\": \"alerts\", \"ts\": \"2026-11-11T06:40:00Z\"}"
+ },
+ {
+  "id": "L0002",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.343907+00:00",
+  "sha256": "e0b7273406fa16e76d6b531499e687416375c5d74fdb9c4e94102ac5844136c9",
+  "content": "{\"component\": \"vault_load\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"src.vault\"], \"outputs\": [\"tmp.vault\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:00:00Z\"}"
+ },
+ {
+  "id": "L0003",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.344325+00:00",
+  "sha256": "2996cedb4384e23d294f2a69a80fcb89ba827111e81a8a71dc0949cd76d354ed",
+  "content": "{\"component\": \"vault_model\", \"data\": {\"criticality\": \"medium\", \"inputs\": [\"tmp.vault\"], \"outputs\": [\"dw.vault\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:01:00Z\"}"
+ },
+ {
+  "id": "L0004",
+  "source": "runs",
+  "query": {
+   "source": "runs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.344504+00:00",
+  "sha256": "651fbbb962d7f29d45d6528a6952fd78540d7608cc9ed832ca6cfe0c6b20405d",
+  "content": "{\"component\": \"vault_serve\", \"data\": {\"criticality\": \"high\", \"inputs\": [\"dw.vault\"], \"outputs\": [\"rpt.vault\"], \"sla_deadline\": \"2026-11-11T08:00:00Z\", \"status\": \"failed\"}, \"source\": \"runs\", \"ts\": \"2026-11-11T06:02:00Z\"}"
+ },
+ {
+  "id": "L0005",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.346171+00:00",
+  "sha256": "3c0c99e6032a20d38b54f788673e38d92244e598dcf9ae34cea8b9ed4536d280",
+  "content": "{\"component\": \"vault_load\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:00:00Z\"}"
+ },
+ {
+  "id": "L0006",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.346314+00:00",
+  "sha256": "d045793eedbbb972ae0382e5a9a437099b734d4689a3dc69da53bad175210563",
+  "content": "{\"component\": \"vault_model\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:01:00Z\"}"
+ },
+ {
+  "id": "L0007",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.346416+00:00",
+  "sha256": "90a14f00cb7796bee4ff72ba66f1b03938d004752a051a0ea3c0d2933415abce",
+  "content": "{\"component\": \"vault_serve\", \"data\": {\"message\": \"step started\", \"severity\": \"INFO\"}, \"source\": \"logs\", \"ts\": \"2026-11-10T08:02:00Z\"}"
+ },
+ {
+  "id": "L0008",
+  "source": "logs",
+  "query": {
+   "source": "logs",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.346542+00:00",
+  "sha256": "3a575687f9e8bb6d7c4becb7f3b42daadfdfab6a06a665906fed0da18e512bca",
+  "content": "{\"component\": \"vault_load\", \"data\": {\"message\": \"handshake rejected: certificate no longer valid\", \"severity\": \"ERROR\"}, \"source\": \"logs\", \"ts\": \"2026-11-11T06:05:00Z\"}"
+ },
+ {
+  "id": "L0009",
+  "source": "config",
+  "query": {
+   "source": "config",
+   "params": {
+    "until": "2026-11-11T06:40:00Z"
+   }
+  },
+  "timestamp": "2026-12-23T14:27:29.348210+00:00",
+  "sha256": "8ad15b91c7986e6826510d25a8e7bccf26516d5924780a7fd1c92c57bab5cec1",
+  "content": "{\"component\": \"vault_load\", \"data\": {\"actor\": \"[REDACTED]\", \"key\": \"certificate\", \"new\": \"previous\", \"old\": \"current\", \"resource\": \"tls_bundle\"}, \"source\": \"config\", \"ts\": \"2026-11-11T03:00:00Z\"}"
+ }
+]

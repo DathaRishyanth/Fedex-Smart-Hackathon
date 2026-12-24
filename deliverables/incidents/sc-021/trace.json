@@ -1,0 +1,109 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "orchestrator",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0005",
+   "L0006",
+   "L0007"
+  ]
+ },
+ {
+  "step": 4,
+  "action": "query",
+  "source": "metrics",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0008",
+   "L0009",
+   "L0010",
+   "L0011",
+   "L0012",
+   "L0013",
+   "L0014",
+   "L0015",
+   "L0016",
+   "L0017",
+   "L0018",
+   "L0019"
+  ]
+ },
+ {
+  "step": 5,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0020",
+   "L0021",
+   "L0022",
+   "L0023"
+  ]
+ },
+ {
+  "step": 6,
+  "action": "query",
+  "source": "git",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0024"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "query",
+  "source": "config",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0025"
+  ]
+ },
+ {
+  "step": 8,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ }
+]
