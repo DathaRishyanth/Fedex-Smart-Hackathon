@@ -1,0 +1,150 @@
+{
+ "incident_id": "INC-5eff322a",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on meter_serve",
+ "is_real_incident": true,
+ "failure_domain": "data_quality",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "meter_model",
+ "downstream_impact": [
+  "meter_serve"
+ ],
+ "observed_downstream_impact": [
+  "meter_serve"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "meter_load",
+ "timeline": [
+  {
+   "ts": "2026-11-11T03:00:00Z",
+   "source": "git",
+   "component": "meter_load",
+   "ledger_id": "L0009"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "meter_model",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "meter_serve",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "meter_model",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "meter_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: commit 'store distance_km in metres' on meter_load preceded and is linked to: error log, failed run on meter_model",
+  "causal_chain": [
+   {
+    "statement": "A git change preceded the first symptom on meter_load at 2026-11-11T03:00:00Z: store distance_km in metres (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0009"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "meter_model first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0003",
+     "L0008"
+    ]
+   },
+   {
+    "statement": "downstream meter_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004"
+    ]
+   },
+   {
+    "statement": "alert received: alert on meter_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: commit 'store distance_km in metres' on meter_load preceded and is linked to: error log, failed run on meter_model",
+    "ledger_ids": [
+     "L0009",
+     "L0008"
+    ]
+   }
+  ],
+  "confidence": 0.75,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: distance, distance_km; only change in scope"
+ },
+ "symptom": "alert on meter_serve",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0008",
+  "L0009"
+ ],
+ "missing_evidence": [],
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.015,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json",
+ "remediation": {
+  "status": "NOT APPLIED",
+  "kind": "code",
+  "files_or_config": [
+   "meter_load / commit d4b12f6766"
+  ],
+  "impact": "Review scope: meter_load, meter_model, meter_serve. Observed downstream symptoms: meter_serve. Other dependencies are potential exposure only.",
+  "evidence_ids": [
+   "L0009",
+   "L0008"
+  ],
+  "prerequisites": [
+   "Verify the cited version against current state and capture a restore point. Stop on drift.",
+   "Resolve the cited revision to its repository and affected path before editing. No path was supplied."
+  ],
+  "proposed_change": "Restore only the implicated behavior in meter_load / commit d4b12f6766. Preserve unrelated edits and compare with the last passing revision.\nPrior fragment for comparison only: km",
+  "risk": "Reprocessing can duplicate records or change the meaning of historical values. A reversal can break consumers that depend on the newer behavior.",
+  "validation_plan": "Reproduce the failure in isolation. Run the check against past good and bad batches. Compare the same failed input and a passing control before and after the proposed edit. Check meter_load, meter_model, meter_serve for successful runs, correct totals, no duplicates and on-time delivery. Reject on any regression. Compare the failing input with a known-good batch for counts, units, key uniqueness and required fields. Ask the producer to explain any difference.",
+  "rollback": "Discard the candidate if tests regress. For a separately released change, restore the saved pre-fix build and reconcile any outputs produced since that release."
+ }
+}

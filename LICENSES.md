@@ -1,5 +1,5 @@
 # Dependencies
-Runtime: jsonschema 4.26.0 (MIT), jsonschema-specifications 2025.9.1 (MIT), referencing 0.37.0 (MIT), rpds-py 2026.9.1 (MIT), attrs 26.1.0 (MIT), typing_extensions 4.16.0 (PSF-2.0).
+Runtime: jsonschema 4.26.0 (MIT), jsonschema-specifications 2025.9.1 (MIT), referencing 0.37.0 (MIT), rpds-py 2026.12.2 (MIT), attrs 26.1.0 (MIT), typing_extensions 4.16.0 (PSF-2.0).
 Dev: pytest 9.0.2 (MIT), pluggy 1.7.0 (MIT), iniconfig 2.3.1 (MIT), packaging 26.4 (Apache-2.0 OR BSD-2-Clause), Pygments 2.21.1 (BSD-2-Clause).
 Build: setuptools (MIT). Only the direct dependencies are pinned; transitive versions are as installed when this was written.
 
@@ -11,3 +11,5 @@ Build: setuptools (MIT). Only the direct dependencies are pinned; transitive ver
 ## Provenance
 
 SignalTrace builds on the team's earlier integrated incident-agent and SignalTrace implementations. AI-assisted development was used for code, tests, packaging and documentation. Local Qwen inference is the runtime used by the CPU demonstration. The bundled fixtures are synthetic. No license for third-party material is changed by this package.
+
+The design PDF embeds subsets of Inter (SIL Open Font License 1.1). See docs/Inter-OFL.txt. ReportLab was used to typeset the document and is not required at runtime.

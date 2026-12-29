@@ -23,8 +23,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Correct or revert the transformation query.",
-  "risk": "Already-written rows stay wrong until a human backfills.",
+  "risk": "A correction may leave stale or duplicated rows in prior partitions.",
   "validation_plan": "Run the query on a sample and check keys and counts.",
-  "rollback": "Revert to the previous query."
+  "rollback": "Revert to the previous query.",
+  "investigation": "Compare join keys, nulls and per-key cardinality on the same input in the previous and current queries."
  }
 }

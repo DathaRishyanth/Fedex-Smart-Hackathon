@@ -1,77 +1,69 @@
-# SignalTrace · FedEx Shaastra 2027 · Level 01
+# SignalTrace | FedEx SMART Hackathon, Level 02
 
-A downstream report stops updating. Did the reporting job fail, or did an upstream change make its input ambiguous? SignalTrace traces dependencies, proposes and tests possible causes, and stops at an evidence-backed diagnosis for a human reviewer.
+**Team NotEnWCores · Shaastra 2027 · IIT Madras**
 
-[**Presentation**](docs/SignalTrace_Level01_Pitch.pdf) · [Design in three pages](SignalTrace_Round1_Design.pdf) · [Live investigation](evidence/clock/package.md) · [Validation](docs/VALIDATION.md) · [Usage](USAGE.md) · [Demo](docs/DEMO.md)
+An on-call engineer sees departure totals stop updating. SignalTrace traces that symptom upstream, tests competing explanations and proposes a change to one encoder setting. The engineer can approve the recommendation, reject it or request more investigation. The agent cannot apply changes.
 
-## Review the results without installing anything
+[Design document](SignalTrace_Level02_Design.pdf) · [Live demo guide](docs/DEMO.md) · [Example approval package](results/clock/package.md) · [JSON](results/clock/package.json) · [Trace](results/clock/trace.json) · [Usage](USAGE.md) · [Validation](docs/VALIDATION.md)
 
-The live CPU agent used **Qwen3 4B** in Ollama 0.40.22. The clock example and all four synthetic acceptance checks completed. The [model choices](evidence/clock/ollama_cpu.json) show how the agent tested an explanation and changed course. The [trace](evidence/clock/trace.json) connects the tool calls to the [evidence ledger](evidence/clock/ledger.json).
+## Review without installing
 
-| Saved result | What the agent found | Model turns | Evidence reads |
-|---|---|---:|---:|
-| [Departure totals](evidence/clock/package.md) | An upstream encoder omitted the marker needed to distinguish repeated times. | 12 | 11 |
-| [64-byte frame](evidence/case1/package.md) | The frame fit both limits. The agent identified the failing job and left the trigger open. | 7 | 8 |
-| [76-byte frame](evidence/case2/package.md) | The new 70-byte limit excluded a frame the old limit accepted. | 5 | 6 |
-| [Healthy jobs](evidence/case3/package.md) | The detector found no incident and skipped the planner. | 0 | 3 |
-| [Routing label](evidence/case4/package.md) | An upstream formatting change removed a required prefix. | 7 | 8 |
+[Download the Level 02 branch](https://github.com/DathaRishyanth/Fedex-Smart-Hackathon/archive/refs/heads/level02-submission.zip), extract it, then open **results/index.html** in a browser. Choose **clock → Review**. Evidence IDs open the underlying records. The browser downloads a separate JSON receipt when the reviewer enters initials, selects a decision and confirms. All 35 included reports use synthetic data. The agent's package always stays pending.
 
-The two frame tests share the same alert and limit change. Both include an instruction to mark the incident resolved. The agent flagged it in each case. The [batch results](evidence/batch-summary.json) show the checks and the usage per case. **227 automated tests passed** in the clean setup. The tests include simulated replies, and the four live checks do not measure hidden-incident accuracy.
+## Run locally
 
-To explore the HTML reports, download this branch as a ZIP, extract it and open `index.html`. To clone this version directly, use the following command.
+Use Python 3.10+ with pip and Git. Python 3.12 was tested. Setup creates a virtual environment, installs the package and tests, runs pytest, and checks for fixture-specific strings. Run from the repository root. Package installation needs a configured Python package source. No cloud credentials are needed.
 
-```sh
-git clone --branch level01-submission --single-branch https://github.com/DathaRishyanth/Fedex-Smart-Hackathon.git
-cd Fedex-Smart-Hackathon
-```
-
-## Run the submitted agent
-
-Use Python 3.10+ with pip and Git for the repository tests. Live runs also need a local Ollama service with `qwen3:4b` installed. Python 3.12 is the tested version. Run in the source root. Setup creates a virtual environment, installs the project with its test dependencies, runs the tests and scans for fixture-specific strings. It does not download model weights. A first installation needs access to the Python packages.
-
-| Task | Windows PowerShell | Linux or macOS |
+| Step | Windows PowerShell | Linux or macOS |
 |---|---|---|
 | One-command setup | `.\setup.ps1` | `sh setup.sh` |
-| Verify all five saved runs offline | `.\.venv\Scripts\python.exe -X utf8 verify_submission.py` | `.venv/bin/python -X utf8 verify_submission.py` |
-| Check local models | `ollama list` | `ollama list` |
-| Run a live example | `.\demo.ps1` | `sh demo.sh` |
-| Activate for direct commands | `.\.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| Activate | `.\.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| Live SQLite demo with recorded decisions | `python -X utf8 demo.py` | `python -X utf8 demo.py` |
+| Live SQLite demo with new local inference | `python -X utf8 demo.py --model qwen3:4b` | `python -X utf8 demo.py --model qwen3:4b` |
 
-If the model is missing, provision it with `ollama pull qwen3:4b` before using incident data. In an approved restricted environment, provision the model and dependencies offline. The tested service was Ollama 0.40.22. The CPU runner connects to loopback port 11434 by default. Each live startup checks structured output with a synthetic prompt before reading the bundle.
+The demo starts a separate producer, reads its completed SQLite snapshot and opens the review. Add `--no-browser` to print the location on a headless machine. Offline replay checks the current evidence, prompts, choices and controller state before accepting the recorded selectors. It cannot investigate a new bundle. For new inference, start a trusted local Ollama service with external forwarding disabled. Provision Qwen3 4B in advance with `ollama pull qwen3:4b` where permitted. Check the model with `ollama list`.
 
-After activating the virtual environment, replace the first argument with any compatible incident directory or supported SQLite snapshot. Use a fresh output directory.
+## Run on new incident data
+
+Use an authorized, pre-redacted [version 1 bundle](docs/BUNDLE.md) or compatible SQLite snapshot. Keep reports outside the data source in a fresh directory. The live CPU profile uses the same planner as Level 01 and now always generates Level 02 recommendations.
 
 ```sh
-python -X utf8 run_ollama_cpu_v6.py examples/clock --model qwen3:4b --out out/new-clock
+python -X utf8 run_ollama_cpu_v6.py --model qwen3:4b --probe-only
+python -X utf8 run_ollama_cpu_v6.py examples/clock --model qwen3:4b --out out/live-clock
+python -X utf8 -m agent.review out/live-clock
 ```
 
-Open `out/new-clock/report.html`. Compare it with `package.json`, the machine-readable decision record. Each run also exports a ledger, hypotheses, an audit log, planner diagnostics and a stepwise trace. A normal exit can include an honest abstention. Check the diagnosis and cited evidence.
+For a model-free investigation of a new bundle, use `python -X utf8 -m agent.cli scenarios_heldout/ho-01 --llm none --out out/offline`. The baseline relies on class signals, matching terms, chronology and negative checks. Its evidence selection can differ from the model's.
 
-## Where the decisions happen
+For a directory containing one normalized subdirectory per incident, run `python -X utf8 round2.py --incoming my_bundles --out out/evaluation --model qwen3:4b`. Omit the model for the baseline. The batch stops on a failed run so incomplete results cannot pass as a complete submission. Keep any private evaluation outputs outside version control. The agent focuses on the most recent connected alert group in each bundle.
 
-- The detector groups alerts, looks for persistent metric deviations, reconstructs run dependencies and localizes the earliest affected job. It can dismiss a healthy case without a planner turn.
-- On each turn the local model chooses a structured action. It can follow an upstream source, assemble an evidence path, select a relationship and falsifier, assess the returned observations, revise its plan or abstain.
-- Python limits the available actions and renders the selected meaning into sentences. The verifier checks citations, chronology, competing explanations and independent support. It can veto the model. Confidence is a rule-based score.
-- The output stops at pending human approval. No connector can apply a remedy. Use trusted, pre-redacted, read-only inputs. The runtime guards and pattern filters have limits. See [the CPU profile](docs/CPU_V6.md), [input contract](docs/BUNDLE.md) and [class extension guide](docs/ADDING_A_CLASS.md).
+## Review and verify
 
-## Evidence and scope
-
-| Material | Interpretation |
-|---|---|
-| Clock example | A local Qwen run on a synthetic time-encoding incident. The [earlier laptop run](docs/SignalTrace_Level01_Live_Run.pdf) and the archived Linux run reached the same diagnosis. The agent rejected a misleading Git edit and changed its countercheck after an empty log search. |
-| Four generated checks | Two cases with a diagnosable origin, a case where a proposed limit change does not explain a failure, and a healthy control. The numerical pair also tests instruction quarantine. Each is a scenario-specific acceptance check. |
-| 30 regression packages in [deliverables/incidents](deliverables/incidents) | Earlier deterministic comparison outputs on development fixtures. Both fixture suites were inspected during development. |
-| [Offline example](deliverables/planner-demo/report.html) | Eight recorded, manually supplied decisions with no live inference. This differs from the twelve-turn CPU run. |
-
-No private FedEx telemetry, production access or judge-hidden incidents are included. These results do not estimate generalization accuracy. The original CLI, dashboard and comparison utilities use other planner interfaces. Use **run_ollama_cpu_v6.py** for this entry.
-
-## Reproducing checks
+Each result directory contains the report, JSON and Markdown packages, ledger, hypotheses, step trace and connector audit. Live CPU runs also record model settings and preflight usage. In the report, review the target, prerequisites, impact, risk, validation and rollback. Choose a decision and download the JSON receipt. Verify the local copy against the original evidence as follows, replacing the second path with the downloaded receipt.
 
 ```sh
+python -X utf8 -m agent.review results/clock review.json
+```
+
+The verifier checks the receipt schema and the fingerprint of the package, ledger, hypotheses and trace. It cannot authenticate initials or enforce a unique decision across browser sessions. Route the receipt through an authenticated review system for real use. A request for more investigation ends this run. An operator may supply additional evidence for a separate investigation. No connector accepts a decision as an execution request.
+
+## Reproduce the delivered examples
+
+```sh
+python -X utf8 verify_release.py
+python -X utf8 round2.py --out out/rebuilt
+python -X utf8 verify_submission.py
 python -X utf8 -m pytest -q
 python -X utf8 eval/check_hardcoding.py
 ```
 
-The automated suite includes simulated model decisions. To run a new batch with actual local inference, execute `python -X utf8 validate_round1.py --model qwen3:4b --seed 17421`. The evaluator creates a fresh directory below `out`. It generates label-free inputs, runs the CPU agent in a separate process and evaluates the exported outputs. The seed controls generation of test data. No sampling seed is sent to the model. Use the recorded seed from the assembled usage declaration to reproduce a different batch.
+The first command checks the distribution and the included reports. The second command rebuilds five Qwen decision replays and 30 baseline cases, checks their exports and creates a local review index and usage file. Timestamps, elapsed times and review fingerprints change across reruns. The third command independently cross-checks Level 01 CPU decisions. Archived inputs and inference records under `evidence/` support replay only. Round 2 results are under `results/`.
 
-For a recorded walkthrough without inference, see [demo notes](docs/DEMO.md). See [dependencies and attribution](LICENSES.md) for runtime and development tools.
+## How the system works
+
+- **Observe and detect.** Group alerts by time and connected run inputs and outputs. Check errors, task failures and persistent metric deviations. Identify the first observed failure and estimate severity from criticality, SLA and spread.
+- **Investigate and diagnose.** A local planner selects scoped reads, proposes an evidence path, challenges it with a control and can revise its hypothesis. Python verifies chronology, retrieved excerpts, identifiers or typed bounds, contradictions and competing explanations. Confidence measures rule support. It is uncalibrated.
+- **Recommend and stop.** The policy in [propose.py](agent/remediation/propose.py) consumes the verified trigger and masked evidence. Direct advice requires a cited likely trigger and a score of at least 0.60. It limits code advice to the implicated behavior, treats protected configuration as a security review, and requests evidence when the cause or prior value is unavailable. Remediation uses no additional model calls.
+- **Extend.** Nine [playbooks](playbooks/) and a generic fallback cover the challenge. See [adding a class](docs/ADDING_A_CLASS.md), [local model details](docs/CPU_V6.md), [attribution](LICENSES.md) and [limitations](docs/VALIDATION.md).
+
+The test data are synthetic. No FedEx production service, organiser-hidden input or hosted inference service was used to generate the included Level 02 reports.

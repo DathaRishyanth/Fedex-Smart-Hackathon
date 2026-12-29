@@ -1,0 +1,9 @@
+{"t": 1798562468.6259928, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.627437, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.629032, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6310704, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6358016, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6386852, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6400099, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6458278, "action": "query", "target": "logs {'component': 'crm_ingest', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798562468.647875, "action": "query", "target": "logs {'component': 'crm_ingest', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

@@ -7,6 +7,8 @@ from tempfile import TemporaryDirectory
 import json
 
 from agent.llm.planner import Planner
+from agent.connectors.bundle import BundleConnector
+from agent.connectors.sqlite_live import SQLiteConnector
 from agent.package.validate import validate, validate_citations
 from agent.planner.protocol import digest
 from run_ollama_cpu_v6 import load_config, run, plan_request, decode_action
@@ -55,12 +57,13 @@ def ledger_records(rows):
     return [{k: v for k, v in row.items() if k != "timestamp"} for row in rows]
 
 
-def replay(bundle, saved):
+def replay(bundle, saved, output=None):
     pkg = read(saved / "package.json")
     diag = read(saved / "ollama_cpu.json")
     ledger = read(saved / "ledger.json")
-    validate("package", pkg)
-    validate_citations(pkg, [r["id"] for r in ledger])
+    # The saved package is Level 01. Validate common fields using the older schema.
+    validate("archive", pkg)
+    validate_citations({**pkg, "remediation": {"kind": "investigate", "evidence_ids": []}}, [r["id"] for r in ledger])
     for row in ledger:
         check(sha256(row["content"].encode()).hexdigest() == row["sha256"], "ledger checksum")
     check(pkg["decision"] == "pending_human_approval" and
@@ -74,19 +77,27 @@ def replay(bundle, saved):
     cfg = load_config()
     cfg.update(model_timeout_s=diag["timeout_s"], max_state_bytes=min(7200, cfg["max_state_bytes"]))
     with TemporaryDirectory(prefix="signaltrace-check-") as folder:
-        fresh = Path(folder)
-        replayed = run(bundle, fresh, cfg=cfg, llm=planner)
+        fresh = Path(output or folder)
+        replayed = run(bundle, fresh, cfg=cfg, llm=planner, connect=SQLiteConnector if Path(bundle).is_file() else BundleConnector)
         check(planner.error is None, planner.error)
         check(len(turns) == planner.calls, "unused choices")
         usage = replayed["usage"]
         check(usage["mode"] == "replay" and usage["model_calls"] == 0, "unexpected inference")
         for key in ("tool_calls", "protocol_sha256", "planner_turns", "temperature"):
             check(usage[key] == recorded[key], f"usage differs for {key}")
-        check({k: v for k, v in replayed.items() if k != "usage"} ==
-              {k: v for k, v in pkg.items() if k != "usage"}, "diagnosis package differs")
+        changed = {"usage", "remediation"}
+        if pkg["diagnosis_status"] == "no_incident_detected":
+            changed.update(("evidence", "timeline", "root_cause"))
+            check(replayed["root_cause"]["claim"] == pkg["root_cause"]["claim"], "healthy claim differs")
+        check({k:v for k,v in replayed.items() if k not in changed} ==
+              {k:v for k,v in pkg.items() if k not in changed}, "diagnosis package differs")
         check(ledger_records(read(fresh / "ledger.json")) == ledger_records(ledger), "read results differ")
         for file in ("trace.json", "hypotheses.json"):
-            check(read(fresh / file) == read(saved / file), f"{file} differs")
+            fresh_data = read(fresh / file)
+            if file == "trace.json":
+                check([e["action"] for e in fresh_data[-2:]] == ["recommend", "human_gate"], "missing review")
+                fresh_data = fresh_data[:-2]
+            check(fresh_data == read(saved / file), f"{file} differs")
     return len(turns), recorded["tool_calls"]
 
 

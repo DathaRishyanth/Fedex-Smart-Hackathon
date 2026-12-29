@@ -1,0 +1,9 @@
+{"t": 1798562468.6740506, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6758966, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6775703, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6800094, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.685869, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.689786, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.6922889, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.7001278, "action": "query", "target": "logs {'component': 'search_transform', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798562468.7020278, "action": "query", "target": "logs {'component': 'search_transform', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

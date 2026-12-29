@@ -38,6 +38,17 @@ def validate_citations(package, ledger_ids):
     if interpretation and not any(link["statement"] == rc["claim"] and
                                   link["ledger_ids"] == interpretation["ledger_ids"] for link in rc["causal_chain"]):
         raise CitationError("interpretation is not tied to the selected claim")
+    if "remediation" not in package or "evidence_ids" not in package["remediation"]:
+        raise CitationError("missing recommendation evidence list")
+    plan = package["remediation"]
+    refs = set(plan["evidence_ids"])
+    if refs & {r["ledger_id"] for r in package["flagged_injections"]} or refs - set(package["evidence"]):
+        raise CitationError("uncited or quarantined remediation evidence")
+    if plan["kind"] in ("code", "configuration", "access_review"):
+        support = {i for c in rc["causal_chain"] if c["statement"] == rc["claim"] for i in c["ledger_ids"]}
+        if (package["diagnosis_status"] != "likely_trigger" or not refs or not refs <= support
+                or not plan["files_or_config"] or rc["confidence"] < 0.60):
+            raise CitationError("unsupported intervention")
     unknown = sorted(set(cited) - known)
     if unknown:
         raise CitationError(f"unknown ledger IDs: {unknown}")

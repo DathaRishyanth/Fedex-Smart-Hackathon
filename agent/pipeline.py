@@ -137,17 +137,6 @@ def investigate(connector, manifest, cfg, budget, trace, ledger, llm, history):
             if run_ids:
                 chain.insert(0, {"statement": f"Run inputs and outputs connect {cause} upstream of {component}.",
                                  "ledger_ids": run_ids})
-    if autonomous and component:
-        # Level 01 never constructs a patch from unverified model prose or a source sample.
-        remediation = propose(component, impacted, lineage, playbooks["generic"], None)
-        remediation["risk"] = "A plausible correlation can still be coincidental. Verify before changing any system."
-        remediation["proposed_change"] = "Review the evidence and request further investigation if necessary. No change proposed at Level 01."
-    elif component:
-        remediation = propose(component, impacted, lineage, playbooks[domain], verdict["confirmed"] if verdict else None)
-    else:
-        remediation = {"status": "NOT APPLIED", "proposed_change": "No change proposed; keep monitoring.", "files_or_config": [],
-                       "risk": "A real problem with no recorded symptom would be missed.", "impact": "none",
-                       "validation_plan": "Check that the signal returns to baseline.", "rollback": "nothing to roll back"}
     top = verdict["confirmed"] if verdict else None
     status = "proximate_only" if top and top.get("proximate") else ("likely_trigger" if top["candidate"]["shared"] else "possible_trigger") if top else "inconclusive" if component or stopped else "no_incident_detected"
     if not component and not items:
@@ -157,6 +146,11 @@ def investigate(connector, manifest, cfg, budget, trace, ledger, llm, history):
     if not component and selected_alerts and not any(r.source in ("metrics","runs","logs","orchestrator") and any(lineage.connected(r.component,a.component) for _,a in selected_alerts) for _,r in items):
         status = "insufficient_observations"
         missing.append("no related telemetry was retrieved for the alert")
+    if status == "no_incident_detected":
+        checked = [i for i, r in items if r.source in ("metrics", "runs", "logs", "orchestrator") and i not in flagged]
+        if checked:
+            chain.append({"statement": "No persistent failure detected in this window. Sample of checked observations shown.",
+                          "ledger_ids": checked[-12:]})
     usage = {"models": list(llm.models) if llm.calls > calls_before else [],
              "tokens": {k: llm.tokens[k] - tokens_before[k] for k in llm.tokens},
              "tool_calls": connector.calls, "wall_clock_s": round(budget.elapsed, 3),
@@ -170,7 +164,7 @@ def investigate(connector, manifest, cfg, budget, trace, ledger, llm, history):
             usage["model_calls"] = 0
             usage["models"] = []
     extra = {"model_interpretation": verdict["interpretation"]} if verdict and verdict.get("interpretation") else {}
-    return hypotheses, {**extra,
+    package = {**extra,
         "incident_id": manifest["incident_id"], "detected_at": manifest["detected_at"], "signal": signal,
         "is_real_incident": component is not None, "failure_domain": domain,
         "severity": {"level": level, "justification": why},
@@ -183,10 +177,19 @@ def investigate(connector, manifest, cfg, budget, trace, ledger, llm, history):
         "selected_alert_ids": signal_ids,
         "root_cause": {"claim": claim, "causal_chain": chain, "confidence": confidence, "confidence_basis": basis},
         "symptom": signal, "evidence": sorted({i for c in chain for i in c["ledger_ids"]}),
-        "missing_evidence": missing, "remediation": remediation, "decision": "pending_human_approval",
+        "missing_evidence": missing, "decision": "pending_human_approval",
         "flagged_injections": [{"ledger_id": i, "reason": flagged[i]} for i in sorted(flagged)],
         "usage": usage,
         "trace_path": "trace.json"}
+
+    candidate = top["candidate"]["lid"] if top and top.get("candidate") else None
+    plan = propose(package, candidate, ledger.rows, lineage, playbooks[domain])
+    package["remediation"] = plan
+    trace.add("recommend", kind=plan["kind"], ledger_ids=plan["evidence_ids"],
+              targets=plan["files_or_config"], prerequisites=plan["prerequisites"])
+    trace.add("human_gate", decision=package["decision"], status=plan["status"])
+    usage["wall_clock_s"] = round(budget.elapsed, 3)
+    return hypotheses, package
 
 def _quarantined_read(llm, cfg, texts, categories, flagged, trace):
     """Only the reader sees free text, masked and delimited, and only its validated fields come back."""

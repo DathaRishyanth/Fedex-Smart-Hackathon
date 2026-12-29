@@ -1,0 +1,218 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "orchestrator",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 4,
+  "action": "query",
+  "source": "metrics",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 5,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0005",
+   "L0006",
+   "L0007",
+   "L0008"
+  ]
+ },
+ {
+  "step": 6,
+  "action": "query",
+  "source": "git",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0009"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "query",
+  "source": "config",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0010"
+  ]
+ },
+ {
+  "step": 8,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 9,
+  "action": "classify",
+  "component": "parcel_load",
+  "scores": {
+   "api_dependency": 0,
+   "app_code": 0,
+   "auth_connectivity": 2,
+   "data_quality": 0,
+   "gcp_service": 4,
+   "generic": 0,
+   "infra_config": 0,
+   "pipeline_failure": 0,
+   "schema_contract": 7,
+   "sql_transform": 0
+  },
+  "chosen": "schema_contract"
+ },
+ {
+  "step": 10,
+  "action": "playbook_context",
+  "domain": "schema_contract",
+  "ledger_ids": [
+   "L0002",
+   "L0005",
+   "L0008",
+   "L0009"
+  ],
+  "expected_sources": [
+   "logs",
+   "git",
+   "runs"
+  ]
+ },
+ {
+  "step": 11,
+  "action": "round",
+  "number": 1,
+  "window_hours": 24,
+  "candidates": [
+   "L0009",
+   "L0010"
+  ]
+ },
+ {
+  "step": 12,
+  "action": "countercheck",
+  "source": "logs",
+  "params": {
+   "component": "parcel_load",
+   "until": "2026-11-11T02:00:00Z"
+  },
+  "ledger_ids": [
+   "L0005"
+  ],
+  "candidate": "L0009"
+ },
+ {
+  "step": 13,
+  "action": "hypothesis",
+  "id": "H1",
+  "status": "supported",
+  "confidence": 0.75,
+  "reasons": [
+   "precedes first symptom",
+   "error text shares terms with the change: code, region, region_code",
+   "change and errors fit the same failure class"
+  ]
+ },
+ {
+  "step": 14,
+  "action": "countercheck",
+  "source": "logs",
+  "params": {
+   "component": "parcel_load",
+   "until": "2026-11-11T05:00:00Z"
+  },
+  "ledger_ids": [
+   "L0005"
+  ],
+  "candidate": "L0010"
+ },
+ {
+  "step": 15,
+  "action": "hypothesis",
+  "id": "H2",
+  "status": "inconclusive",
+  "confidence": 0.3,
+  "reasons": [
+   "precedes first symptom"
+  ]
+ },
+ {
+  "step": 16,
+  "action": "loop",
+  "reason": "checking competing and older changes; widening to 72h"
+ },
+ {
+  "step": 17,
+  "action": "round",
+  "number": 2,
+  "window_hours": 72,
+  "candidates": []
+ },
+ {
+  "step": 18,
+  "action": "recommend",
+  "kind": "code",
+  "ledger_ids": [
+   "L0009",
+   "L0008"
+  ],
+  "targets": [
+   "parcel_load / commit f30c64e5c1"
+  ],
+  "prerequisites": [
+   "Verify the cited version against current state and capture a restore point. Stop on drift.",
+   "Resolve the cited revision to its repository and affected path before editing. No path was supplied."
+  ]
+ },
+ {
+  "step": 19,
+  "action": "human_gate",
+  "decision": "pending_human_approval",
+  "status": "NOT APPLIED"
+ }
+]

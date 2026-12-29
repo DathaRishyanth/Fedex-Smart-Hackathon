@@ -23,8 +23,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Quarantine bad input and add a validation check at ingestion.",
-  "risk": "Quarantining delays data.",
+  "risk": "Reprocessing can duplicate records or change the meaning of historical values.",
   "validation_plan": "Run the check against past good and bad batches.",
-  "rollback": "Remove the check."
+  "rollback": "Remove the check.",
+  "investigation": "Compare the failing input with a known-good batch for counts, units, key uniqueness and required fields. Ask the producer to explain any difference."
  }
 }

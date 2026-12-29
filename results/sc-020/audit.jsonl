@@ -1,0 +1,9 @@
+{"t": 1798562469.125621, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562469.1277857, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562469.1304018, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562469.1318474, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562469.13505, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562469.1373103, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562469.1385841, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562469.14238, "action": "query", "target": "logs {'component': 'trades_transform', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798562469.1457381, "action": "query", "target": "logs {'component': 'trades_transform', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

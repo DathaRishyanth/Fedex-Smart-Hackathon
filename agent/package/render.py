@@ -27,7 +27,7 @@ def render(p, rows):
     out += ["", "## Impact and plan", f"- Failure domain: {p['failure_domain']}",
             f"- Severity: {p['severity']['justification']}",
             f"- Potential downstream: {esc(', '.join(p['downstream_impact']) or 'none')}", f"- Observed downstream: {esc(', '.join(p.get('observed_downstream_impact', [])) or 'none')}", f"- Targets: {', '.join(rem['files_or_config']) or 'none'}",
-            f"- Risk: {rem['risk']}", f"- Validate: {rem['validation_plan']}", f"- Rollback: {rem['rollback']}", "", "## Evidence"]
+            f"- Remedy evidence: {', '.join(rem['evidence_ids']) or 'none'}", f"- Prerequisites: {esc(' '.join(rem['prerequisites']))}", f"- Scope: {esc(rem['impact'])}", f"- Risk: {esc(rem['risk'])}", f"- Validate: {esc(rem['validation_plan'])}", f"- Rollback: {esc(rem['rollback'])}", "", "## Evidence"]
     flagged = {f["ledger_id"] for f in p["flagged_injections"]}
     cited = set(p["evidence"]) | flagged
     for r in rows:

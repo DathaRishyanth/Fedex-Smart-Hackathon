@@ -1,0 +1,103 @@
+{
+ "incident_id": "case3",
+ "detected_at": "2026-09-12T12:05:00Z",
+ "signal": "no alert in bundle",
+ "is_real_incident": false,
+ "failure_domain": "generic",
+ "severity": {
+  "level": "NONE",
+  "justification": "no persistent anomaly, error log or failed run found"
+ },
+ "first_affected_component": null,
+ "downstream_impact": [],
+ "observed_downstream_impact": [],
+ "diagnosis_status": "no_incident_detected",
+ "suspected_cause_component": null,
+ "timeline": [
+  {
+   "ts": "2026-09-12T04:15:00Z",
+   "source": "runs",
+   "component": "composer_eb8c",
+   "ledger_id": "L0001"
+  },
+  {
+   "ts": "2026-09-12T04:30:00Z",
+   "source": "runs",
+   "component": "gate_eb8c",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-09-12T11:45:00Z",
+   "source": "runs",
+   "component": "composer_eb8c",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-09-12T12:00:00Z",
+   "source": "runs",
+   "component": "gate_eb8c",
+   "ledger_id": "L0004"
+  }
+ ],
+ "alert_groups": [],
+ "selected_alert_ids": [],
+ "root_cause": {
+  "claim": "not confirmed",
+  "causal_chain": [
+   {
+    "statement": "No persistent failure detected in this window. Sample of checked observations shown.",
+    "ledger_ids": [
+     "L0001",
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   }
+  ],
+  "confidence": 0.0,
+  "confidence_basis": "no affected component found"
+ },
+ "symptom": "no alert in bundle",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004"
+ ],
+ "missing_evidence": [],
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 3,
+  "wall_clock_s": 0.004,
+  "model_calls": 0,
+  "mode": "replay",
+  "token_accounting": "no_provider_meter",
+  "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "temperature": 0,
+  "planner_turns": 0
+ },
+ "trace_path": "trace.json",
+ "remediation": {
+  "status": "NOT APPLIED",
+  "kind": "monitor",
+  "files_or_config": [],
+  "impact": "Review scope: no localized component. Observed downstream symptoms: none recorded. Other dependencies are potential exposure only.",
+  "evidence_ids": [
+   "L0001",
+   "L0002",
+   "L0003",
+   "L0004"
+  ],
+  "prerequisites": [],
+  "proposed_change": "Keep monitoring through the next scheduled run. Reopen if the signal persists.",
+  "risk": "Sparse telemetry may hide an intermittent fault.",
+  "validation_plan": "Check the next run status, freshness deadline and metric baseline.",
+  "rollback": "No change proposed. Preserve the current baseline and evidence for comparison."
+ }
+}

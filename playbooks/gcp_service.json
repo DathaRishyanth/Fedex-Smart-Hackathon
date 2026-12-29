@@ -23,8 +23,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Correct the service setting, or wait and retry with backoff if the provider is degraded.",
-  "risk": "Capacity changes affect cost and other workloads.",
+  "risk": "A capacity or routing change can increase cost or move load to another constrained region.",
   "validation_plan": "Check service health and latency after the change.",
-  "rollback": "Restore the previous setting."
+  "rollback": "Restore the previous setting.",
+  "investigation": "Check regional service health, quota history and latency against an unaffected region. Escalate to the service owner if degradation persists."
  }
 }

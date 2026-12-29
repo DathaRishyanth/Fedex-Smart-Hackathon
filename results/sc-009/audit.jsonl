@@ -1,0 +1,9 @@
+{"t": 1798562468.5707765, "action": "query", "target": "alerts {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.5719693, "action": "query", "target": "runs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.5752332, "action": "query", "target": "orchestrator {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.5770597, "action": "query", "target": "metrics {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.58202, "action": "query", "target": "logs {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.5868835, "action": "query", "target": "git {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.587532, "action": "query", "target": "config {'until': '2026-11-11T06:40:00Z'}", "allowed": true}
+{"t": 1798562468.592277, "action": "query", "target": "logs {'component': 'payroll_ingest', 'until': '2026-11-11T04:00:00Z'}", "allowed": true}
+{"t": 1798562468.5964096, "action": "query", "target": "logs {'component': 'payroll_ingest', 'until': '2026-11-10T04:00:00Z'}", "allowed": true}

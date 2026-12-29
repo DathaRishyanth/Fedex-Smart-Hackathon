@@ -1,0 +1,150 @@
+{
+ "incident_id": "INC-b81f37a0",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on audit_serve",
+ "is_real_incident": true,
+ "failure_domain": "generic",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "audit_model",
+ "downstream_impact": [
+  "audit_serve"
+ ],
+ "observed_downstream_impact": [
+  "audit_serve"
+ ],
+ "diagnosis_status": "inconclusive",
+ "suspected_cause_component": null,
+ "timeline": [
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "audit_model",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "audit_serve",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "audit_model",
+   "ledger_id": "L0020"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "audit_model",
+   "ledger_id": "L0015"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "audit_model",
+   "ledger_id": "L0016"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "audit_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "not confirmed",
+  "causal_chain": [
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "audit_model first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include anomalous row_count, error log, failed run",
+    "ledger_ids": [
+     "L0003",
+     "L0020",
+     "L0015",
+     "L0016"
+    ]
+   },
+   {
+    "statement": "downstream audit_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004"
+    ]
+   },
+   {
+    "statement": "alert received: alert on audit_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   }
+  ],
+  "confidence": 0.0,
+  "confidence_basis": "no testable hypothesis"
+ },
+ "symptom": "alert on audit_serve",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0015",
+  "L0016",
+  "L0020"
+ ],
+ "missing_evidence": [
+  "a code or config change, or an error that states a cause"
+ ],
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 7,
+  "wall_clock_s": 0.015,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json",
+ "remediation": {
+  "status": "NOT APPLIED",
+  "kind": "investigate",
+  "files_or_config": [],
+  "impact": "Review scope: audit_model, audit_serve. Observed downstream symptoms: audit_serve. Other dependencies are potential exposure only.",
+  "evidence_ids": [
+   "L0001",
+   "L0003",
+   "L0004",
+   "L0015",
+   "L0016",
+   "L0020"
+  ],
+  "prerequisites": [
+   "Request a matched healthy control and evidence linking the first failure to a specific change.",
+   "a code or config change, or an error that states a cause"
+  ],
+  "proposed_change": "Hold changes. Request a matched healthy control and evidence linking the first failure to a specific change.",
+  "risk": "Changing an unverified cause could extend the outage. Acting before attribution may obscure the cause.",
+  "validation_plan": "Compare a failing run and a healthy control for the same input. Require a reproducible mechanism before proposing an edit.",
+  "rollback": "No change proposed. Preserve the current baseline and evidence for comparison."
+ }
+}

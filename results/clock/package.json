@@ -1,0 +1,206 @@
+{
+ "model_interpretation": {
+  "hypothesis": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+  "assessment": "The cited independent observation supports the proposed mechanism.",
+  "ledger_ids": [
+   "L0012",
+   "L0011",
+   "L0008",
+   "L0003"
+  ]
+ },
+ "incident_id": "demo-fold",
+ "detected_at": "2026-11-01T12:10:00Z",
+ "signal": "Departure totals stopped advancing",
+ "is_real_incident": true,
+ "failure_domain": "data_quality",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has passed its recorded SLA deadline"
+ },
+ "first_affected_component": "slot_assigner",
+ "downstream_impact": [
+  "departures"
+ ],
+ "observed_downstream_impact": [
+  "departures"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "clock_ingress",
+ "timeline": [
+  {
+   "ts": "2026-10-31T23:00:00Z",
+   "source": "runs",
+   "component": "clock_ingress",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-10-31T23:01:00Z",
+   "source": "runs",
+   "component": "slot_assigner",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-01T01:15:00Z",
+   "source": "config",
+   "component": "clock_ingress",
+   "ledger_id": "L0012"
+  },
+  {
+   "ts": "2026-11-01T02:10:00Z",
+   "source": "source_data",
+   "component": "clock_ingress",
+   "ledger_id": "L0011"
+  },
+  {
+   "ts": "2026-11-01T11:58:00Z",
+   "source": "runs",
+   "component": "clock_ingress",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-01T12:00:00Z",
+   "source": "runs",
+   "component": "slot_assigner",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-11-01T12:00:02Z",
+   "source": "logs",
+   "component": "slot_assigner",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-01T12:05:00Z",
+   "source": "runs",
+   "component": "departures",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-01T12:05:02Z",
+   "source": "logs",
+   "component": "departures",
+   "ledger_id": "L0009"
+  },
+  {
+   "ts": "2026-11-01T12:10:00Z",
+   "source": "alerts",
+   "component": "departures",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: config on clock_ingress at 2026-11-01T01:15:00Z \u201ccompact_local\u201d preceded \u201cTwo UTC instants map to 01:30 without fold_marker\u201d on slot_assigner. Intermediate observation \u201ccompact_local emits repeated local times with no fold_marker\u201d.",
+  "causal_chain": [
+   {
+    "statement": "Run inputs and outputs connect clock_ingress upstream of slot_assigner.",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004",
+     "L0005"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has passed its recorded SLA deadline",
+    "ledger_ids": [
+     "L0003",
+     "L0005",
+     "L0006"
+    ]
+   },
+   {
+    "statement": "slot_assigner first showed failed run at 2026-11-01T12:00:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0005",
+     "L0008"
+    ]
+   },
+   {
+    "statement": "downstream departures showed symptoms afterwards",
+    "ledger_ids": [
+     "L0006",
+     "L0009"
+    ]
+   },
+   {
+    "statement": "alert received: Departure totals stopped advancing",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: config on clock_ingress at 2026-11-01T01:15:00Z \u201ccompact_local\u201d preceded \u201cTwo UTC instants map to 01:30 without fold_marker\u201d on slot_assigner. Intermediate observation \u201ccompact_local emits repeated local times with no fold_marker\u201d.",
+    "ledger_ids": [
+     "L0012",
+     "L0011",
+     "L0008",
+     "L0003"
+    ]
+   }
+  ],
+  "confidence": 0.75,
+  "confidence_basis": "Precedence and linked observations across 4 sources. Shared identifiers include compact_local, fold_marker. Checks include healthy baseline"
+ },
+ "symptom": "Departure totals stopped advancing",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0005",
+  "L0006",
+  "L0008",
+  "L0009",
+  "L0011",
+  "L0012"
+ ],
+ "missing_evidence": [],
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 11,
+  "wall_clock_s": 0.087,
+  "model_calls": 0,
+  "mode": "replay",
+  "token_accounting": "no_provider_meter",
+  "protocol_sha256": "fc635d1982cca6f8b9328034e6254a9779629b6fdbf6a57e75fbf3527dc7f41e",
+  "temperature": 0,
+  "planner_turns": 12
+ },
+ "trace_path": "trace.json",
+ "remediation": {
+  "status": "NOT APPLIED",
+  "kind": "configuration",
+  "files_or_config": [
+   "clock_ingress / encoder.walltime_mode"
+  ],
+  "impact": "Review scope: clock_ingress, slot_assigner, departures. Observed downstream symptoms: departures. Other dependencies are potential exposure only.",
+  "evidence_ids": [
+   "L0012",
+   "L0011",
+   "L0008",
+   "L0003"
+  ],
+  "prerequisites": [
+   "Verify the cited version against current state and capture a restore point. Stop on drift."
+  ],
+  "proposed_change": "Restore only clock_ingress / encoder.walltime_mode from \"compact_local\" to \"offset_aware\" in a proposed configuration revision. Confirm the active value still matches \"compact_local\" and the prior value is compatible.",
+  "risk": "Reprocessing can duplicate records or change the meaning of historical values. A reversal can break consumers that depend on the newer behavior.",
+  "validation_plan": "Reproduce the failure in isolation. Run the check against past good and bad batches. Compare the same failed input and a passing control before and after the proposed edit. Check clock_ingress, slot_assigner, departures for successful runs, correct totals, no duplicates and on-time delivery. Reject on any regression. Compare the failing input with a known-good batch for counts, units, key uniqueness and required fields. Ask the producer to explain any difference.",
+  "rollback": "If validation fails, discard the revision. If separately released and symptoms worsen, restore the captured pre-change snapshot (clock_ingress / encoder.walltime_mode at \"compact_local\") and isolate affected output."
+ }
+}

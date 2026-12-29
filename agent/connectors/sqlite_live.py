@@ -9,6 +9,10 @@ from agent.connectors.base import Connector, Record, Refused
 from agent.connectors.bundle import timestamp
 from agent.package.validate import validate
 
+def normalized(ts):
+    return timestamp(ts).isoformat().replace('+00:00','Z')
+
+
 class SQLiteConnector(Connector):
     def __init__(self,audit,root):
         super().__init__(audit)
@@ -26,6 +30,7 @@ class SQLiteConnector(Connector):
             row=self.db.execute("SELECT value FROM meta WHERE name='manifest'").fetchone()
             if row is None: raise ValueError('telemetry not initialized')
             self.manifest=json.loads(row[0]); validate('manifest',self.manifest)
+            self.manifest['detected_at'] = normalized(self.manifest['detected_at'])
         except BaseException:
             self.close(); raise
     def _fetch(self,source,params):
@@ -40,5 +45,5 @@ class SQLiteConnector(Connector):
         query+=' ORDER BY ts,component,id LIMIT ?';args.append(limit+1)
         with self._db_lock: rows=self.db.execute(query,args).fetchall()
         if len(rows)>limit and 'limit' not in params: raise Refused('too many records; use a bounded export')
-        return [Record(source,ts,component,json.loads(data)) for ts,component,data in rows[:limit]]
+        return [Record(source,normalized(ts),component,json.loads(data)) for ts,component,data in rows[:limit]]
     def close(self): self.db.close()

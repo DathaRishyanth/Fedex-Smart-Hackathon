@@ -1,0 +1,59 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": [
+   "L0001",
+   "L0002",
+   "L0003",
+   "L0004"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-09-12T12:05:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 4,
+  "action": "group_alerts",
+  "groups": [],
+  "selected": []
+ },
+ {
+  "step": 5,
+  "action": "recommend",
+  "kind": "monitor",
+  "ledger_ids": [
+   "L0001",
+   "L0002",
+   "L0003",
+   "L0004"
+  ],
+  "targets": [],
+  "prerequisites": []
+ },
+ {
+  "step": 6,
+  "action": "human_gate",
+  "decision": "pending_human_approval",
+  "status": "NOT APPLIED"
+ }
+]

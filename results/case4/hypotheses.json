@@ -1,0 +1,22 @@
+[
+ {
+  "id": "H1",
+  "claim": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include condensed, routingprefix.",
+  "supporting_ledger_ids": [
+   "L0008",
+   "L0007",
+   "L0006",
+   "L0003"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "runs",
+    "node": "N0",
+    "window": "before"
+   },
+   "expected_if_false": "A comparable failure before the proposed trigger would contradict this explanation."
+  },
+  "status": "supported",
+  "contradicting_ledger_ids": []
+ }
+]

@@ -23,8 +23,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Restore the contract at the producer, or update the consumer to the new schema.",
-  "risk": "Other consumers may depend on either version.",
+  "risk": "A field or type change can silently corrupt existing consumers.",
   "validation_plan": "Validate the schema against every consumer in lineage.",
-  "rollback": "Revert the schema change."
+  "rollback": "Revert the schema change.",
+  "investigation": "Diff the producer schema against every consuming contract and request one failing record with its schema version."
  }
 }

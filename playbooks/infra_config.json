@@ -23,8 +23,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Revert or correct the configuration value through IaC.",
-  "risk": "Drift if edited outside IaC.",
+  "risk": "A stale setting can reintroduce an earlier fault or break other workloads.",
   "validation_plan": "Plan the IaC change and deploy to staging.",
-  "rollback": "Re-apply the previous value."
+  "rollback": "Re-apply the previous value.",
+  "investigation": "Compare effective runtime settings with the approved deployment manifest and a healthy instance. Check for drift."
  }
 }

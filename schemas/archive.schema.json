@@ -1,0 +1,365 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "package",
+  "type": "object",
+  "properties": {
+    "incident_id": {
+      "type": "string"
+    },
+    "detected_at": {
+      "type": "string"
+    },
+    "signal": {
+      "type": "string"
+    },
+    "is_real_incident": {
+      "type": "boolean"
+    },
+    "failure_domain": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "SEV1",
+            "SEV2",
+            "SEV3",
+            "SEV4",
+            "NONE"
+          ]
+        },
+        "justification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "justification"
+      ],
+      "additionalProperties": false
+    },
+    "first_affected_component": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "downstream_impact": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "root_cause": {
+      "type": "object",
+      "properties": {
+        "claim": {
+          "type": "string"
+        },
+        "causal_chain": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "statement": {
+                "type": "string"
+              },
+              "ledger_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^L[0-9]{4,}$"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "statement",
+              "ledger_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence_basis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "causal_chain",
+        "confidence",
+        "confidence_basis"
+      ],
+      "additionalProperties": false
+    },
+    "symptom": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^L[0-9]{4,}$"
+      }
+    },
+    "missing_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "remediation": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "NOT APPLIED"
+        },
+        "proposed_change": {
+          "type": "string"
+        },
+        "files_or_config": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "string"
+        },
+        "validation_plan": {
+          "type": "string"
+        },
+        "rollback": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "proposed_change",
+        "files_or_config",
+        "risk",
+        "impact",
+        "validation_plan",
+        "rollback"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "const": "pending_human_approval"
+    },
+    "flagged_injections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ledger_id": {
+            "type": "string",
+            "pattern": "^L[0-9]{4,}$"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ledger_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "integer"
+            },
+            "output": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "tool_calls": {
+          "type": "integer"
+        },
+        "wall_clock_s": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "model_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "protocol_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "temperature": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "token_accounting": {
+          "type": "string"
+        },
+        "planner_turns": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "models",
+        "tokens",
+        "tool_calls",
+        "wall_clock_s"
+      ],
+      "additionalProperties": false
+    },
+    "trace_path": {
+      "type": "string"
+    },
+    "observed_downstream_impact": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diagnosis_status": {
+      "enum": [
+        "proximate_only",
+        "likely_trigger",
+        "inconclusive",
+        "no_incident_detected",
+        "insufficient_observations",
+        "possible_trigger"
+      ]
+    },
+    "alert_groups": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^L[0-9]{4,}$"
+        }
+      }
+    },
+    "selected_alert_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^L[0-9]{4,}$"
+      }
+    },
+    "suspected_cause_component": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ts": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "component": {
+            "type": "string"
+          },
+          "ledger_id": {
+            "type": "string",
+            "pattern": "^L[0-9]{4,}$"
+          }
+        },
+        "required": [
+          "ts",
+          "source",
+          "component",
+          "ledger_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "model_interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis",
+        "assessment",
+        "ledger_ids"
+      ],
+      "properties": {
+        "hypothesis": {
+          "type": "string"
+        },
+        "assessment": {
+          "type": "string"
+        },
+        "ledger_ids": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "incident_id",
+    "detected_at",
+    "signal",
+    "is_real_incident",
+    "failure_domain",
+    "severity",
+    "first_affected_component",
+    "downstream_impact",
+    "root_cause",
+    "symptom",
+    "evidence",
+    "missing_evidence",
+    "remediation",
+    "decision",
+    "flagged_injections",
+    "usage",
+    "trace_path",
+    "observed_downstream_impact",
+    "diagnosis_status",
+    "alert_groups",
+    "selected_alert_ids",
+    "suspected_cause_component",
+    "timeline"
+  ],
+  "additionalProperties": false
+}

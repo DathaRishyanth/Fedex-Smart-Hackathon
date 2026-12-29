@@ -35,6 +35,8 @@ def investigate_cause(ctx):
             for c in new:
                 tested.add(c["lid"])
                 task, records = evidence[c["lid"]]
+                returned = [ctx["ledger"].add(r, {"source": task.source, "params": task.params}) for r in records]
+                trace.add("countercheck", source=task.source, params=task.params, ledger_ids=returned, candidate=c["lid"])
                 prior = [r for r in records if r.data.get("severity") in ("ERROR", "CRITICAL")
                          and parse_ts(r.ts) < parse_ts(c["record"].ts)
                          and candidates.tokens(sanitize(r.data.get("message", ""))[0]) & candidates.tokens(" ".join(e.data["message"] for _,e in errors))]

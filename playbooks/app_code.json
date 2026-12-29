@@ -22,8 +22,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Fix or revert the offending code change.",
-  "risk": "A revert may drop other fixes.",
+  "risk": "A partial fix can reintroduce earlier defects or change unrelated behavior.",
   "validation_plan": "Add a regression test and run CI.",
-  "rollback": "Re-deploy the previous build."
+  "rollback": "Re-deploy the previous build.",
+  "investigation": "Request the stack trace, exact build revision and a minimized failing input. Reproduce it against the last passing build."
  }
 }

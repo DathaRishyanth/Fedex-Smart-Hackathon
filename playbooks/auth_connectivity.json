@@ -22,8 +22,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Restore the least-privilege grant, credential or network rule.",
-  "risk": "Over-granting widens access.",
+  "risk": "Restoring a superseded rule may widen access.",
   "validation_plan": "Test the call with the same identity in staging.",
-  "rollback": "Remove the added grant or rule."
+  "rollback": "Remove the added grant or rule.",
+  "investigation": "Obtain a redacted denial event and compare effective permissions, network policy and certificate validity for the failing identity."
  }
 }

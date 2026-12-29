@@ -15,8 +15,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Have the component owner review the listed evidence before any change.",
-  "risk": "Cause is unclassified; acting on a guess may make things worse.",
+  "risk": "Changing an unverified cause could extend the outage.",
   "validation_plan": "Reproduce the symptom before and after any change.",
-  "rollback": "Revert whatever change is made."
+  "rollback": "Revert whatever change is made.",
+  "investigation": "Request a matched healthy control and evidence linking the first failure to a specific change."
  }
 }

@@ -1,0 +1,61 @@
+[
+ {
+  "id": "H1",
+  "claim": "The code change may have changed how a value was interpreted, leading to the observed logged condition. Shared terms include fold_marker.",
+  "supporting_ledger_ids": [
+   "L0010",
+   "L0008"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "node": "N0",
+    "window": "before"
+   },
+   "expected_if_false": "A comparable failure before the proposed trigger would contradict this explanation."
+  },
+  "status": "rejected",
+  "contradicting_ledger_ids": [
+   "L0007"
+  ]
+ },
+ {
+  "id": "H2",
+  "claim": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+  "supporting_ledger_ids": [
+   "L0012",
+   "L0011",
+   "L0008"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "logs",
+    "node": "N0",
+    "window": "before"
+   },
+   "expected_if_false": "A comparable failure before the proposed trigger would contradict this explanation."
+  },
+  "status": "inconclusive",
+  "contradicting_ledger_ids": []
+ },
+ {
+  "id": "H3",
+  "claim": "The configuration change may have changed how a value was interpreted, leading to the observed logged condition through the input observation. Shared terms include compact_local, fold_marker.",
+  "supporting_ledger_ids": [
+   "L0012",
+   "L0011",
+   "L0008",
+   "L0003"
+  ],
+  "falsifying_check": {
+   "query": {
+    "source": "runs",
+    "node": "N0",
+    "window": "before"
+   },
+   "expected_if_false": "A comparable failure before the proposed trigger would contradict this explanation."
+  },
+  "status": "supported",
+  "contradicting_ledger_ids": []
+ }
+]

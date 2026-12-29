@@ -1,0 +1,11 @@
+{"t": 1798562467.8329306, "action": "query", "target": "alerts {'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.835229, "action": "query", "target": "runs {'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.8379912, "action": "query", "target": "logs {'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.8501596, "action": "query", "target": "source_data {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.8694308, "action": "query", "target": "config {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.8783202, "action": "query", "target": "git {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.883327, "action": "query", "target": "logs {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T09:59:59.999999Z'}", "allowed": true}
+{"t": 1798562467.8901794, "action": "query", "target": "source_data {'component': 'clock_ingress', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.8955462, "action": "query", "target": "config {'component': 'clock_ingress', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T12:10:00Z'}", "allowed": true}
+{"t": 1798562467.9028769, "action": "query", "target": "logs {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T01:14:59.999999Z'}", "allowed": true}
+{"t": 1798562467.9109426, "action": "query", "target": "runs {'component': 'slot_assigner', 'since': '2026-10-29T12:00:00Z', 'until': '2026-11-01T01:14:59.999999Z'}", "allowed": true}

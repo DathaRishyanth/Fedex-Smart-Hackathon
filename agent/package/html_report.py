@@ -1,4 +1,6 @@
-"""Standalone, script-free Level 01 review. Every dynamic string is escaped."""
+"""Standalone Level 02 review. Every dynamic string is escaped."""
+from agent.package.gate import gate, CSP_HASH, STYLE
+from agent.review import fingerprint
 import html
 import json
 
@@ -68,6 +70,12 @@ def activity(events):
 
 
 def render_html(p, rows, hypotheses, trace):
+    plan = p["remediation"]
+    gate_html = gate(fingerprint(p, rows, hypotheses, trace))
+    fields = [("Target", ", ".join(plan["files_or_config"]) or "No edit requested"),
+              ("Prerequisites", " ".join(plan["prerequisites"])), ("Risk", plan["risk"]),
+              ("Impact", plan["impact"]), ("Validation", plan["validation_plan"]), ("Rollback", plan["rollback"])]
+    review = "".join(f"<dt>{title}</dt><dd>{e(body)}</dd>" for title, body in fields if body)
     root, usage = p["root_cause"], p["usage"]
     mode = usage.get("mode", "deterministic")
     badge = {"local": "Local LLM", "replay": "Recorded decisions · offline replay",
@@ -96,7 +104,7 @@ def render_html(p, rows, hypotheses, trace):
             used.update(step["ledger_ids"])
     entries = []
     for r in rows:
-        if r["id"] in used:
+        if r["id"] in used or r["id"] in plan["evidence_ids"]:
             item = json.loads(r["content"])
             label = f"{r['id']} · {r['source']} · {item['component']} · {item['ts']}"
             if r["id"] in flagged:
@@ -111,26 +119,29 @@ def render_html(p, rows, hypotheses, trace):
     stats = "".join(f'<div class="metric"><div class="overline">{e(k)}</div><strong>{e(v)}</strong></div>' for k, v in metrics)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
-    <title>SignalTrace | {e(p['incident_id'])}</title><style>{CSS}</style></head><body><main>
-    <header><div class="brand">Signal<b>Trace</b> <small> &nbsp; Level 01</small></div>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{CSP_HASH}'; form-action 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+    <title>SignalTrace | {e(p['incident_id'])}</title><style>{CSS}{STYLE}</style></head><body><main>
+    <header><div class="brand">Signal<b>Trace</b> <small> &nbsp; Level 02</small></div>
     <span class="tag">{e(badge)}</span><span class="tag">Read only · Pending human approval</span></header>
     <section class="top"><div class="line"><small>{e(p['incident_id'])} · {e(p['detected_at'])}</small>
     <strong>{e(p['diagnosis_status'].replace('_',' ').capitalize())}</strong></div>
-    <h1>{e(p['signal'])}</h1><div class="grid">{stats}</div>{reasoning}
-    <p><strong>Observed evidence</strong> &nbsp; {e(root['claim'])}</p>
+    <h1>{e(p['signal'])}</h1><div class="grid">{stats}</div>
+    <p><strong>Diagnosis</strong> &nbsp; {e(root['claim'])}</p>
     <p><small>{e(root['confidence_basis'])}. The score is a heuristic.</small></p>
+    <div class="plan"><div class="line"><span class="overline">Proposed action · {e(plan['kind'].replace('_',' '))} · NOT APPLIED</span>
+    <a href="#gate">Review decision ↓</a></div><p>{e(plan['proposed_change'])}</p>{links(plan['evidence_ids'])}</div>
     {'<strong>Missing evidence</strong><ul>'+gaps+'</ul>' if gaps else ''}
     {'<strong>Flagged untrusted text</strong> '+links(sorted(flagged)) if flagged else ''}</section>
-    <section><h2>Scope and impact</h2><p>{e(p['failure_domain'].replace('_',' '))} · {e(p['severity']['justification'])}</p>
+    <section><h2>Risk, verification and recovery</h2><dl>{review}</dl></section>
+    {gate_html}
+    <section><h2>Scope and impact</h2>{reasoning}<p>{e(p['failure_domain'].replace('_',' '))} · {e(p['severity']['justification'])}</p>
     <p>Observed downstream &nbsp; <strong>{e(', '.join(p['observed_downstream_impact']) or 'None observed')}</strong>
     &nbsp; · &nbsp; Potential downstream &nbsp; <strong>{e(', '.join(p['downstream_impact']) or 'None known')}</strong></p></section>
     {'<section><h2>Hypotheses and counterevidence</h2>'+''.join(cases)+'</section>' if cases else ''}
     {'<section><h2>Investigation decisions</h2>'+events+'</section>' if events else ''}
     <section><h2>Evidence by claim</h2><ol>{chain}</ol><details><summary>Chronological timeline</summary>{pretty(p['timeline'])}</details></section>
     <section><h2>Evidence records</h2>{''.join(entries)}</section>
-    <section><h2>Human review</h2><p>Approve the diagnosis, reject it or request more evidence outside this report. No change has been applied.</p>
-    <details><summary>Advisory information · NOT APPLIED</summary>{pretty(p['remediation'])}</details>
+    <section><h2>Audit</h2><details><summary>Full approval package</summary>{pretty(p)}</details>
     <details><summary>Run settings, usage and full trace</summary>{pretty(usage)}{pretty(trace)}</details></section>
-    <footer><small>SignalTrace · Level 01</small><small>{e(usage.get('planner_turns', 0))} planner turns · {e(usage.get('model_calls', 0))} model calls · {e(usage['tool_calls'])} evidence reads · {e(usage['wall_clock_s'])} s</small></footer>
+    <footer><small>SignalTrace · Level 02</small><small>{e(usage.get('planner_turns', 0))} planner turns · {e(usage.get('model_calls', 0))} model calls · {e(usage['tool_calls'])} evidence reads · {e(usage['wall_clock_s'])} s</small></footer>
     </main></body></html>"""

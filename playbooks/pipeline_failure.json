@@ -23,8 +23,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Address the failing task's resource or time limit, then have a human re-run it.",
-  "risk": "A re-run may duplicate writes if the task is not idempotent.",
+  "risk": "A repeated job can duplicate output or miss its delivery window.",
   "validation_plan": "Run in staging and compare row counts.",
-  "rollback": "Restore the previous task settings."
+  "rollback": "Restore the previous task settings.",
+  "investigation": "Compare the failed task's peak memory, heartbeat gaps and time limit with the last successful run. Check retry idempotency before a replay."
  }
 }

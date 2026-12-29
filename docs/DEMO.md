@@ -1,38 +1,24 @@
-# Level 01 live demonstration
+# SignalTrace | Live demonstration
 
-## Start the live investigation
+Use Python 3.12 and run setup from the [README](../README.md) in advance. Keep a copy of the extracted results available offline. Never demonstrate on unapproved data.
 
-Use the CPU demo command from the README with the local server ready. The clock example took about 160 seconds for investigation plus about 18 seconds for startup on the reported laptop. Timing and action order can vary. The preflight checks JSON actions without incident data.
+## Before presenting
 
-## Tell the story while it runs
+1. Start Ollama locally and check that `ollama list` contains `qwen3:4b`. Test the structured response with `python -X utf8 run_ollama_cpu_v6.py --probe-only --model qwen3:4b`. A failed probe sends no incident.
+2. Launch `python -X utf8 demo.py --model qwen3:4b`. The simulator writes timestamped synthetic records to its own temporary SQLite database. The investigator opens the finished snapshot read-only. Model latency varies. The earlier clock investigation took about 171 seconds plus startup.
+3. If local inference is unavailable, run `python -X utf8 demo.py` and explicitly describe the saved Qwen choices. This still generates a fresh database, performs fresh reads and calculates a new recommendation. The report identifies the run as a replay. For a new input without a model, use the baseline command in the README.
 
-**Signal.** A downstream report says departure totals have stopped moving. Run metadata places the first failing job at slot_assigner. Its upstream input comes from clock_ingress.
+## Four-minute walkthrough
 
-**Alternative explanation.** A Git change mentions the missing field. In the recorded run, the query for earlier failures turned up a preview error at 03:30 UTC. The Git change happened at 10:00 UTC. Show the earlier record that invalidates the tempting explanation.
+| Time | Show | Explain |
+|---|---|---|
+| 0:00–0:40 | Terminal and the clock summary | The report is stale. A high-criticality job missed its deadline. The first failure and the origin are on different components. |
+| 0:40–1:30 | Hypotheses and counterevidence | In the recorded example, a 03:30 error predates the 10:00 logging edit. That rules the edit out as the initiating event. A search without results proves nothing. |
+| 1:30–2:20 | Evidence links L0012, L0011, L0008 and L0003 in the saved clock report | One earlier setting change, two distinct instants encoded as the same local time, a failing consumer and an earlier successful run support a 0.75 score. Fresh runs may choose different evidence. |
+| 2:20–3:00 | Risk, validation and rollback | Check the active setting first. In isolation, replay both repeated local times and an ordinary time. Require two distinct instants, correct departure totals and no duplicates. Discard a failed candidate and preserve the original snapshot. |
+| 3:00–3:35 | Compare case1 and case2 from results/index.html | At 64 bytes both limits admit the frame. At 76 bytes only the old 110-byte limit admits it. Both reports flag the instruction hidden in a log. |
+| 3:35–4:00 | Human decision | Choose Request more investigation and a reason on a demo report. Download the receipt and verify it with the matching folder. The investigation stops. Nothing is applied. |
 
-**Replanning.** The upstream configuration switched from offset_aware to compact_local. A source observation connects compact_local to a missing fold_marker. An empty log search gives no independent support. The model asks for a different source, execution history. The earlier consumer run succeeded.
+## If judges provide a bundle
 
-**Decision.** Two different instants became the same local time. The earlier success and the linked configuration, source sample and symptom support a likely trigger at clock_ingress. Explain the 0.75 score using page 2 of the design. No repair was executed.
-
-## Show the proof
-
-1. Open the fresh report and expand the evidence links and hypothesis outcomes. A different live result should be shown as observed.
-2. In the archived twelve-turn example, L0010 is contradicted by L0007. L0012, L0011 and L0008 form the upstream path. L0003 supplies the earlier healthy comparison. Open the trace for action order and the ledger for exact rows.
-3. Compare the two measured-width cases in the batch. One crosses the changed bound. The other stays inside. An inconclusive or proximate response on the latter avoids a false attribution. Point out the quarantined instruction and pending human approval.
-4. Show the model choices in ollama_cpu.json. The controller restricted the available choices and checked proof. The wording is generated from selected fields.
-
-## If the service is unavailable
-
-Show the saved reports and identify them as previous runs. The optional offline command below revalidates an older eight-step demonstration with manually supplied decisions. It calls no model.
-
-```sh
-python -X utf8 -m agent.cli examples/clock --replay examples/clock-trace.json --out out/offline-example
-```
-
-## Verify the five archived investigations
-
-From the project root, after setup, run `python -X utf8 verify_submission.py` in the virtual environment. This replays the saved V6 selections against freshly loaded inputs, without Ollama. It recreates each menu, checks the message and schema hashes and runs each selection through the regular controller. It then compares the rebuilt ledger records, trace, hypotheses and diagnosis to the live artifacts. Collection timestamps and live inference timings are specific to each execution.
-
-This checks consistency and reproducibility of the saved decisions. It cannot authenticate a provider or guarantee identical future model choices. The historical offline example above uses a different trace.
-
-[Read the one-minute pitch](PITCH.md) or [inspect the saved clock decision](../evidence/clock/package.md).
+Use the live command with the supplied directory or compatible SQLite file and a fresh output path. Check the input contract before running. Open the resulting report, show the cited evidence and share the entire output directory through the agreed evaluation channel. Never substitute a saved replay for a new evaluation. Keep sensitive judge inputs and outputs off the public repository.

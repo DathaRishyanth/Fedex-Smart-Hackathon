@@ -1,0 +1,189 @@
+{
+ "incident_id": "INC-5eb2ce29",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "duration_s alert on fleet_publish",
+ "is_real_incident": true,
+ "failure_domain": "gcp_service",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "fleet_transform",
+ "downstream_impact": [
+  "fleet_publish"
+ ],
+ "observed_downstream_impact": [
+  "fleet_publish"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "fleet_transform",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "config",
+   "component": "fleet_transform",
+   "ledger_id": "L0028"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "fleet_transform",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "fleet_publish",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "orchestrator",
+   "component": "fleet_transform",
+   "ledger_id": "L0006"
+  },
+  {
+   "ts": "2026-11-11T06:03:00Z",
+   "source": "orchestrator",
+   "component": "fleet_publish",
+   "ledger_id": "L0007"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "fleet_transform",
+   "ledger_id": "L0024"
+  },
+  {
+   "ts": "2026-11-11T06:10:00Z",
+   "source": "metrics",
+   "component": "fleet_transform",
+   "ledger_id": "L0018"
+  },
+  {
+   "ts": "2026-11-11T06:20:00Z",
+   "source": "logs",
+   "component": "fleet_publish",
+   "ledger_id": "L0025"
+  },
+  {
+   "ts": "2026-11-11T06:30:00Z",
+   "source": "metrics",
+   "component": "fleet_transform",
+   "ledger_id": "L0019"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "fleet_publish",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: config bq_reservation.slot_capacity 500 -> 50 on fleet_transform preceded and is linked to: anomalous duration_s, error log, failed run, failed task on fleet_transform",
+  "causal_chain": [
+   {
+    "statement": "A config change preceded the first symptom on fleet_transform at 2026-11-11T04:00:00Z: bq_reservation.slot_capacity (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0028"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "fleet_transform first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include anomalous duration_s, error log, failed run, failed task",
+    "ledger_ids": [
+     "L0003",
+     "L0006",
+     "L0024",
+     "L0018",
+     "L0019"
+    ]
+   },
+   {
+    "statement": "downstream fleet_publish showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004",
+     "L0007",
+     "L0025"
+    ]
+   },
+   {
+    "statement": "alert received: duration_s alert on fleet_publish",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: config bq_reservation.slot_capacity 500 -> 50 on fleet_transform preceded and is linked to: anomalous duration_s, error log, failed run, failed task on fleet_transform",
+    "ledger_ids": [
+     "L0028",
+     "L0024"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: slot; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "duration_s alert on fleet_publish",
+ "evidence": [
+  "L0001",
+  "L0003",
+  "L0004",
+  "L0006",
+  "L0007",
+  "L0018",
+  "L0019",
+  "L0024",
+  "L0025",
+  "L0028"
+ ],
+ "missing_evidence": [],
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 9,
+  "wall_clock_s": 0.036,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json",
+ "remediation": {
+  "status": "NOT APPLIED",
+  "kind": "configuration",
+  "files_or_config": [
+   "fleet_transform / bq_reservation.slot_capacity"
+  ],
+  "impact": "Review scope: fleet_transform, fleet_publish. Observed downstream symptoms: fleet_publish. Other dependencies are potential exposure only.",
+  "evidence_ids": [
+   "L0028",
+   "L0024"
+  ],
+  "prerequisites": [
+   "Verify the cited version against current state and capture a restore point. Stop on drift."
+  ],
+  "proposed_change": "Restore only fleet_transform / bq_reservation.slot_capacity from \"50\" to \"500\" in a proposed configuration revision. Confirm the active value still matches \"50\" and the prior value is compatible.",
+  "risk": "A capacity or routing change can increase cost or move load to another constrained region. A reversal can break consumers that depend on the newer behavior.",
+  "validation_plan": "Reproduce the failure in isolation. Check service health and latency after the change. Compare the same failed input and a passing control before and after the proposed edit. Check fleet_transform, fleet_publish for successful runs, correct totals, no duplicates and on-time delivery. Reject on any regression. Check regional service health, quota history and latency against an unaffected region. Escalate to the service owner if degradation persists.",
+  "rollback": "If validation fails, discard the revision. If separately released and symptoms worsen, restore the captured pre-change snapshot (fleet_transform / bq_reservation.slot_capacity at \"50\") and isolate affected output."
+ }
+}

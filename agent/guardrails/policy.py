@@ -1,6 +1,6 @@
 """Process-wide read-only guard built on CPython audit hooks.
 While active: no file writes or deletes, no subprocesses, no network except allowlisted hosts.
-This is defence in depth, not an OS sandbox; see DECISIONS.md."""
+This is defence in depth, not an OS sandbox; see docs/VALIDATION.md."""
 import os, sys, threading
 from contextlib import contextmanager
 

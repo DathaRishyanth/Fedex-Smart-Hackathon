@@ -35,7 +35,7 @@ _SENSITIVE_FIELD = re.compile(rf"^(?:{_SECRET_KEYS}|{_PII_KEYS}|authorization|cr
 def mask_data(value):
     """Structured field redaction before serialization; preserve JSON structure."""
     if isinstance(value,dict):
-        config_secret = isinstance(value.get('key'),str) and bool(_SENSITIVE_FIELD.search(value['key']))
+        config_secret = isinstance(value.get('key'),str) and bool(_SENSITIVE_FIELD.search(value["key"]) or re.search(r"(?i)(?:password|passwd|token|secret|api[_-]?key|credential|private[_-]?key|authorization)", value["key"]))
         return {mask(str(k)): '[REDACTED]' if _SENSITIVE_FIELD.fullmatch(str(k)) or (config_secret and k in ('old','new','value')) else mask_data(v) for k,v in value.items()}
     if isinstance(value,list): return [mask_data(v) for v in value]
     if isinstance(value,str): return mask(value)

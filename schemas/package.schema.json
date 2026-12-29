@@ -141,6 +141,29 @@
         },
         "rollback": {
           "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "configuration",
+            "code",
+            "monitor",
+            "access_review",
+            "investigate"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^L[0-9]{4,}$"
+          },
+          "uniqueItems": true
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -150,7 +173,10 @@
         "risk",
         "impact",
         "validation_plan",
-        "rollback"
+        "rollback",
+        "kind",
+        "evidence_ids",
+        "prerequisites"
       ],
       "additionalProperties": false
     },

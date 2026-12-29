@@ -12,7 +12,7 @@ def main():
     ap.add_argument("--llm", choices=["none", "local", "replay"], help="default local. Use none for offline baseline or --replay TRACE")
     ap.add_argument("--model", help="exact local tool-calling model name")
     ap.add_argument("--replay", help="re-run a previously recorded planner trace against this bundle")
-    ap.add_argument("--level2-draft", action="store_true", help="Show the optional unapplied advisory draft")
+    ap.add_argument("--level2-draft", action="store_true", help="Print the human-readable summary (all runs include the proposal)")
     ap.add_argument("--history", help="JSON list of past incidents; affects only the order hypotheses are tested")
     a = ap.parse_args()
     cfg = load_config()
@@ -28,7 +28,7 @@ def main():
     if a.level2_draft:
         view = html.unescape((Path(a.out) / "package.md").read_text(encoding="utf-8").split("## Chain")[0])
     else:
-        view = json.dumps({k:result[k] for k in ("incident_id","signal","diagnosis_status","failure_domain","severity","first_affected_component","suspected_cause_component","root_cause","model_interpretation","missing_evidence","usage") if k in result}, indent=2)
+        view = json.dumps({k:result[k] for k in ("incident_id","signal","diagnosis_status","failure_domain","severity","first_affected_component","suspected_cause_component","root_cause","model_interpretation","remediation","decision","missing_evidence","usage") if k in result}, indent=2)
     print("".join(c for c in view if c.isprintable() or c == "\n"))
 
 if __name__ == "__main__":

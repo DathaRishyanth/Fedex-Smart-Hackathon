@@ -1,0 +1,222 @@
+[
+ {
+  "step": 1,
+  "action": "query",
+  "source": "alerts",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 2,
+  "action": "query",
+  "source": "runs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0002",
+   "L0003",
+   "L0004"
+  ]
+ },
+ {
+  "step": 3,
+  "action": "query",
+  "source": "orchestrator",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 4,
+  "action": "query",
+  "source": "metrics",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 5,
+  "action": "query",
+  "source": "logs",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0005",
+   "L0006",
+   "L0007",
+   "L0008"
+  ]
+ },
+ {
+  "step": 6,
+  "action": "query",
+  "source": "git",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": [
+   "L0009",
+   "L0010"
+  ]
+ },
+ {
+  "step": 7,
+  "action": "query",
+  "source": "config",
+  "params": {
+   "until": "2026-11-11T06:40:00Z"
+  },
+  "ledger_ids": []
+ },
+ {
+  "step": 8,
+  "action": "group_alerts",
+  "groups": [
+   [
+    "L0001"
+   ]
+  ],
+  "selected": [
+   "L0001"
+  ]
+ },
+ {
+  "step": 9,
+  "action": "classify",
+  "component": "promo_model",
+  "scores": {
+   "api_dependency": 0,
+   "app_code": 0,
+   "auth_connectivity": 0,
+   "data_quality": 0,
+   "gcp_service": 0,
+   "generic": 0,
+   "infra_config": 0,
+   "pipeline_failure": 0,
+   "schema_contract": 0,
+   "sql_transform": 6
+  },
+  "chosen": "sql_transform"
+ },
+ {
+  "step": 10,
+  "action": "playbook_context",
+  "domain": "sql_transform",
+  "ledger_ids": [
+   "L0005",
+   "L0006",
+   "L0008",
+   "L0009",
+   "L0010"
+  ],
+  "expected_sources": [
+   "git",
+   "logs",
+   "metrics"
+  ]
+ },
+ {
+  "step": 11,
+  "action": "round",
+  "number": 1,
+  "window_hours": 24,
+  "candidates": [
+   "L0010",
+   "L0009"
+  ]
+ },
+ {
+  "step": 12,
+  "action": "countercheck",
+  "source": "logs",
+  "params": {
+   "component": "promo_model",
+   "until": "2026-11-11T04:00:00Z"
+  },
+  "ledger_ids": [
+   "L0006"
+  ],
+  "candidate": "L0010"
+ },
+ {
+  "step": 13,
+  "action": "hypothesis",
+  "id": "H1",
+  "status": "supported",
+  "confidence": 0.75,
+  "reasons": [
+   "precedes first symptom",
+   "error text shares terms with the change: price",
+   "change and errors fit the same failure class"
+  ]
+ },
+ {
+  "step": 14,
+  "action": "countercheck",
+  "source": "logs",
+  "params": {
+   "component": "promo_model",
+   "until": "2026-11-11T03:00:00Z"
+  },
+  "ledger_ids": [
+   "L0006"
+  ],
+  "candidate": "L0009"
+ },
+ {
+  "step": 15,
+  "action": "hypothesis",
+  "id": "H2",
+  "status": "supported",
+  "confidence": 0.75,
+  "reasons": [
+   "precedes first symptom",
+   "error text shares terms with the change: price",
+   "change and errors fit the same failure class"
+  ]
+ },
+ {
+  "step": 16,
+  "action": "loop",
+  "reason": "checking competing and older changes; widening to 72h"
+ },
+ {
+  "step": 17,
+  "action": "round",
+  "number": 2,
+  "window_hours": 72,
+  "candidates": []
+ },
+ {
+  "step": 18,
+  "action": "recommend",
+  "kind": "investigate",
+  "ledger_ids": [
+   "L0001",
+   "L0003",
+   "L0004",
+   "L0008",
+   "L0009",
+   "L0010"
+  ],
+  "targets": [],
+  "prerequisites": [
+   "Compare join keys, nulls and per-key cardinality on the same input in the previous and current queries.",
+   "evidence that separates: Likely trigger: commit 'cast price field' on promo_model preceded and is linked to: error log, failed run on promo_model | Likely trigger: commit 'round price field' on promo_model preceded and is linked to: error log, failed run on promo_model"
+  ]
+ },
+ {
+  "step": 19,
+  "action": "human_gate",
+  "decision": "pending_human_approval",
+  "status": "NOT APPLIED"
+ }
+]

@@ -1,0 +1,149 @@
+{
+ "incident_id": "INC-08c4242b",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on stock_serve",
+ "is_real_incident": true,
+ "failure_domain": "infra_config",
+ "severity": {
+  "level": "SEV2",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established"
+ },
+ "first_affected_component": "stock_model",
+ "downstream_impact": [
+  "stock_serve"
+ ],
+ "observed_downstream_impact": [
+  "stock_serve"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "stock_model",
+ "timeline": [
+  {
+   "ts": "2026-11-11T04:00:00Z",
+   "source": "config",
+   "component": "stock_model",
+   "ledger_id": "L0011"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "stock_model",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "stock_serve",
+   "ledger_id": "L0005"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "stock_model",
+   "ledger_id": "L0010"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "stock_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: config job_params.batch_rows 1000 -> 1000000 on stock_model preceded and is linked to: error log, failed run on stock_model",
+  "causal_chain": [
+   {
+    "statement": "A config change preceded the first symptom on stock_model at 2026-11-11T04:00:00Z: job_params.batch_rows (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0011"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established",
+    "ledger_ids": [
+     "L0004",
+     "L0005"
+    ]
+   },
+   {
+    "statement": "stock_model first showed failed run at 2026-11-11T06:01:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0004",
+     "L0010"
+    ]
+   },
+   {
+    "statement": "downstream stock_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0005"
+    ]
+   },
+   {
+    "statement": "alert received: alert on stock_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: config job_params.batch_rows 1000 -> 1000000 on stock_model preceded and is linked to: error log, failed run on stock_model",
+    "ledger_ids": [
+     "L0011",
+     "L0010"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: batch; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "alert on stock_serve",
+ "evidence": [
+  "L0001",
+  "L0004",
+  "L0005",
+  "L0010",
+  "L0011"
+ ],
+ "missing_evidence": [],
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.018,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json",
+ "remediation": {
+  "status": "NOT APPLIED",
+  "kind": "configuration",
+  "files_or_config": [
+   "stock_model / job_params.batch_rows"
+  ],
+  "impact": "Review scope: stock_model, stock_serve. Observed downstream symptoms: stock_serve. Other dependencies are potential exposure only.",
+  "evidence_ids": [
+   "L0011",
+   "L0010"
+  ],
+  "prerequisites": [
+   "Verify the cited version against current state and capture a restore point. Stop on drift."
+  ],
+  "proposed_change": "Restore only stock_model / job_params.batch_rows from \"1000000\" to \"1000\" in a proposed configuration revision. Confirm the active value still matches \"1000000\" and the prior value is compatible.",
+  "risk": "A stale setting can reintroduce an earlier fault or break other workloads. A reversal can break consumers that depend on the newer behavior.",
+  "validation_plan": "Reproduce the failure in isolation. Plan the IaC change and deploy to staging. Compare the same failed input and a passing control before and after the proposed edit. Check stock_model, stock_serve for successful runs, correct totals, no duplicates and on-time delivery. Reject on any regression. Compare effective runtime settings with the approved deployment manifest and a healthy instance. Check for drift.",
+  "rollback": "If validation fails, discard the revision. If separately released and symptoms worsen, restore the captured pre-change snapshot (stock_model / job_params.batch_rows at \"1000000\") and isolate affected output."
+ }
+}

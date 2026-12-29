@@ -1,6 +1,6 @@
 [project]
 name = "incident-agent"
-version = "0.3.0"
+version = "0.4.0"
 requires-python = ">=3.10"
 dependencies = ["jsonschema==4.26.0"]
 [project.optional-dependencies]

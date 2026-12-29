@@ -1,0 +1,8 @@
+{"t": 1798562468.0715528, "action": "query", "target": "alerts {'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798562468.0726504, "action": "query", "target": "runs {'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798562468.0747683, "action": "query", "target": "logs {'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798562468.0802786, "action": "query", "target": "source_data {'component': 'gate_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798562468.0830836, "action": "query", "target": "config {'component': 'gate_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798562468.0858908, "action": "query", "target": "source_data {'component': 'composer_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798562468.08887, "action": "query", "target": "config {'component': 'composer_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T12:05:00Z'}", "allowed": true}
+{"t": 1798562468.0960908, "action": "query", "target": "runs {'component': 'gate_eb8c', 'since': '2026-09-09T12:00:00Z', 'until': '2026-09-12T06:59:59.999999Z'}", "allowed": true}

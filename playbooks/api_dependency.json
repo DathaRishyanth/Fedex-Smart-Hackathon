@@ -19,8 +19,9 @@
  ],
  "remediation_template": {
   "proposed_change": "Add backoff or reduce request rate; contact the dependency owner.",
-  "risk": "Slower throughput may miss SLAs.",
+  "risk": "Retries may amplify overload. A format or limit reversal may break newer clients.",
   "validation_plan": "Replay traffic in staging below the limit.",
-  "rollback": "Restore previous client settings."
+  "rollback": "Restore previous client settings.",
+  "investigation": "Compare request rates, response codes, retry headers and provider health against a successful interval before retrying."
  }
 }

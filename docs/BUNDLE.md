@@ -9,7 +9,7 @@ Use the integrated version 1 directory format. Its manifest names approved JSONL
 | orchestrator | state, detail |
 | logs | severity, message |
 | metrics | name, finite numeric value and at least five baseline samples |
-| git | commit, message, diff and optional paths |
+| git | commit, message, diff, optional repository and paths |
 | config | resource, key, old, new, actor |
 | source_data | Authorized statistics, measured conditions or validation observations |
 | history | Prior context, excluded as direct proof |
@@ -22,5 +22,5 @@ Bundle files are bounded to 32 MB and 100,000 rows each. Use authorized exports 
 python -m agent.git_export --repo /trusted/clone --base FULL_BASE_SHA --head FULL_HEAD_SHA --component transform --ts 2026-01-01T00:00:00Z --path pipeline.sql --out /approved/bundle/git.jsonl
 ```
 
-Use a separate report directory per run. Inspect `package.json`, `report.html`, `package.md`, `hypotheses.json`, `ledger.json`, `trace.json` and `audit.jsonl`. The package labels model interpretation separately. The approval state is always pending and no agent function can execute a remedy. The dashboard and exported files support review. The engineer makes the decision outside the agent.
+Use a separate report directory per run. Inspect `package.json`, `report.html`, `package.md`, `hypotheses.json`, `ledger.json`, `trace.json` and `audit.jsonl`. The package labels model interpretation separately. The approval state is always pending and no agent function can execute a remedy. The dashboard and exported files support review. The engineer can export a separate receipt from the report, then verify it with python -m agent.review. The decision never enters the agent.
 

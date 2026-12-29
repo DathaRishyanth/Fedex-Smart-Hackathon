@@ -1,30 +1,25 @@
-# Validation record
+# Validation and limits
 
-The five archived runs in [evidence](../evidence) were executed on 24 December 2026 in an isolated Linux CPU environment. We used Python 3.12.16, Ollama 0.40.22 and a local copy of `qwen3:4b`. The model manifest SHA-256 was `359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7`. The CPU profile set temperature to zero with a 4,096-token context. The generation seed was unset. The synthetic input generator used seed 17421.
+The 35 Level 02 runs in [the usage file](../results/usage.json) cover synthetic inputs. The two regression suites were visible during development. No result measures performance on unseen judge data.
 
-The [laptop case study](SignalTrace_Level01_Live_Run.pdf) describes an earlier Windows run. That run took 159.938 seconds excluding startup. The [independent clock run](../evidence/clock/package.json) took 170.760 seconds excluding startup. Both reached the same upstream trigger and the same score with 12 decisions, 11 evidence reads, 10,041 input tokens and 488 output tokens. The [usage declaration](../USAGE.md) counts only the five fresh Linux runs, with probes shown separately. It excludes historical runs and the offline consistency check.
+## What was checked
 
-## What the tests establish
+| Check | Outcome |
+|---|---|
+| Python regression suite | 246 tests passed, including the original 227 and 19 Level 02 checks. Some planner tests simulate replies. |
+| Five recorded CPU investigations | All 31 saved planner choices and 36 reads reproduced. The healthy case skipped planning. |
+| Thirty baseline fixtures | Incident status and first affected component matched 30/30 labels. Domain matched 26/29 non-null labels. Two unknown labels and one unseen clock-skew label routed to generic. |
+| Attribution | 12 of 26 fixtures marked confirmable yielded a likely trigger meeting the fixture keyword and component check. Other outputs include possible triggers and proximate failures. Keyword matching cannot prove a cause. |
+| Human review | Chromium downloaded and verified three decision types. All 35 reports passed local evidence-link and 375-pixel width checks. |
+| Safety | The tests exercise read-only SQLite, denied writes, masked inputs, prompt injection, unsupported claims, invalid decisions, modified evidence, missing values and changed review packages. |
+| Fixture scan | The static scanner compares source and prompts against fixture identifiers and error messages. This is a limited check for literal matches. |
 
-- The clean setup ran 227 automated tests. These include scripted planner and HTTP responses. The fixture-string scan searched 69 files for 336 strings. It is a narrow regression check and cannot establish generalization.
-- The [batch evaluation](../evidence/batch-summary.json) checks component selection, uncertainty, evidence references, the read-only human review boundary and instruction quarantine. The healthy input bypasses the planner after a separate service probe.
-- The [offline verifier](../verify_submission.py) runs without a model. Seven separate negative checks on disposable copies of the clock artifacts changed an action target, a prompt hash, a ledger record, the reported confidence, a trace event, the token count and an input configuration value. Each change caused verification to fail. The original evidence was left intact.
-- The earlier 30 comparison packages are deterministic regression results. The historical scripted eight-step replay is also separate. All inputs are synthetic. Hidden-incident accuracy and performance on a production platform remain unknown.
+## Outcome counts
 
-## Inspect the planner
+The 35 reports contain 7 code recommendations, 6 configuration recommendations, 1 access review, 19 requests for investigation and 2 monitoring recommendations. A likely trigger alone is insufficient for an edit. One case only indicates that a setting was previously present, so its value is requested instead of invented.
 
-In [the model choices](../evidence/clock/ollama_cpu.json), look at `turns[].selection`. At turn 4 Qwen selected a code edit and asked for a prior failure. At turn 5 it used L0007 to reject H1. At turn 9 it left H2 unresolved after an empty read. At turn 10 it changed the source from logs to runs. H3 tests the same upstream mechanism as H2 with a different source. At turn 11 Qwen selected L0003 as evidence. At turn 12 it chose H3 and the data quality domain. The verifier checked these decisions independently.
+## Limits
 
-The [trace](../evidence/clock/trace.json) records actions and test outcomes. The [ledger](../evidence/clock/ledger.json) stores the retrieved records. The [audit log](../evidence/clock/audit.jsonl) records queries and local inference access. The agent does not export raw model reasoning.
+The planner needs normalized data and reliable timestamps, with one principal incident per input. A missing upstream edge, a new mechanism or simultaneous faults can defeat attribution. The score is a heuristic. A scoped code recommendation may identify a commit without a path if the export omits that path. Validate any candidate against the current revision and an isolated control before considering a separate deployment.
 
-## Reproduction
-
-Run the setup in the [README](../README.md), activate the virtual environment and run the following commands from the source root. The first command uses the saved decisions. The next two require the local model.
-
-```sh
-python -X utf8 verify_submission.py
-python -X utf8 run_ollama_cpu_v6.py examples/clock --model qwen3:4b --out out/independent-clock
-python -X utf8 validate_round1.py --model qwen3:4b --seed 17421
-```
-
-The run directories contain the JSON package and a human-readable report. Inspect the model choices when a re-run differs. A source may be missing, the search may reach its limit or the model may choose a less informative probe. Keep unsuccessful attempts when reporting performance.
+Redaction is pattern-based. Pre-redact exports, mount inputs read-only, isolate the process and trust only a local model server with remote forwarding disabled. Python audit hooks provide defense in depth. The HTML receipt is a portable decision record, with no identity service, signature authority or write-back integration. The verifier checks the recorded content against the supplied run. Use trusted storage for the original exports.

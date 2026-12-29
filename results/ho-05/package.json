@@ -1,0 +1,165 @@
+{
+ "incident_id": "INC-e6f0a1fb",
+ "detected_at": "2026-11-11T06:40:00Z",
+ "signal": "alert on vault_serve",
+ "is_real_incident": true,
+ "failure_domain": "auth_connectivity",
+ "severity": {
+  "level": "SEV1",
+  "justification": "a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it"
+ },
+ "first_affected_component": "vault_load",
+ "downstream_impact": [
+  "vault_model",
+  "vault_serve"
+ ],
+ "observed_downstream_impact": [
+  "vault_model",
+  "vault_serve"
+ ],
+ "diagnosis_status": "likely_trigger",
+ "suspected_cause_component": "vault_load",
+ "timeline": [
+  {
+   "ts": "2026-11-11T03:00:00Z",
+   "source": "config",
+   "component": "vault_load",
+   "ledger_id": "L0009"
+  },
+  {
+   "ts": "2026-11-11T06:00:00Z",
+   "source": "runs",
+   "component": "vault_load",
+   "ledger_id": "L0002"
+  },
+  {
+   "ts": "2026-11-11T06:01:00Z",
+   "source": "runs",
+   "component": "vault_model",
+   "ledger_id": "L0003"
+  },
+  {
+   "ts": "2026-11-11T06:02:00Z",
+   "source": "runs",
+   "component": "vault_serve",
+   "ledger_id": "L0004"
+  },
+  {
+   "ts": "2026-11-11T06:05:00Z",
+   "source": "logs",
+   "component": "vault_load",
+   "ledger_id": "L0008"
+  },
+  {
+   "ts": "2026-11-11T06:40:00Z",
+   "source": "alerts",
+   "component": "vault_serve",
+   "ledger_id": "L0001"
+  }
+ ],
+ "alert_groups": [
+  [
+   "L0001"
+  ]
+ ],
+ "selected_alert_ids": [
+  "L0001"
+ ],
+ "root_cause": {
+  "claim": "Likely trigger: config tls_bundle.certificate current -> previous on vault_load preceded and is linked to: error log, failed run on vault_load",
+  "causal_chain": [
+   {
+    "statement": "A config change preceded the first symptom on vault_load at 2026-11-11T03:00:00Z: tls_bundle.certificate (timing only, not proven causal)",
+    "ledger_ids": [
+     "L0009"
+    ]
+   },
+   {
+    "statement": "Severity and dependency scope assessed using retrieved run metadata: a high-criticality job is in the blast radius; a failed job has an SLA at risk; breach not established; 2 downstream jobs depend on it",
+    "ledger_ids": [
+     "L0002",
+     "L0003",
+     "L0004"
+    ]
+   },
+   {
+    "statement": "vault_load first showed failed run at 2026-11-11T06:00:00Z. Observed symptoms include error log, failed run",
+    "ledger_ids": [
+     "L0002",
+     "L0008"
+    ]
+   },
+   {
+    "statement": "downstream vault_model showed symptoms afterwards",
+    "ledger_ids": [
+     "L0003"
+    ]
+   },
+   {
+    "statement": "downstream vault_serve showed symptoms afterwards",
+    "ledger_ids": [
+     "L0004"
+    ]
+   },
+   {
+    "statement": "alert received: alert on vault_serve",
+    "ledger_ids": [
+     "L0001"
+    ]
+   },
+   {
+    "statement": "Likely trigger: config tls_bundle.certificate current -> previous on vault_load preceded and is linked to: error log, failed run on vault_load",
+    "ledger_ids": [
+     "L0009",
+     "L0008"
+    ]
+   }
+  ],
+  "confidence": 0.9,
+  "confidence_basis": "precedes first symptom; error text shares terms with the change: certificate; change and errors fit the same failure class; only change in scope"
+ },
+ "symptom": "alert on vault_serve",
+ "evidence": [
+  "L0001",
+  "L0002",
+  "L0003",
+  "L0004",
+  "L0008",
+  "L0009"
+ ],
+ "missing_evidence": [],
+ "decision": "pending_human_approval",
+ "flagged_injections": [],
+ "usage": {
+  "models": [],
+  "tokens": {
+   "input": 0,
+   "output": 0
+  },
+  "tool_calls": 8,
+  "wall_clock_s": 0.016,
+  "model_calls": 0,
+  "mode": "deterministic",
+  "token_accounting": "no_provider_meter"
+ },
+ "trace_path": "trace.json",
+ "remediation": {
+  "status": "NOT APPLIED",
+  "kind": "access_review",
+  "files_or_config": [
+   "vault_load / tls_bundle.certificate"
+  ],
+  "impact": "Review scope: vault_load, vault_model, vault_serve. Observed downstream symptoms: vault_model, vault_serve. Other dependencies are potential exposure only.",
+  "evidence_ids": [
+   "L0009",
+   "L0008"
+  ],
+  "prerequisites": [
+   "Verify the cited version against current state and capture a restore point. Stop on drift."
+  ],
+  "proposed_change": "Ask the security owner to compare vault_load / tls_bundle.certificate with the last approved policy. Scope any exception to the failing identity, operation and resource. Do not restore broad privileges or expired credentials.",
+  "risk": "Restoring an obsolete grant or certificate may expose data or interrupt other identities.",
+  "validation_plan": "In an isolated policy simulator, require the intended operation to succeed and an unrelated identity and operation to remain denied. Check certificate validity and network scope where relevant.",
+  "rollback": "Withdraw any proposed exception if a negative control passes. Retain the approved policy snapshot and escalate to the owner."
+ }
+}

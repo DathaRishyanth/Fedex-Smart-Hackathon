@@ -1,0 +1,17 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["review_sha256","decision","reviewed_at","reviewer","status","reason"],
+  "properties":{
+    "review_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "decision":{"enum":["approve","reject","request_more_investigation"]},
+    "reviewed_at":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"},
+    "reviewer":{"type":"string","pattern":"^[A-Za-z]{2,8}$"},
+    "status":{"const":"NOT APPLIED"},
+    "reason":{"enum":["evidence_supports_plan","risk_unacceptable","wrong_target","missing_control","missing_revision","conflicting_signals","validation_gap"]}
+  },
+  "allOf":[
+    {"if":{"properties":{"decision":{"const":"approve"}}},"then":{"properties":{"reason":{"const":"evidence_supports_plan"}}},"else":{"properties":{"reason":{"not":{"const":"evidence_supports_plan"}}}}}
+  ]
+}
